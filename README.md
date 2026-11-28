@@ -7,6 +7,7 @@ Dashboard kinerja kunjungan kapal 2026.
 - `data.json`: data dashboard
 - `kapal.html`: detail kinerja per kapal (linimasa, crane, penyebab berhenti, rekomendasi)
 - `kapal.json`: data detail per kapal
+- `simulasi.html`: simulasi 4 minggu rute Surabaya – Banjarmasin, dampak kinerja terminal pada jumlah kapal pelayaran. Angkanya ditulis langsung di halaman; halaman memberi peringatan bila `data.json` sudah lebih baru.
 
 ## Memperbarui data
 
