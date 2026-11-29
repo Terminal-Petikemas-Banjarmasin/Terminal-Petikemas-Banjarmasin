@@ -160,7 +160,7 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
   <header class="top">
     <h1>Kinerja terminal dan jumlah kapal pelayaran</h1>
     <p>Simulasi empat minggu di rute Surabaya – Banjarmasin. Muatan dan jadwalnya sama, hanya waktu tunggu dan sandar di TPK Banjarmasin yang berbeda: November 2026, Januari–Mei 2026, dan target.</p>
-    <p class="asof" data-asof="2026-11-27">Angka simulasi memakai data kapal sampai 27 November 2026.</p>
+    <p class="asof" data-asof="2026-11-28">Angka simulasi memakai data kapal sampai 28 November 2026.</p>
   </header>
 
   <div class="film" id="film">
@@ -181,7 +181,7 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
           <h3>Dampak kinerja TPK Banjarmasin bagi pelayaran</h3>
           <div class="rw"><span class="tg" style="background:var(--t-vol)">Muatan</span><span class="tx">Muatan dan jadwal sama: 2 kunjungan per minggu, ±500 box per kunjungan. Kapal yang dibutuhkan 3, 2 dan 2.</span></div>
           <div class="rw"><span class="tg" style="background:var(--t-fleet)">Armada</span><span class="tx">Seluruh TPK: rata-rata 9 kapal menunggu atau sandar di Banjarmasin setiap saat pada November, 4 kapal pada Januari–Mei.</span></div>
-          <div class="rw"><span class="tg" style="background:var(--t-rel)">Keandalan</span><span class="tx">Waktu di Banjarmasin per kunjungan 82 jam pada November, 36 jam pada Januari–Mei dan 29 jam pada target.</span></div>
+          <div class="rw"><span class="tg" style="background:var(--t-rel)">Keandalan</span><span class="tx">Waktu di Banjarmasin per kunjungan 83 jam pada November, 36 jam pada Januari–Mei dan 29 jam pada target.</span></div>
           <div class="rw"><span class="tg" style="background:var(--t-opp)">Peluang</span><span class="tx">Kapal dan waktu yang dibebaskan bisa dipakai pelayaran untuk muatan dan rute tambahan.</span></div>
         </div>
       </div>
@@ -205,17 +205,17 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
   <section class="facts">
     <h2>Angka yang dipakai</h2>
     <div class="sc3">
-      <div class="scn" style="--c:var(--now)"><div class="h"><span class="dot"></span>November 2026</div><div class="big">3 kapal</div><dl><div><dt>Tunggu sandar</dt><dd>59 jam</dd></div><div><dt>Sandar</dt><dd>23 jam</dd></div><div><dt>Satu putaran</dt><dd>8,9 hari</dd></div></dl></div>
+      <div class="scn" style="--c:var(--now)"><div class="h"><span class="dot"></span>November 2026</div><div class="big">3 kapal</div><dl><div><dt>Tunggu sandar</dt><dd>60 jam</dd></div><div><dt>Sandar</dt><dd>23 jam</dd></div><div><dt>Satu putaran</dt><dd>8,9 hari</dd></div></dl></div>
       <div class="scn" style="--c:var(--mid)"><div class="h"><span class="dot"></span>Januari–Mei 2026</div><div class="big">2 kapal</div><dl><div><dt>Tunggu sandar</dt><dd>19 jam</dd></div><div><dt>Sandar</dt><dd>17 jam</dd></div><div><dt>Satu putaran</dt><dd>6,9 hari</dd></div></dl></div>
       <div class="scn" style="--c:var(--ok)"><div class="h"><span class="dot"></span>Target, tanpa antrean dermaga</div><div class="big">2 kapal</div><dl><div><dt>Tunggu sandar</dt><dd>13 jam</dd></div><div><dt>Sandar</dt><dd>16 jam</dd></div><div><dt>Satu putaran</dt><dd>6,7 hari</dd></div></dl></div>
     </div>
     <ul>
       <li><b>Layanan contoh:</b> Surabaya – Banjarmasin, 2 kali seminggu, sekitar 500 box per kunjungan (rata-rata Januari–November 488 box). Rute Surabaya dipilih karena 6 dari 10 kapal di TPK Banjarmasin berangkat ke Surabaya.</li>
       <li><b>Berlayar pulang-pergi dan di Surabaya:</b> dianggap tetap 131 jam (5,5 hari), yaitu median waktu kapal rute Surabaya sejak berangkat dari Banjarmasin sampai tiba lagi, 286 putaran tahun 2026.</li>
-      <li><b>Tunggu dan sandar:</b> rata-rata Laporan Kinerja TPK Banjarmasin. November memakai 77 kapal yang dilayani 30 Oktober–27 November.</li>
+      <li><b>Tunggu dan sandar:</b> rata-rata Laporan Kinerja TPK Banjarmasin. November memakai 81 kapal yang dilayani 30 Oktober–28 November.</li>
       <li><b>Target:</b> sandar 16 jam sesuai target di laporan kapal. Tunggu 13 jam adalah bagian waktu tunggu yang tidak terkait dermaga penuh, perkiraan di dashboard.</li>
       <li><b>Kapal dibutuhkan:</b> satu putaran dibagi 3,5 hari (jarak antarkapal untuk 2 kali seminggu), dibulatkan ke atas.</li>
-      <li><b>Rata-rata kapal di Banjarmasin:</b> kapal per hari dikali rata-rata tunggu ditambah sandar. Januari–Mei 413 kapal dalam 151 hari (4 kapal), November 77 kapal dalam 29 hari (9 kapal).</li>
+      <li><b>Rata-rata kapal di Banjarmasin:</b> kapal per hari dikali rata-rata tunggu ditambah sandar. Januari–Mei 413 kapal dalam 151 hari (4 kapal), November 81 kapal dalam 30 hari (9 kapal).</li>
     </ul>
   </section>
 </div>
@@ -227,8 +227,8 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
 
   var A = 131, S0 = 24, HEAD = 84, BOX = 500, DAYS = 28, T0 = 5, T1 = 95, TEND = 100, H0 = 25;
   var SC = [
-    { badge: 'SEKARANG', title: 'November 2026', c: 'var(--now)', wt: 58.59, bt: 23.02, n: 3,
-      wtS: '59 jam', wtD: '(2,4 hari)', btS: '23 jam', btD: '(1,0 hari)', rot: '8,9 hari', rotX: '',
+    { badge: 'SEKARANG', title: 'November 2026', c: 'var(--now)', wt: 59.78, bt: 23.15, n: 3,
+      wtS: '60 jam', wtD: '(2,5 hari)', btS: '23 jam', btD: '(1,0 hari)', rot: '8,9 hari', rotX: '',
       note: 'Kapal ketiga ditambah agar tetap 2 kali seminggu', reveal: 15 },
     { badge: 'PERNAH TERCAPAI', title: 'Januari–Mei 2026', c: 'var(--mid)', wt: 18.94, bt: 16.67, n: 2,
       wtS: '19 jam', wtD: '(0,8 hari)', btS: '17 jam', btD: '(0,7 hari)', rot: '6,9 hari', rotX: '',
@@ -243,7 +243,7 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
     [15, 20.5, 'Kita lihat empat minggu di rute Surabaya – Banjarmasin, rute paling ramai di TPK Banjarmasin.'],
     [20.5, 26, 'Kapal datang dua kali seminggu dan membongkar muat sekitar 500 box di Banjarmasin.'],
     [26, 32, 'Berlayar pulang-pergi dan singgah di Surabaya butuh sekitar 5,5 hari, sesuai data kapal tahun ini.'],
-    [32, 38, 'Pada November, kapal menunggu rata-rata 59 jam sebelum sandar, lalu sandar 23 jam.'],
+    [32, 38, 'Pada November, kapal menunggu rata-rata 60 jam sebelum sandar, lalu sandar 23 jam.'],
     [38, 43, 'Satu putaran Surabaya – Banjarmasin – Surabaya menjadi hampir 9 hari.'],
     [43, 48, 'Agar tetap dua kali seminggu, pelayaran harus menambah kapal ketiga.'],
     [48, 53.5, 'Dengan kinerja Januari–Mei, kapal menunggu 19 jam dan sandar 17 jam.'],
