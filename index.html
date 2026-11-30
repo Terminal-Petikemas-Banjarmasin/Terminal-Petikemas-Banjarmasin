@@ -65,6 +65,7 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white
 th{font-size:12px;font-weight:600;color:var(--muted)}
 .n{text-align:right}
 td.note{white-space:normal;min-width:220px;max-width:420px;color:var(--fg);line-height:1.45}
+#analisis-jurnal th,#analisis-jurnal td:first-child{white-space:normal}#analisis-jurnal td:first-child{min-width:150px;line-height:1.4}
 .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .btn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:7px 14px;cursor:pointer}
 .btn.primary{background:var(--c1);border-color:var(--c1);color:#fff;font-weight:600}
@@ -128,7 +129,7 @@ dd{margin:0}
   </div>
   <div class="stamp" aria-live="polite"><span class="dot"></span><span id="stamp" data-dyn=""></span></div>
 </header>
-<nav class="sub" style="margin:0"><a href="kapal.html" style="color:var(--c1);font-weight:600">Lihat detail kinerja per kapal →</a><span aria-hidden="true">&nbsp;·</span> <a href="#keuangan" style="color:var(--c1);font-weight:600">Kinerja keuangan ↓</a><span aria-hidden="true">&nbsp;·</span> <a href="kapal.html?bulan=2026-11#sec-gate" style="color:var(--c1);font-weight:600">Receiving dan delivery November 2026 →</a><span aria-hidden="true">&nbsp;·</span> <a href="simulasi.html" style="color:var(--c1);font-weight:600">Simulasi jumlah kapal pelayaran →</a></nav>
+<nav class="sub" style="margin:0"><a href="kapal.html" style="color:var(--c1);font-weight:600">Lihat detail kinerja per kapal →</a><span aria-hidden="true">&nbsp;·</span> <a href="#keuangan" style="color:var(--c1);font-weight:600">Kinerja keuangan ↓</a><span aria-hidden="true">&nbsp;·</span> <a href="#analisis-jurnal" style="color:var(--c1);font-weight:600">Analisis lanjutan tiga jurnal ↓</a><span aria-hidden="true">&nbsp;·</span> <a href="kapal.html?bulan=2026-11#sec-gate" style="color:var(--c1);font-weight:600">Receiving dan delivery November 2026 →</a><span aria-hidden="true">&nbsp;·</span> <a href="simulasi.html" style="color:var(--c1);font-weight:600">Simulasi jumlah kapal pelayaran →</a></nav>
 
 <div class="chips" id="chips" data-dyn="" role="group" aria-label="Pilih bulan"></div>
 
@@ -494,6 +495,132 @@ dd{margin:0}
   </ol>
 </section>
 
+<section class="card" id="analisis-jurnal">
+  <h2>Analisis lanjutan: kinerja TPK dibaca dengan tiga kerangka jurnal</h2>
+  <p class="asof" data-asof="2026-11-28">Teks analisis ini memakai data kapal sampai 28 November 2026, termasuk laporan per kapal yang mencatat jam kerja setiap crane (876 dari 936 kunjungan).</p>
+  <p class="cap">Kerangkanya diambil dari tiga jurnal. Kim dkk. (2026) memisahkan sebab komersial dan operasional turunnya produktivitas dermaga. Partene dkk. (2026) membaca produktivitas dengan beberapa indikator sekaligus, membagi hambatan menjadi internal, eksternal dan luar biasa, dan menemukan ambang kepadatan. Febricardo dkk. (2025) membandingkan BOR, GCR dan VOR dua dermaga JICT. Sumber lengkap ada di akhir bagian ini.</p>
+  <p><b>Ringkasnya.</b> Turunnya kinerja sejak Juni adalah masalah operasional yang bisa dikendalikan terminal, bukan akibat perubahan muatan atau pelanggan. Muatan per kunjungan justru naik 5%, yang seharusnya menaikkan produktivitas dermaga sekitar 3%. Kenyataannya BSH BT turun 18%, dan turun di ketujuh pelayaran. Dari turunnya produktivitas dermaga, 42% berasal dari crane yang berhenti di tengah jam kerjanya, 30% dari jam crane per jam sandar yang berkurang, dan 28% dari crane yang lebih lambat saat bekerja. Hampir seluruh tambahan jam henti (97%) adalah hambatan internal, terutama menunggu truk dan kontainer serta istirahat. Antrean melonjak begitu rata-rata kapal di dermaga dalam seminggu melewati sekitar 2,4 kapal (BOR mingguan sekitar 45%); sejak Juni ini terjadi di 21 dari 26 minggu. Dengan muatan, jumlah crane dan panjang kapal yang sama, kapal Juni–November seharusnya bersandar 17,4 jam, tetapi kenyataannya 21,5 jam.</p>
+
+  <h3 class="anh">1. Komersial atau operasional?</h3>
+  <p>Kim dkk. meneliti terminal besar di Asia Timur yang produktivitas dermaganya turun 24%. Penyebab utamanya komersial: muatan per kunjungan mengecil (71% dari penurunan), sedangkan crane yang melambat hanya 8%. Kapal bermuatan kecil memang cenderung punya produktivitas dermaga rendah, karena crane yang dikerahkan lebih sedikit dan waktu tetap seperti sandar, lashing dan buka palka dibagi ke lebih sedikit box. Di TPK keadaannya terbalik.</p>
+  <div class="tw"><table><thead><tr><th>Ukuran</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th><th class="n">Perubahan</th></tr></thead><tbody>
+    <tr><td>Muatan per kunjungan (box)</td><td class="n">475</td><td class="n">498</td><td class="n">+5%</td></tr>
+    <tr><td>BSH BT yang diharapkan dari kenaikan muatan</td><td class="n">30,8</td><td class="n">sekitar 31,6</td><td class="n">sekitar +3%</td></tr>
+    <tr><td>BSH BT sebenarnya</td><td class="n">30,8</td><td class="n">25,3</td><td class="n">−18%</td></tr>
+  </tbody></table></div>
+  <p>Di Januari–Mei, kapal dengan muatan 10% lebih besar rata-rata punya BSH BT sekitar 5% lebih tinggi. Kenaikan muatan 5% seharusnya menaikkan BSH BT sekitar 3%, tetapi yang terjadi justru turun 18%. Setelah efek muatan dikeluarkan, penurunan operasionalnya sekitar 20%. Bauran pelayaran juga bukan penyebab. Dari turunnya BSH BT 5,6 box per jam, 5,7 terjadi di dalam masing-masing pelayaran, sedangkan bergesernya porsi kunjungan antar-pelayaran malah menambah 0,2. Ketujuh pelayaran sama-sama turun, dari 9% (Indo Container Lines) sampai 25% (Tanto Intim Line). Jadi BSH BT yang turun di TPK memang menandakan kinerja operasional yang menurun, dan bisa diperbaiki dari sisi terminal.</p>
+
+  <h3 class="anh">2. Dari mana turunnya produktivitas dermaga</h3>
+  <p>Mengikuti cara Kim dkk., produktivitas dermaga (box per jam sandar) dipecah menjadi tiga faktor yang dikalikan: kecepatan crane saat benar-benar bekerja, porsi jam kerja crane yang tidak terhenti, dan jam crane yang dikerahkan per jam sandar. Karena berupa perkalian, andil ketiganya bisa dipisahkan tepat.</p>
+  <div class="tw"><table><thead><tr><th>Faktor</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th><th class="n">Perubahan</th><th class="n">Andil</th></tr></thead><tbody>
+    <tr><td>Kecepatan crane saat bekerja (box per jam efektif crane)</td><td class="n">23,2</td><td class="n">21,9</td><td class="n">−5,5%</td><td class="n">28%</td></tr>
+    <tr><td>Porsi jam kerja crane yang tidak terhenti</td><td class="n">80,5%</td><td class="n">74,0%</td><td class="n">−8,1%</td><td class="n">42%</td></tr>
+    <tr><td>Jam crane per jam sandar</td><td class="n">1,53</td><td class="n">1,44</td><td class="n">−5,8%</td><td class="n">30%</td></tr>
+    <tr><td><b>Produktivitas dermaga (box per jam sandar)</b></td><td class="n">28,5</td><td class="n">23,3</td><td class="n">−18,2%</td><td class="n">100%</td></tr>
+  </tbody></table></div>
+  <p class="cap">Dihitung dari jam kerja setiap crane di laporan per kapal, berupa total box dibagi total jam. Cara hitungnya berbeda dengan BCH ET dan BSH BT di laporan kinerja, jadi nilainya tidak sama. Arah dan besar penurunannya tetap sejalan: produktivitas dermaga turun 18% di kedua sumber.</p>
+  <p>Faktor terbesar adalah crane yang berhenti di tengah jam kerjanya: menunggu truk dan kontainer, istirahat, buka-tutup palka. Penyebab utamanya pun berganti dari bulan ke bulan. Juni: jam crane per jam sandar paling rendah (1,15) karena crane kurang. Agustus–September: kecepatan crane saat bekerja paling rendah (19,6–19,7 box per jam). November: porsi kerja yang tidak terhenti paling rendah (68%), dan jam crane per jam sandar turun lagi ke 1,37 karena CC 02 rusak. Jadi satu tindakan saja tidak cukup; ketiga faktor perlu dijaga bersamaan.</p>
+
+  <h3 class="anh">3. Indikator mana yang paling peka</h3>
+  <p>Partene dkk. menyarankan produktivitas dibaca dengan beberapa indikator sekaligus, karena kepekaan tiap indikator terhadap hambatan berbeda. Di TPK, makin lebar waktu yang dihitung, makin besar penurunannya.</p>
+  <div class="tw"><table><thead><tr><th>Indikator</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th><th class="n">November</th></tr></thead><tbody>
+    <tr><td>BCH ET: crane saat bekerja</td><td class="n">32,1</td><td class="n">29,1 (−9%)</td><td class="n">27,6 (−14%)</td></tr>
+    <tr><td>BCH BWT: crane selama jam kerja kapal</td><td class="n">23,5</td><td class="n">20,7 (−12%)</td><td class="n">18,4 (−22%)</td></tr>
+    <tr><td>BSH ET: kapal saat bongkar muat berjalan</td><td class="n">41,2</td><td class="n">34,7 (−16%)</td><td class="n">33,0 (−20%)</td></tr>
+    <tr><td>BSH BWT: kapal selama jam kerja</td><td class="n">35,1</td><td class="n">28,1 (−20%)</td><td class="n">24,7 (−30%)</td></tr>
+    <tr><td>BSH BT: kapal selama sandar</td><td class="n">30,8</td><td class="n">25,3 (−18%)</td><td class="n">22,6 (−27%)</td></tr>
+  </tbody></table></div>
+  <p>Kecepatan crane saat bekerja hanya turun 9%, tetapi produktivitas kapal selama jam kerja turun 20%, dan 30% di November. Artinya sebagian besar kehilangan terjadi di sela-sela kerja crane, bukan karena crane bergerak lebih lambat. Karena itu laporan bulanan sebaiknya menampilkan ketiga lapisan ini berdampingan (BCH ET, BSH BWT dan BSH BT), supaya terlihat di lapisan mana kinerja hilang.</p>
+
+  <h3 class="anh">4. Hambatan internal, eksternal dan luar biasa</h3>
+  <p>Partene dkk. membagi hambatan menjadi tiga. Internal terminal (DC-I): alat, tenaga kerja, perencanaan, truk dan yard. Eksternal (DC-II): kapal, agen, pandu dan cuaca. Luar biasa (DC-III): kejadian langka seperti listrik padam dari luar atau kecelakaan. Pembagian di bawah mengikuti kode hambatan TPK sendiri, yang sudah membedakan internal (I) dan eksternal (E).</p>
+  <div class="tw"><table><thead><tr><th>Jam henti per kunjungan</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th><th class="n">November</th></tr></thead><tbody>
+    <tr><td><b>Internal (DC-I)</b></td><td class="n">4,7</td><td class="n">7,0</td><td class="n">9,7</td></tr>
+    <tr><td>&nbsp;&nbsp;Menunggu truk dan kontainer</td><td class="n">1,1</td><td class="n">2,8</td><td class="n">4,3</td></tr>
+    <tr><td>&nbsp;&nbsp;Istirahat</td><td class="n">2,0</td><td class="n">2,6</td><td class="n">3,7</td></tr>
+    <tr><td>&nbsp;&nbsp;Lashing internal</td><td class="n">1,0</td><td class="n">1,0</td><td class="n">0,9</td></tr>
+    <tr><td>&nbsp;&nbsp;Alat rusak, sistem dan lainnya</td><td class="n">0,6</td><td class="n">0,6</td><td class="n">0,8</td></tr>
+    <tr><td><b>Eksternal (DC-II)</b>: pandu dan tunda, palka, stabilitas kapal, kru dan agen, cuaca</td><td class="n">2,3</td><td class="n">2,3</td><td class="n">1,9</td></tr>
+    <tr><td><b>Luar biasa (DC-III)</b>: listrik padam dari luar</td><td class="n">0,0</td><td class="n">0,1</td><td class="n">0,4</td></tr>
+    <tr><td><b>Jumlah</b></td><td class="n">7,1</td><td class="n">9,4</td><td class="n">11,9</td></tr>
+  </tbody></table></div>
+  <p class="cap">Jam henti dijumlah per crane: dua crane yang berhenti 1 jam dihitung 2 jam. Karena itu angkanya lebih besar daripada jam kapal di analisis waiting time.</p>
+  <p>Dari tambahan 2,3 jam henti per kunjungan, 97% adalah hambatan internal. Menunggu truk dan kontainer naik 2,4 kali (November 3,8 kali), dan istirahat naik 30% (November 80%). Hambatan dari kapal dan pihak luar tidak bertambah, sehingga porsi hambatan internal naik dari 67% menjadi 74%, dan 81% di November. Jumlah truk yang disiapkan per crane tidak berkurang (5,9 menjadi 6,5 truk), jadi truk menunggu lebih lama karena siklusnya lebih panjang. Kode hambatannya menunjukkan clash di yard dan lalu lintas padat, sejalan dengan blok yang padat di analisis November. Listrik padam dari luar memang kecil, tetapi berulang di November (0,4 jam per kunjungan), jadi perlu dicatat dan dibahas dengan penyedia listrik.</p>
+
+  <h3 class="anh">5. Ambang kepadatan dermaga</h3>
+  <p>Partene dkk. menemukan bahwa hambatan sampai tingkat tertentu masih bisa diredam, tetapi setelah melewati satu ambang kepadatan kinerja memburuk dengan cepat. Pola yang sama terlihat di TPK. Minggu-minggu 2026 dikelompokkan menurut rata-rata jumlah kapal yang sandar sepanjang minggu itu.</p>
+  <p class="cap">Waiting time rata-rata kapal yang sandar di minggu itu.</p>
+  <div class="abars">
+    <div class="brow"><span>Di bawah 2,2 kapal <small>BOR sekitar 33%, 17 minggu</small></span><span class="brow-v">18,5 jam</span><div class="btrack"><div class="bfill" style="width:48%"></div></div></div>
+    <div class="brow"><span>2,2–2,4 kapal <small>BOR sekitar 43%, 8 minggu</small></span><span class="brow-v">21,0 jam</span><div class="btrack"><div class="bfill" style="width:54%"></div></div></div>
+    <div class="brow"><span>2,4–2,6 kapal <small>BOR sekitar 47%, 8 minggu</small></span><span class="brow-v">38,7 jam</span><div class="btrack"><div class="bfill w" style="width:100%"></div></div></div>
+    <div class="brow"><span>2,6 kapal ke atas <small>BOR sekitar 51%, 14 minggu</small></span><span class="brow-v">37,8 jam</span><div class="btrack"><div class="bfill w" style="width:98%"></div></div></div>
+  </div>
+  <p>Sampai sekitar 2,4 kapal (80% dari 3 tambatan, BOR mingguan sekitar 45%), waiting time bertahan di 18–21 jam. Di atasnya waiting time hampir dua kali lipat, sekitar 38 jam. Di Januari–Mei hanya 1 minggu yang melewati ambang ini, sedangkan sejak Juni 21 dari 26 minggu. Kepadatan juga memperlambat bongkar muat. Sejak Juni 82% kapal dikerjakan saat dermaga rata-rata berisi 3 kapal (Januari–Mei 49%). Pada kepadatan itu crane menunggu truk dan kontainer 0,10 jam per jam kerja, dua kali Januari–Mei pada kepadatan yang sama (0,05).</p>
+  <p>Ambang ini bisa dipakai sebagai peringatan dini. Begitu rata-rata kapal di dermaga dalam seminggu mendekati 2,4, atau BOR mingguan mendekati 45%, langkah percepatan perlu dijalankan sebelum antrean terbentuk: tambahan truk, operator pengganti saat istirahat, dan menunda pekerjaan yard yang bentrok dengan bongkar muat.</p>
+
+  <h3 class="anh">6. Perkiraan lama sandar sebelum kapal sandar</h3>
+  <p>Partene dkk. dan Kim dkk. sama-sama memisahkan model yang menjelaskan masa lalu dari model yang hanya memakai data sebelum operasi, agar bisa dipakai untuk perencanaan. Dengan cara yang sama, BT diperkirakan dari data Januari–Mei hanya dengan tiga hal yang sudah diketahui sebelum kapal sandar: jumlah box, jumlah crane dan panjang kapal. Perkiraan ini menjelaskan 59% variasi BT, baik pada data yang dipakai membuat perkiraan maupun pada uji silang. Ketepatannya sebanding dengan model sejenis di Kim dkk. (R² 0,51).</p>
+  <div class="tw"><table><thead><tr><th>Bulan</th><th class="n">BT perkiraan</th><th class="n">BT sebenarnya</th><th class="n">Selisih</th><th class="n">Kapal lebih lama 20% dari perkiraan</th></tr></thead><tbody>
+    <tr><td>Jan–Mei</td><td class="n">16,6</td><td class="n">16,6</td><td class="n">0,0</td><td class="n">13%</td></tr>
+    <tr><td>Juni</td><td class="n">18,6</td><td class="n">22,1</td><td class="n">+3,5</td><td class="n">36%</td></tr>
+    <tr><td>Juli</td><td class="n">17,4</td><td class="n">21,6</td><td class="n">+4,2</td><td class="n">51%</td></tr>
+    <tr><td>Agustus</td><td class="n">16,9</td><td class="n">20,3</td><td class="n">+3,4</td><td class="n">43%</td></tr>
+    <tr><td>September</td><td class="n">16,8</td><td class="n">20,3</td><td class="n">+3,4</td><td class="n">44%</td></tr>
+    <tr><td>Oktober</td><td class="n">17,3</td><td class="n">21,7</td><td class="n">+4,5</td><td class="n">54%</td></tr>
+    <tr><td>November</td><td class="n">17,8</td><td class="n">23,4</td><td class="n">+5,6</td><td class="n">66%</td></tr>
+  </tbody></table></div>
+  <p>Dengan muatan, crane dan kapal yang sama, kapal Juni–November rata-rata bersandar 4,1 jam lebih lama dari semestinya menurut kinerja Januari–Mei, dan selisihnya melebar sampai November. Perkiraan yang sama bisa dihitung untuk setiap kapal sebelum sandar. Kapal yang ternyata 20% lebih lama dari perkiraan langsung terlihat, dan penyebabnya bisa diperiksa hari itu juga.</p>
+
+  <h3 class="anh">7. Crane kedua tidak menggandakan output</h3>
+  <p>Kim dkk. menguji apakah crane yang bekerja di kapal yang sama saling memperlambat, dan menemukan pengaruhnya kecil, paling banyak ±10%. Di TPK pengaruhnya jauh lebih besar. Setelah memperhitungkan muatan, panjang kapal, crane dan bulan, laju setiap crane turun sekitar 23% bila jumlah crane di kapal itu dua kali lipat. Polanya sama di Januari–Mei dan Juni–November.</p>
+  <div class="tw"><table><thead><tr><th>Crane di satu kapal</th><th class="n">Box per jam efektif per crane, Jan–Mei</th><th class="n">Idem, Jun–Nov</th><th class="n">Menunggu truk per jam kerja crane, Jun–Nov</th></tr></thead><tbody>
+    <tr><td>1 crane</td><td class="n">30,4</td><td class="n">27,8</td><td class="n">0,08</td></tr>
+    <tr><td>2 crane</td><td class="n">23,0</td><td class="n">20,7</td><td class="n">0,09</td></tr>
+    <tr><td>3 crane</td><td class="n">18,5</td><td class="n">18,8</td><td class="n">0,20</td></tr>
+  </tbody></table></div>
+  <p>Akibatnya crane kedua hanya menambah output kapal sekitar 55%, bukan 100%. Penyebab yang paling mungkin adalah truk dan alat yard yang dipakai bersama, serta ruang kerja antar-crane yang sempit di kapal yang rata-rata panjangnya 105–106 m. Di Juni–November, saat 3 crane bekerja di satu kapal, tiap crane menunggu truk dua kali lebih lama daripada saat 1–2 crane bekerja. Jadi menambah crane baru efektif bila truk dan urutan bay disiapkan untuk crane itu. Ukuran berhasilnya: box per jam efektif setiap crane, dilihat menurut jumlah crane di kapal.</p>
+
+  <h3 class="anh">8. Pembanding dengan JICT</h3>
+  <p>Febricardo dkk. membandingkan dermaga barat dan utara JICT Tanjung Priok dengan BOR, GCR (box per jam kerja crane) dan VOR (box per jam kapal sandar). Datanya September 2018–Maret 2019, jadi angka JICT di bawah hanya patokan, bukan target.</p>
+  <div class="tw"><table><thead><tr><th>Indikator</th><th class="n">TPK Jan–Mei</th><th class="n">TPK Jun–Nov</th><th class="n">JICT barat</th><th class="n">JICT utara</th></tr></thead><tbody>
+    <tr><td>BOR</td><td class="n">33%</td><td class="n">45%</td><td class="n">34%</td><td class="n">62%</td></tr>
+    <tr><td>GCR: box per jam kerja crane (di TPK: BCH BWT)</td><td class="n">23,5</td><td class="n">20,7</td><td class="n">24,5</td><td class="n">27,2</td></tr>
+    <tr><td>VOR: box per jam kapal sandar (di TPK: BSH BT)</td><td class="n">30,8</td><td class="n">25,3</td><td class="n">51,0</td><td class="n">72,9</td></tr>
+    <tr><td>VOR ÷ GCR, setara jumlah crane per kapal</td><td class="n">1,3</td><td class="n">1,2</td><td class="n">2,1</td><td class="n">2,7</td></tr>
+  </tbody></table></div>
+  <p>Di Januari–Mei kecepatan crane TPK hampir sama dengan dermaga barat JICT yang memakai crane Panamax tua (23,5 dan 24,5 box per jam). Tetapi VOR-nya hanya 60% dari dermaga barat JICT, karena tiap kapal dikerjakan setara 1,3 crane, sedangkan di JICT 2,1–2,7 crane. Sejak Juni kecepatan crane TPK juga turun, sekitar 15% di bawah dermaga barat JICT. Dermaga utara JICT tetap lancar pada BOR 62% karena kapal cepat selesai. TPK sudah antre pada BOR 45% karena BT-nya panjang dan dermaganya hanya 3 tambatan. Febricardo dkk. menjelaskan selisih antar-dermaga JICT dari umur dan teknologi crane, kedalaman dermaga, jam henti saat istirahat, dan jarak yard ke dermaga. Memindahkan tumpukan ke blok dekat dermaga memangkas siklus truk sekitar 6 menit. Dua penjelasan terakhir sama dengan pengungkit utama di TPK.</p>
+  <p class="cap">Box per jam kerja setiap crane TPK, dihitung dari jam kerja crane di laporan per kapal. Angka ini dipakai untuk membandingkan crane satu sama lain, bukan dengan angka JICT di atas.</p>
+  <div class="tw"><table><thead><tr><th>Crane TPK</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th></tr></thead><tbody>
+    <tr><td>CC06</td><td class="n">20,7</td><td class="n">18,9</td></tr>
+    <tr><td>CC07</td><td class="n">20,1</td><td class="n">18,4</td></tr>
+    <tr><td>CC05</td><td class="n">18,6</td><td class="n">15,2</td></tr>
+    <tr><td>CC04</td><td class="n">18,0</td><td class="n">13,2</td></tr>
+    <tr><td>CC03</td><td class="n">15,4</td><td class="n">16,4</td></tr>
+    <tr><td>CC01, tercatat sejak September</td><td class="n">—</td><td class="n">17,9</td></tr>
+    <tr><td>CC02, tercatat sejak September</td><td class="n">—</td><td class="n">14,8</td></tr>
+  </tbody></table></div>
+  <p>Antar-crane TPK juga ada selisih yang mirip JICT. CC06 dan CC07 sekitar sepertiga lebih cepat daripada CC03, dan CC04 turun paling banyak sejak Juni (27%). Selisih ini bisa berasal dari kondisi crane, operator, atau kapal dan tambatan yang biasa dilayani, jadi perlu diperiksa per crane. Sejak Oktober CC06 dan CC07 tidak lagi tercatat di laporan per kapal, sedangkan CC01 dan CC02 mulai tercatat September–Oktober. Perlu dipastikan apakah ini crane yang berbeda atau hanya perubahan penamaan.</p>
+
+  <h3 class="anh">9. Yang perlu diputuskan</h3>
+  <ol class="an">
+    <li><b>Turunkan menunggu truk dan kontainer.</b> Hambatan ini naik paling banyak (1,1 menjadi 2,8 jam henti per kunjungan, dan 4,3 di November), dan paling terasa saat 3 kapal atau 3 crane bekerja. Pisahkan receiving dan delivery dari blok yang dipakai bongkar muat, dan tumpuk muatan kapal di blok dekat dermaga. Ukuran berhasil: kembali ke 1,1 jam henti per kunjungan.</li>
+    <li><b>Istirahat dengan operator pengganti.</b> Istirahat naik dari 2,0 menjadi 2,6 jam henti per kunjungan (3,7 di November). Langkah yang sama diusulkan Febricardo dkk. untuk JICT.</li>
+    <li><b>Jaga jam crane per jam sandar di atas 1,5.</b> Turunnya faktor ini di Juni dan November bertepatan dengan crane yang rusak. Perbaikan cepat dan cadangan crane lebih menentukan daripada menambah crane di satu kapal, karena crane kedua hanya menambah sekitar 55% output.</li>
+    <li><b>Pakai ambang kepadatan sebagai peringatan dini.</b> Pantau rata-rata kapal di dermaga per minggu. Bila mendekati 2,4 kapal atau BOR mingguan 45%, jalankan langkah percepatan sebelum antrean terbentuk.</li>
+    <li><b>Hitung perkiraan BT sebelum kapal sandar</b> dan bandingkan dengan BT sebenarnya setiap hari. Telusuri setiap kapal yang 20% lebih lama dari perkiraan. Di November ini terjadi pada 66% kapal, sedangkan di Januari–Mei hanya 13%.</li>
+    <li><b>Laporkan produktivitas berlapis.</b> Tampilkan BCH ET, BSH BWT dan BSH BT berdampingan, ditambah porsi hambatan internal, agar terlihat di lapisan mana kinerja hilang.</li>
+    <li><b>Lengkapi data.</b> Catat tambatan untuk setiap kunjungan, nama crane yang konsisten, dan alasan setiap kali urutan sandar tidak mengikuti urutan tiba. Data ini dibutuhkan untuk analisis per tambatan seperti di JICT dan untuk perkiraan BT yang lebih tepat.</li>
+  </ol>
+
+  <h3 class="anh">Sumber</h3>
+  <ol class="an">
+    <li>Kim, D. K., Lee, Y.-W., &amp; Jeong, J. S. (2026). Commercial Shift, Not Operational Decline: Explaining Falling Berth Productivity with Interpretable Machine Learning. <i>Journal of Marine Science and Engineering</i>, 14, 1764. <a href="https://doi.org/10.3390/jmse14181764" rel="noopener">doi.org/10.3390/jmse14181764</a></li>
+    <li>Partene, G.-C., Nicolae, F., Postolache, F., &amp; Ionescu, S. (2026). Improving Quay Crane Productivity and Delay Management in Conventional Container Terminals Using Artificial Intelligence Tools. <i>Journal of Marine Science and Engineering</i>, 14, 749. <a href="https://doi.org/10.3390/jmse14080749" rel="noopener">doi.org/10.3390/jmse14080749</a></li>
+    <li>Febricardo, E. A., Thamrin, M., &amp; Saribanon, E. (2025). Analysis of the Operational Performance of Quay Crane Loading and Unloading at Pt. Jakarta International Container Terminal. <i>DIJDBM</i>, 6(6), 1588–1595. <a href="https://dinastipub.org/DIJDBM" rel="noopener">dinastipub.org/DIJDBM</a></li>
+  </ol>
+</section>
+
 <section class="card">
   <h2>Waiting time sandar per pelayaran</h2>
   <p class="cap">Rata-rata jam dari Arrive sampai first line. Klik satu pelayaran untuk melihat kapal dengan waiting time terlama.</p>
@@ -521,6 +648,9 @@ dd{margin:0}
     <dt>Waiting time sandar</dt><dd>Jam dari kapal tiba (Arrive) sampai first line, yaitu menunggu berth. Kunjungan dengan tanggal kosong, negatif, atau lebih dari 240 jam dianggap salah catat dan tidak dihitung.</dd>
     <dt>BOR</dt><dd>Berth occupancy ratio: persen panjang dermaga yang terpakai kapal sepanjang waktu. Januari–Oktober dari form input utilisasi Terminal Petikemas. November dihitung dari data kapal dengan cara yang sama: (panjang kapal + 5 meter) × jam sandar, dibagi panjang dermaga 600 meter × 24 jam × jumlah hari, sesuai Laporan BOR BTP. Hari terakhir di data belum dihitung karena kapal yang masih sandar belum tercatat.</dd>
     <dt>YOR</dt><dd>Yard occupancy ratio: persen kapasitas lapangan penumpukan yang terisi kontainer. Januari–Oktober dari form input utilisasi. November adalah rata-rata YOR harian 1–26 November dari gabungan dua laporan, karena selama November pencatatan yard berpindah dari sistem lama ke sistem baru. YOR harian = YOR_STACK di Laporan Summary YOR (sistem lama) ditambah TEU semua blok di Container Yard Block Summary dibagi kapasitas semua blok, 10.669 TEU (sistem baru). Tanggal 14 dan 21 November tidak dihitung karena tidak ada di Laporan Summary YOR, dan 27 November belum dihitung karena hari itu belum selesai saat laporan diambil. Kolom YOR_DAILY tidak dipakai karena berisi rata-rata berjalan sejak 1 November, bukan YOR hari itu.</dd>
+    <dt>GCR dan VOR</dt><dd>Istilah di Febricardo dkk. (2025). GCR (gross crane rate): box per jam kerja crane, di TPK paling dekat dengan BCH BWT. VOR (vessel operation rate): box per jam kapal sandar, sama artinya dengan BSH BT.</dd>
+    <dt>DC-I, DC-II, DC-III</dt><dd>Pembagian hambatan di Partene dkk. (2026): internal terminal (alat, tenaga kerja, perencanaan, truk dan yard), eksternal (kapal, agen, pandu, cuaca), dan kejadian luar biasa (listrik padam dari luar, kecelakaan).</dd>
+    <dt>Jam crane per jam sandar</dt><dd>Jumlah jam kerja semua crane di satu kapal dibagi BT. Angka 1,5 berarti rata-rata setara 1,5 crane bekerja sepanjang kapal sandar.</dd>
     <dt>Dwelling time</dt><dd>Lama peti kemas di lapangan penumpukan, dalam hari: peti kemas bongkar dari dibongkar sampai keluar gate, peti kemas muat dari masuk gate sampai dimuat ke kapal. Angka utama adalah rata-rata bongkar dan muat, masing-masing rata-rata full dan empty, seperti Dwelling Time Dalam Negeri di form input. Rata-rata ini tidak ditimbang jumlah peti kemas, jadi bongkar empty yang jumlahnya sedikit tetap berbobot seperempat. Januari–Oktober dari form input. November dari 37.396 peti kemas yang keluar 1–27 November: yang masuk lewat sistem lama dari Lap Dwelling Time PTOS-PK, sisanya dari Terminal In &amp; Out sistem baru. Sistem lama mencatat dalam hari bulat, sistem baru sampai jam. Kalau peti kemas sistem baru juga dihitung dalam hari bulat ke atas, dwelling time November menjadi 3,9 hari, bukan 3,5 hari.</dd>
     <dt>ET/BT</dt><dd>Persen waktu sandar yang terpakai untuk bongkar muat.</dd>
     <dt>BWT</dt><dd>Berth working time: jam kerja kapal di dermaga.</dd>
