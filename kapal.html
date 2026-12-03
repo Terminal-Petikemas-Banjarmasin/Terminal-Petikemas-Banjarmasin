@@ -105,7 +105,7 @@ dt{font-weight:600;color:var(--fg)}dd{margin:0}
 
 <section class="card" id="editor" hidden="">
   <h2>Tambah laporan</h2>
-  <p class="cap">Pilih satu atau beberapa file laporan kinerja kapal (.xlsm), file Terminal In &amp; Out (.xlsx), atau Laporan Receiving Delivery dari aplikasi lama (.xlsx). Kapal dengan voyage yang sama diganti dengan file terbaru. Data Terminal In &amp; Out untuk tanggal yang sama juga diganti.</p>
+  <p class="cap">Pilih satu atau beberapa file laporan kinerja kapal (.xlsm), file Terminal In &amp; Out atau Gate Operation Report (.xlsx), atau Laporan Receiving Delivery dari aplikasi lama (.xlsx). Kapal dengan voyage yang sama diganti dengan file terbaru. Data Terminal In &amp; Out untuk tanggal yang sama juga diganti.</p>
   <input id="u-file" type="file" accept=".xlsm,.xlsx" multiple="" hidden="">
   <div class="uprow"><button class="btn primary" type="button" id="b-pilih">Pilih file</button><span class="cap" id="u-name" data-dyn=""></span></div>
   <div id="u-prev" data-dyn=""></div>
@@ -836,6 +836,34 @@ fetch('kapal.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 
       R.push({ k: mv === 'GI' ? 0 : 1, ms: ms, e: /empty/i.test(str(r[cFM])), v: str(mv === 'GI' ? r[cOut] : r[cIn]).toUpperCase(), ti: ti ? gMs(ti) : null, tt: ti && to ? (gMs(to) - gMs(ti)) / 60000 : null });
     }
     if (!R.length) throw new Error('Tidak ada baris receiving (GI) atau delivery (GO).');
+    return gBuild(R, tmin, tmax, fname);
+  }
+  // Gate Operation Report sistem baru: ACTIVITY LOAD = receiving (jam gate in), DISCH = delivery (jam gate out), TRT dalam menit
+  function isGorWb(buf) {
+    try { var wb = XLSX.read(buf, { type: 'array', sheetRows: 12 }); var s = wb.Sheets[wb.SheetNames[0]]; var rows = XLSX.utils.sheet_to_json(s, { header: 1, raw: true });
+      return rows.some(function (r) { var u = (r || []).map(function (x) { return String(x).trim().toUpperCase(); }); return u.indexOf('ACTIVITY') >= 0 && u.indexOf('GATE IN') >= 0 && u.indexOf('I/O') >= 0; }); } catch (e) { return false; }
+  }
+  function parseGor(buf, fname) {
+    var wb = XLSX.read(buf, { type: 'array', cellDates: true }); var s = wb.Sheets[wb.SheetNames[0]];
+    var rows = XLSX.utils.sheet_to_json(s, { header: 1, raw: true, defval: null }), h0 = -1;
+    for (var j = 0; j < Math.min(rows.length, 15); j++) { var u = (rows[j] || []).map(function (x) { return String(x == null ? '' : x).trim().toUpperCase(); }); if (u.indexOf('ACTIVITY') >= 0 && u.indexOf('GATE IN') >= 0) { h0 = j; break; } }
+    if (h0 < 0) throw new Error('Kolom ACTIVITY dan GATE IN tidak ditemukan. Pastikan ini Gate Operation Report.');
+    var hd = rows[h0].map(function (x) { return String(x == null ? '' : x).replace(/\s+/g, ' ').trim().toUpperCase(); });
+    var ci = function (n) { var i = hd.indexOf(n); if (i < 0) throw new Error('Kolom "' + n + '" tidak ditemukan.'); return i; };
+    var cA = ci('ACTIVITY'), cV = ci('VESSEL NAME'), cS = ci('ST'), cI = ci('GATE IN'), cO = ci('GATE OUT'), cT = hd.indexOf('TRT');
+    var dmy = function (v) { if (v instanceof Date || typeof v === 'number') return dtStr(v); var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})/.exec(str(v)); if (!m) return null; var p = function (x) { return (x.length < 2 ? '0' : '') + x; }; return m[3] + '-' + p(m[2]) + '-' + p(m[1]) + 'T' + p(m[4]) + ':' + m[5]; };
+    var R = [], tmin = Infinity, tmax = -Infinity;
+    for (var i = h0 + 1; i < rows.length; i++) {
+      var r = rows[i]; if (!r) continue; var a = str(r[cA]).toUpperCase(), k = a === 'LOAD' ? 0 : a === 'DISCH' ? 1 : -1; if (k < 0) continue;
+      var gi = dmy(r[cI]), go = dmy(r[cO]), t = k === 0 ? gi : go; if (!t) continue;
+      var ms = gMs(t); tmin = Math.min(tmin, ms); tmax = Math.max(tmax, ms);
+      var tt = cT >= 0 ? num(r[cT]) : null;
+      R.push({ k: k, ms: ms, e: /empty/i.test(str(r[cS])), v: str(r[cV]).toUpperCase(), ti: gi ? gMs(gi) : null, tt: tt });
+    }
+    if (!R.length) throw new Error('Tidak ada baris LOAD (receiving) atau DISCH (delivery).');
+    return gBuild(R, tmin, tmax, fname);
+  }
+  function gBuild(R, tmin, tmax, fname) {
     // hanya hari penuh: hari pertama dipakai kalau data mulai sebelum 01.00, hari terakhir kalau sampai 23.00
     var d0 = new Date(tmin), d1 = new Date(tmax);
     var a = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), d0.getUTCDate()) + (d0.getUTCHours() >= 1 ? 864e5 : 0);
@@ -1157,8 +1185,8 @@ fetch('kapal.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 
           ul.appendChild(el('li', null, 'Receiving Delivery aplikasi lama (PTOS) · ' + gDay(GP.days[0]) + ' – ' + gDay(GP.days[GP.days.length - 1]) + ' · ' + n0(GP.n[0]) + ' receiving, ' + n0(GP.n[1]) + ' delivery, ditambahkan ke total Terminal In & Out' + (D.gp ? ' (mengganti data PTOS tanggal yang sama)' : '')));
           continue;
         }
-        if (isGateWb(buf)) {
-          var G = parseGate(buf, files[i].name); pendingG.push(G);
+        if (isGateWb(buf) || isGorWb(buf)) {
+          var G = isGateWb(buf) ? parseGate(buf, files[i].name) : parseGor(buf, files[i].name); pendingG.push(G);
           var lama = D.g ? G.days.filter(function (d) { return D.g.days.indexOf(d) >= 0; }).length : 0;
           ul.appendChild(el('li', null, 'Terminal In & Out · ' + gDay(G.days[0]) + ' – ' + gDay(G.days[G.days.length - 1]) + ' (' + G.days.length + ' hari penuh) · ' + n0(G.n[0]) + ' receiving, ' + n0(G.n[1]) + ' delivery' + (lama ? ' (mengganti ' + lama + ' hari data lama)' : '')));
           continue;
@@ -1179,7 +1207,7 @@ fetch('kapal.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 
     save(lbl, function () { P.forEach(function (v) { D.v = D.v.filter(function (x) { return x.id !== v.id; }); D.v.push(v); }); PG.forEach(mergeGate); if (P.length) cur = P[0].id; })
       .then(function () { if (!busy) { pending = null; pendingG = []; $('u-prev').replaceChildren(); $('b-terbit').hidden = true; $('b-batal').hidden = true; } });
   });
-  window.__kp = { parseKp: parseKp, parseGate: parseGate, parsePtos: parsePtos, gCompute: gCompute, D: function () { return D; } };
+  window.__kp = { parseKp: parseKp, parseGate: parseGate, parseGor: parseGor, parsePtos: parsePtos, gCompute: gCompute, D: function () { return D; } };
   var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(render, 150); });
   render();
   // tautan ke bagian tertentu (mis. #sec-gate): gulir ke sana setelah isinya tergambar, kecuali pengguna sudah menggulir sendiri
