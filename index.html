@@ -153,7 +153,7 @@ dd{margin:0}
 
 <section class="card" id="analisis-teus">
   <h2>Analisis: mengapa TEUs naik dibanding 2025</h2>
-  <p><b>Ringkasnya:</b> Januari–Oktober 2026 terminal melayani <b>494.405 TEUs</b>, naik <b>5,4%</b> (+25.299 TEUs) dari 469.106 TEUs pada periode yang sama tahun 2025. Sampai akhir November kenaikannya 5,2% (545.991 TEUs, 2025: 519.085 TEUs). Kenaikan ini <b>bukan karena kapal bertambah</b>: jumlah kunjungan justru turun 5,8%. Penyebabnya, setiap kunjungan membawa muatan rata-rata 11,9% lebih banyak. Dua pertiga tambahan TEUs berupa kontainer Empty yang dimuat keluar.</p>
+  <p><b>Ringkasnya:</b> Januari–Oktober 2026 terminal melayani <b>494.405 TEUs</b>, naik <b>5,4%</b> (+25.299 TEUs) dari 469.106 TEUs pada periode yang sama tahun 2025. Sampai akhir November kenaikannya 5,2% (545.992,5 TEUs, 2025: 519.085 TEUs). Kenaikan ini <b>bukan karena kapal bertambah</b>: jumlah kunjungan justru turun 5,8%. Penyebabnya, setiap kunjungan membawa muatan rata-rata 11,9% lebih banyak. Dua pertiga tambahan TEUs berupa kontainer Empty yang dimuat keluar.</p>
 
   <h3 class="anh">TEUs naik di 8 dari 10 bulan</h3>
   <p class="cap">Ribuan TEUs per bulan. Angka di atas batang adalah perubahan dibanding 2025.</p>
@@ -214,7 +214,7 @@ dd{margin:0}
 
 <section class="card" id="analisis-rkap">
   <h2>Analisis: TEUs dibanding RKAP 2026</h2>
-  <p><b>Ringkasnya:</b> Sampai Oktober terminal melayani <b>494.405 TEUs</b>, atau <b>101,5% dari RKAP</b> Januari–Oktober (486.901 TEUs), lebih 7.504 TEUs. Kelebihan ini <b>bukan karena box lebih banyak</b>: jumlah box justru 0,4% di bawah RKAP. Penyebabnya kontainer 40 feet jauh melampaui rencana, terutama kontainer 40 feet Empty yang dimuat keluar. Kartu Capaian target TEUs di atas membandingkan dengan RKAP setahun penuh (589.966 TEUs), jadi angkanya baru mendekati 100% di akhir Desember. November ditutup 51.586 TEUs (98,2% dari RKAP bulan itu), jadi Januari–November 545.991 TEUs atau 101,2% dari RKAP 539.456 TEUs.</p>
+  <p><b>Ringkasnya:</b> Sampai Oktober terminal melayani <b>494.405 TEUs</b>, atau <b>101,5% dari RKAP</b> Januari–Oktober (486.901 TEUs), lebih 7.504 TEUs. Kelebihan ini <b>bukan karena box lebih banyak</b>: jumlah box justru 0,4% di bawah RKAP. Penyebabnya kontainer 40 feet jauh melampaui rencana, terutama kontainer 40 feet Empty yang dimuat keluar. Kartu Capaian target TEUs di atas membandingkan dengan RKAP setahun penuh (589.966 TEUs), jadi angkanya baru mendekati 100% di akhir Desember. November ditutup 51.586 TEUs (98,2% dari RKAP bulan itu), jadi Januari–November 545.992,5 TEUs atau 101,2% dari RKAP 539.456 TEUs.</p>
 
   <h3 class="anh">Kumulatif di atas RKAP sejak Juli</h3>
   <p class="cap">Capaian TEUs setiap bulan terhadap RKAP bulan itu. Garis menunjukkan capaian kumulatif sejak Januari.</p>
@@ -672,6 +672,12 @@ function startApp(DATA) {
   // Bulan terakhir yang sudah final: Laporan Kinerja bulan itu lengkap dan angkanya sudah masuk form input.
   // Data dianggap lengkap sampai akhir bulan ini walaupun kapal terakhir sandar sebelum tanggal terakhir.
   var TUTUP = 11;
+  // TEUs resmi per bulan dari form input (sheet ARUS, Jumlah Petikemas Dalam Negeri). Laporan per kapal membulatkan TEUs,
+  // sehingga total bulan yang ada di form memakai angka ini (bisa berpecahan, mis. 49.555,5).
+  var TEUF = [46890, 44314, 44654, 49555.5, 48350.25, 48501.25, 55481, 51077, 51804.5, 53779, 51586];
+  function mTeus(m, rows) { return TEUF[m - 1] != null ? TEUF[m - 1] : d3.sum(rows, function (r) { return r.teus; }); }
+  function sumTeus(rows) { return d3.sum(d3.groups(rows, function (r) { return r.m; }), function (g) { return mTeus(g[0], g[1]); }); }
+  function nT(v) { return Math.abs(v - Math.round(v)) > 1e-9 ? L.format(',.2f')(v) : n0(v); }
   function lastDay() {
     var lf = d3.max(D.r, function (r) { return r.fl; }); if (!lf) return null;
     var d = new Date(lf + 'T00:00:00'), e = new Date(d.getFullYear(), TUTUP, 0);
@@ -768,7 +774,7 @@ function startApp(DATA) {
   function monthly() {
     return d3.groups(D.r, function (r) { return r.m; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (g) {
       var v = g[1];
-      return { m: g[0], n: v.length, box: d3.sum(v, function (r) { return r.box; }), teus: d3.sum(v, function (r) { return r.teus; }),
+      return { m: g[0], n: v.length, box: d3.sum(v, function (r) { return r.box; }), teus: mTeus(g[0], v),
         et: avg(v, function (r) { return r.et; }) || 0, nt: avg(v, function (r) { return r.nt; }) || 0, it: avg(v, function (r) { return r.it; }) || 0,
         bch: avg(v, function (r) { return r.bch; }), bsh: avg(v, function (r) { return r.bsh; }),
         bchw: avg(v, function (r) { return r.bchw; }), bshw: avg(v, function (r) { return r.bshw; }),
@@ -1121,7 +1127,7 @@ function startApp(DATA) {
       var b = el('button', 'chip', m ? BLNF[m - 1] : 'Semua bulan'); b.type = 'button'; b.setAttribute('aria-pressed', String(sel === m));
       b.addEventListener('click', function () { sel = m; render(); }); ch.appendChild(b);
     });
-    var box = d3.sum(S, function (r) { return r.box; }), teus = d3.sum(S, function (r) { return r.teus; });
+    var box = d3.sum(S, function (r) { return r.box; }), teus = sumTeus(S);
     var bt = avg(S, function (r) { return r.bt; }), eb = avg(S, function (r) { return r.etbt; }), bsb = avg(S.filter(bshOk), function (r) { return r.bshb; });
     var take = $('take'); take.replaceChildren();
     function b(t) { var e = el('b', null, t); return e; }
@@ -1141,7 +1147,7 @@ function startApp(DATA) {
     var bVals = BM.filter(function (v) { return v != null; }), bv = sel ? BM[sel - 1] : (bVals.length ? d3.mean(bVals) : null);
     var bn = sel ? (BM[sel - 1] == null ? 'belum ada data' : (sel > BORF.length ? (bNov && bNov.m === sel ? '1–' + bNov.d + ' ' + BLNF[sel - 1] : BLNF[sel - 1]) + ', dari data kapal' : BLNF[sel - 1])) : 'rata-rata Januari–' + BLNF[bVals.length - 1];
     var k = $('kpis'); k.replaceChildren();
-    [['Kapal dilayani', n0(S.length), sel ? BLNF[sel - 1] : 'seluruh periode'], ['Total box', n0(box), 'bongkar dan muat'], ['Total TEUs', n0(teus), 'bongkar dan muat'], ['Capaian target TEUs', n1(teus / (sel ? TGTM[sel - 1] : TGT) * 100) + '%', sel ? 'dari target ' + BLNF[sel - 1] + ' ' + n0(TGTM[sel - 1]) + ' TEUs' : 'dari target 2026 ' + n0(TGT) + ' TEUs', teus / (sel ? TGTM[sel - 1] : TGT)], [sisa > 0 ? 'Kekurangan TEUs' : 'Kelebihan TEUs', n0(Math.abs(sisa)), sisaNote], ['BOR', bv == null ? '—' : n1(bv) + '%', bn], ['YOR', sel ? (YOR[sel - 1] == null ? '—' : n1(YOR[sel - 1]) + '%') : n1(d3.mean(YOR)) + '%', sel ? BLNF[sel - 1] : 'rata-rata Januari–' + BLNF[YOR.length - 1]], ['Dwelling time', sel ? (sel > DWT.bf.length ? '—' : n1(dwt(sel - 1).v) + ' hari') : n1(d3.mean(DWT.bf, function (v, i) { return dwt(i).v; })) + ' hari', sel ? (sel > DWT.bf.length ? 'belum ada data' : (sel === DWT.bf.length && DWTP ? DWTP : BLNF[sel - 1])) : 'rata-rata Januari–' + BLNF[DWT.bf.length - 1]],
+    [['Kapal dilayani', n0(S.length), sel ? BLNF[sel - 1] : 'seluruh periode'], ['Total box', n0(box), 'bongkar dan muat'], ['Total TEUs', nT(teus), 'bongkar dan muat'], ['Capaian target TEUs', n1(teus / (sel ? TGTM[sel - 1] : TGT) * 100) + '%', sel ? 'dari target ' + BLNF[sel - 1] + ' ' + n0(TGTM[sel - 1]) + ' TEUs' : 'dari target 2026 ' + n0(TGT) + ' TEUs', teus / (sel ? TGTM[sel - 1] : TGT)], [sisa > 0 ? 'Kekurangan TEUs' : 'Kelebihan TEUs', nT(Math.abs(sisa)), sisaNote], ['BOR', bv == null ? '—' : n1(bv) + '%', bn], ['YOR', sel ? (YOR[sel - 1] == null ? '—' : n1(YOR[sel - 1]) + '%') : n1(d3.mean(YOR)) + '%', sel ? BLNF[sel - 1] : 'rata-rata Januari–' + BLNF[YOR.length - 1]], ['Dwelling time', sel ? (sel > DWT.bf.length ? '—' : n1(dwt(sel - 1).v) + ' hari') : n1(d3.mean(DWT.bf, function (v, i) { return dwt(i).v; })) + ' hari', sel ? (sel > DWT.bf.length ? 'belum ada data' : (sel === DWT.bf.length && DWTP ? DWTP : BLNF[sel - 1])) : 'rata-rata Januari–' + BLNF[DWT.bf.length - 1]],
      ['Waktu sandar (BT)', f1(bt), 'jam rata-rata per kapal'], ['Waktu efektif (ET/BT)', eb == null ? '—' : n1(eb) + '%', 'dari waktu sandar'], ['Produktivitas kapal (BSH BT)', f1(bsb), 'box per jam sandar']].forEach(function (c) {
       var d = el('div', 'card'); d.appendChild(el('div', 'kl', c[0])); d.appendChild(el('div', 'kv', c[1])); d.appendChild(el('div', 'kn', c[2])); if (c[3] != null) { var tr = el('div', 'btrack'); tr.style.marginTop = '8px'; var fl = el('div', 'bfill'); fl.style.width = Math.min(100, c[3] * 100) + '%'; tr.appendChild(fl); d.appendChild(tr); } k.appendChild(d);
     });
@@ -1250,8 +1256,8 @@ function startApp(DATA) {
     chartRk(M.filter(function (r) { return r.m < cm || (r.m === cm && ld.getDate() >= dim); }));
     dvBars('c-r1', RK.uk); dvBars('c-r2', RK.ar);
     var out = $('rk-out'); out.replaceChildren();
-    var ytd = d3.sum(D.r, function (r) { return r.teus; }), sisa = TGT - ytd, hari = Math.round((new Date(yr, 11, 31) - ld) / 86400000);
-    var mtd = d3.sum(D.r.filter(function (r) { return r.m === cm; }), function (r) { return r.teus; }), dEl = ld.getDate();
+    var ytd = sumTeus(D.r), sisa = TGT - ytd, hari = Math.round((new Date(yr, 11, 31) - ld) / 86400000);
+    var mtd = sumTeus(D.r.filter(function (r) { return r.m === cm; })), dEl = ld.getDate();
     var prev = M.filter(function (r) { return r.m < cm || (r.m === cm && ld.getDate() >= dim); }).slice(-4), dPrev = d3.sum(prev, function (r) { return new Date(yr, r.m, 0).getDate(); });
     var doy = Math.round((ld - new Date(yr, 0, 1)) / 86400000) + 1;
     if (sisa <= 0 || hari <= 0) {
@@ -1267,7 +1273,7 @@ function startApp(DATA) {
     var vs = paces.map(function (p) { return p.v; }), pLo = d3.min(vs), pHi = d3.max(vs);
     var day = 86400000, dA = new Date(ld.getTime() + sisa / pHi * day), dB = new Date(ld.getTime() + sisa / pLo * day);
     var P1 = ytd + pLo * hari, P2 = ytd + pHi * hari, rng = function (a, b, f) { return f(a) === f(b) ? f(a) : f(a) + '–' + f(b); };
-    var t = 'Sampai ' + tgl(ld) + ' realisasi ' + n0(ytd) + ' TEUs, ' + n0(ytd / TGT * 100) + '% dari RKAP setahun. Sisa ' + n0(sisa) + ' TEUs perlu dicapai dalam ' + hari + ' hari, atau ' + n0(need) + ' TEUs per hari. ';
+    var t = 'Sampai ' + tgl(ld) + ' realisasi ' + nT(ytd) + ' TEUs, ' + n0(ytd / TGT * 100) + '% dari RKAP setahun. Sisa ' + nT(sisa) + ' TEUs perlu dicapai dalam ' + hari + ' hari, atau ' + n0(need) + ' TEUs per hari. ';
     if (pLo >= need) {
       var b1 = Math.round((new Date(yr, 11, 31) - dB) / day), b2 = Math.round((new Date(yr, 11, 31) - dA) / day);
       t += 'Laju sekarang ' + rng((pLo / need - 1) * 100, (pHi / need - 1) * 100, n0) + '% di atas kebutuhan itu, jadi target diperkirakan tercapai sekitar ' +

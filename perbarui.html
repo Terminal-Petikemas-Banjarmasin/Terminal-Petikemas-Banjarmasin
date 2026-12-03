@@ -235,7 +235,7 @@ dd{margin:0}
       var cs = [];
       cause.forEach(function (c) { var x = numv(r[c.k]); if (x) cs.push([c.g, c.n, x]); });
       rows.push({ m: m, kapal: v, line: lineName(r[C.line]), bt: r2(bt), et: r2(et), it: o(C.it) || 0, nt: o(C.nt) || 0, etbt: o(C.etbt),
-        bg: Math.round(numv(r[C.bg]) || 0), ml: Math.round(numv(r[C.ml]) || 0), box: Math.round(box), teus: Math.round(numv(r[C.teus]) || 0),
+        bg: Math.round(numv(r[C.bg]) || 0), ml: Math.round(numv(r[C.ml]) || 0), box: Math.round(box), teus: Math.round((numv(r[C.teus]) || 0) * 100) / 100,
         bch: o(C.bch), bsh: o(C.bsh), bshb: o(C.bshb), fl: fls, ft: dtStr(r[C.fl]), loa: C.loa >= 0 ? numv(r[C.loa]) : null, wt: waitHours(r[C.arr], r[C.fl]), bchw: o(C.bchw), bshw: o(C.bshw), cat: norm(r[C.cat]).replace(/"/g, "'"), ci: C.ci >= 0 ? o(C.ci) : null, app: C.ket >= 0 ? (/tosnos/i.test(norm(r[C.ket])) ? 'TOSNOS' : /ptos/i.test(norm(r[C.ket])) ? 'PTOS' : null) : null, _c: cs });
     }
     return { rows: rows, skipped: skipped, nrows: nrows };
