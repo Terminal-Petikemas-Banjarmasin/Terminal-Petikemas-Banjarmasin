@@ -1,0 +1,230 @@
+"""Menulis nilai sel langsung ke XML di dalam file .xlsx/.xlsm.
+
+Library seperti openpyxl membuang bagian file yang tidak dikenalnya
+(validasi data x14, conditional formatting x14, gambar WMF, dll.) saat
+menyimpan. Modul ini hanya mengganti isi sel yang diminta dan menyalin
+semua bagian lain apa adanya, sehingga macro, rumus, format, dan gambar
+tetap utuh.
+"""
+
+import datetime as _dt
+import posixpath
+import re
+import zipfile
+
+from lxml import etree
+
+NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+NS_R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+NS_PKG_REL = "http://schemas.openxmlformats.org/package/2006/relationships"
+NS_CT = "http://schemas.openxmlformats.org/package/2006/content-types"
+XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
+
+_EPOCH = _dt.datetime(1899, 12, 30)
+_KEEP = object()
+
+
+def col_to_num(col):
+    n = 0
+    for ch in col:
+        n = n * 26 + (ord(ch) - 64)
+    return n
+
+
+def num_to_col(n):
+    s = ""
+    while n:
+        n, r = divmod(n - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+def split_ref(ref):
+    m = re.fullmatch(r"([A-Z]+)(\d+)", ref)
+    if not m:
+        raise ValueError("Alamat sel tidak valid: %r" % ref)
+    return m.group(1), int(m.group(2))
+
+
+def excel_serial(value):
+    if isinstance(value, _dt.date) and not isinstance(value, _dt.datetime):
+        value = _dt.datetime(value.year, value.month, value.day)
+    delta = value - _EPOCH
+    # Excel menyimpan angka dengan 15 digit signifikan
+    return float("%.15g" % (delta.days + delta.seconds / 86400.0))
+
+
+def _fmt_number(v):
+    if isinstance(v, bool):
+        return "1" if v else "0"
+    if isinstance(v, int):
+        return str(v)
+    r = repr(float(v))
+    return r[:-2] if r.endswith(".0") else r
+
+
+class Workbook:
+    """Buka paket xlsx/xlsm, ubah sel, lalu simpan ke file baru."""
+
+    def __init__(self, path):
+        self.path = path
+        with zipfile.ZipFile(path) as z:
+            self._infos = z.infolist()
+            self._data = {i.filename: z.read(i.filename) for i in self._infos}
+        self._trees = {}
+        self._dirty = set()
+        self._removed = set()
+        self._sheet_paths = self._map_sheets()
+
+    def _map_sheets(self):
+        wb = etree.fromstring(self._data["xl/workbook.xml"])
+        rels = etree.fromstring(self._data["xl/_rels/workbook.xml.rels"])
+        targets = {r.get("Id"): r.get("Target") for r in rels}
+        out = {}
+        for sh in wb.iter("{%s}sheet" % NS):
+            target = targets[sh.get("{%s}id" % NS_R)]
+            if target.startswith("/"):
+                path = target.lstrip("/")
+            else:
+                path = posixpath.normpath(posixpath.join("xl", target))
+            out[sh.get("name")] = path
+        return out
+
+    def _tree(self, part):
+        if part not in self._trees:
+            self._trees[part] = etree.fromstring(self._data[part])
+        return self._trees[part]
+
+    def sheet(self, name):
+        if name not in self._sheet_paths:
+            raise KeyError("Sheet %r tidak ada di template" % name)
+        return Sheet(self, self._sheet_paths[name])
+
+    def finalize_for_recalc(self):
+        """Buang calcChain dan minta Excel menghitung ulang semua rumus saat dibuka."""
+        wb = self._tree("xl/workbook.xml")
+        calc = wb.find("{%s}calcPr" % NS)
+        if calc is None:
+            calc = etree.SubElement(wb, "{%s}calcPr" % NS)
+        calc.set("fullCalcOnLoad", "1")
+        self._dirty.add("xl/workbook.xml")
+
+        if "xl/calcChain.xml" in self._data:
+            self._removed.add("xl/calcChain.xml")
+            rels = self._tree("xl/_rels/workbook.xml.rels")
+            for r in list(rels):
+                if r.get("Target", "").endswith("calcChain.xml"):
+                    rels.remove(r)
+            self._dirty.add("xl/_rels/workbook.xml.rels")
+            ct = self._tree("[Content_Types].xml")
+            for o in list(ct):
+                if o.get("PartName") == "/xl/calcChain.xml":
+                    ct.remove(o)
+            self._dirty.add("[Content_Types].xml")
+
+    def save(self, out_path):
+        self.finalize_for_recalc()
+        with zipfile.ZipFile(out_path, "w") as z:
+            for info in self._infos:
+                name = info.filename
+                if name in self._removed:
+                    continue
+                if name in self._dirty:
+                    data = etree.tostring(self._trees[name], xml_declaration=True,
+                                          encoding="UTF-8", standalone=True)
+                else:
+                    data = self._data[name]
+                zi = zipfile.ZipInfo(name, date_time=info.date_time)
+                zi.compress_type = info.compress_type
+                zi.external_attr = info.external_attr
+                z.writestr(zi, data)
+
+
+class Sheet:
+    def __init__(self, wb, part):
+        self.wb = wb
+        self.part = part
+        self.root = wb._tree(part)
+        self.sheet_data = self.root.find("{%s}sheetData" % NS)
+        self._rows = {int(r.get("r")): r for r in self.sheet_data.findall("{%s}row" % NS)}
+
+    def _row(self, n):
+        row = self._rows.get(n)
+        if row is not None:
+            return row
+        row = etree.Element("{%s}row" % NS, r=str(n))
+        later = [k for k in self._rows if k > n]
+        if later:
+            self._rows[min(later)].addprevious(row)
+        else:
+            self.sheet_data.append(row)
+        self._rows[n] = row
+        return row
+
+    def _cell(self, ref):
+        col, rown = split_ref(ref)
+        row = self._row(rown)
+        target = col_to_num(col)
+        for c in row.findall("{%s}c" % NS):
+            ccol, _ = split_ref(c.get("r"))
+            cn = col_to_num(ccol)
+            if cn == target:
+                return c
+            if cn > target:
+                new = etree.Element("{%s}c" % NS, r=ref)
+                c.addprevious(new)
+                return new
+        new = etree.SubElement(row, "{%s}c" % NS, r=ref)
+        return new
+
+    def has_formula(self, ref):
+        col, rown = split_ref(ref)
+        row = self._rows.get(rown)
+        if row is None:
+            return False
+        for c in row.findall("{%s}c" % NS):
+            if c.get("r") == ref:
+                return c.find("{%s}f" % NS) is not None
+        return False
+
+    def set(self, ref, value, style=_KEEP):
+        """Tulis nilai ke sel. Style sel (s=...) dipertahankan, kecuali style diberikan
+        (indeks cellXfs, atau None untuk style default).
+
+        value: None (kosongkan), angka, datetime, str, atau str diawali '='
+        (rumus).
+        """
+        c = self._cell(ref)
+        f = c.find("{%s}f" % NS)
+        if f is not None and (f.get("ref") is not None or f.get("t") == "array"):
+            raise ValueError(
+                "Sel %s adalah induk shared/array formula; tidak boleh ditimpa" % ref)
+        for child in list(c):
+            c.remove(child)
+        if "t" in c.attrib:
+            del c.attrib["t"]
+        if "cm" in c.attrib:
+            del c.attrib["cm"]
+
+        if style is not _KEEP:
+            if style is None:
+                c.attrib.pop("s", None)
+            else:
+                c.set("s", str(style))
+
+        if value is None:
+            pass
+        elif isinstance(value, str) and value.startswith("="):
+            fe = etree.SubElement(c, "{%s}f" % NS)
+            fe.text = value[1:]
+        elif isinstance(value, (_dt.datetime, _dt.date)):
+            etree.SubElement(c, "{%s}v" % NS).text = _fmt_number(excel_serial(value))
+        elif isinstance(value, (int, float)):
+            etree.SubElement(c, "{%s}v" % NS).text = _fmt_number(value)
+        else:
+            c.set("t", "inlineStr")
+            is_ = etree.SubElement(c, "{%s}is" % NS)
+            t = etree.SubElement(is_, "{%s}t" % NS)
+            t.text = str(value)
+            t.set(XML_SPACE, "preserve")
+        self.wb._dirty.add(self.part)

@@ -1,0 +1,3 @@
+# Jangan commit template / data operasional ke repo publik ini
+*.xlsm
+*.xlsx
