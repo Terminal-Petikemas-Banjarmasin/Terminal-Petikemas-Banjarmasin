@@ -1,0 +1,645 @@
+#!/usr/bin/env python3
+"""Isi template "Laporan Kinerja Kapal" (.xlsm) dari export TOS.
+
+Sumber:
+  * Vessel Operation Report (.xlsx): waktu sandar/kerja, crane, QC/Vessel stoppage
+  * Vessel Working List (.xlsx): daftar container per crane + Complete Date
+
+Contoh:
+  python3 isi_laporan.py --template template.xlsm \
+      --sumber "01.xlsx" "01. MERATUS CILEGON.xlsx" \
+      --ata "2026-11-30 10:00" --out hasil.xlsm
+
+Yang diisi: sheet Input Data (I-IV + produktivitas per jam), Summary_NOT_IT
+kolom C, dan Vessel_Information!DK8 (draf analisis). Sheet Performance_Crane
+diisi oleh macro MULAI2 setelah file dibuka di Excel.
+"""
+
+import argparse
+import collections
+import datetime as dt
+import json
+import math
+import os
+import re
+import sys
+import warnings
+
+warnings.filterwarnings("ignore")
+
+import openpyxl  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from xlsx_xml import Workbook, num_to_col  # noqa: E402
+
+PERINGATAN = []
+
+
+def warn(msg):
+    PERINGATAN.append(msg)
+
+
+# ---------------------------------------------------------------- util
+
+def parse_time(v):
+    if v is None or v == "":
+        return None
+    if isinstance(v, dt.datetime):
+        return v.replace(second=0, microsecond=0)
+    s = str(v).strip()
+    for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S", "%d-%m-%Y %H:%M",
+                "%d/%m/%Y %H:%M", "%d-%m-%y %H:%M"):
+        try:
+            return dt.datetime.strptime(s, fmt)
+        except ValueError:
+            pass
+    return None
+
+
+def norm(s):
+    return re.sub(r"\s+", " ", str(s or "")).strip().lower()
+
+
+def fmt_jam(minutes):
+    return ("%.1f" % (minutes / 60.0)).replace(".", ",")
+
+
+def fmt_t(t):
+    return t.strftime("%d-%m-%Y %H:%M") if t else "-"
+
+
+# ---------------------------------------------------------------- sumber
+
+def rows_of(ws):
+    """Baris -> list nilai tidak kosong (urut kolom)."""
+    out = []
+    for row in ws.iter_rows(values_only=True):
+        vals = [v for v in row if v is not None and str(v).strip() != ""]
+        out.append(vals)
+    return out
+
+
+def open_source(path):
+    # Export TOS sering menulis <dimension> yang salah, jadi jangan read_only.
+    return openpyxl.load_workbook(path, data_only=True)
+
+
+def detect_sources(paths):
+    report = worklist = None
+    for p in paths:
+        wb = open_source(p)
+        found = None
+        for ws in wb.worksheets:
+            for i, vals in enumerate(rows_of(ws)):
+                if i > 6:
+                    break
+                txt = " ".join(str(v) for v in vals)
+                if "Vessel Operation Report" in txt:
+                    found = "report"
+                if "Complete Date" in vals and "PlanType" in vals:
+                    found = "worklist"
+            if found:
+                break
+        wb.close()
+        if found == "report":
+            report = p
+        elif found == "worklist":
+            worklist = p
+        else:
+            warn("File %s tidak dikenali (bukan Vessel Operation Report / Vessel Working List)" % p)
+    return report, worklist
+
+
+DEDUCTIONS = {"IDLE TIME": "IDLE", "NOT DURING": "NOT2", "NOT PRE": "NOT1", "NOT POST": "NOT3"}
+
+
+def parse_report(path):
+    wb = open_source(path)
+    info = {"cranes": [], "qc_stop": [], "vessel_stop": [], "summary": {}}
+    section = None
+    for ws in wb.worksheets:
+        for vals in rows_of(ws):
+            if not vals:
+                continue
+            first = str(vals[0]).strip()
+            joined = " ".join(str(v) for v in vals)
+            m = re.match(r"^(.*?)\s*\(\s*([^)]+?)\s*\)\s*$", joined)
+            if m and "name" not in info and len(vals) == 1 and parse_time(vals[0]) is None:
+                info["name"] = m.group(1).strip()
+                info["voyage_code"] = m.group(2).strip()
+                continue
+            # label waktu (bisa 2 pasang per baris)
+            for i, v in enumerate(vals[:-1]):
+                key = str(v).strip()
+                if key in ("Berthing", "Departure", "Work Start", "Work End"):
+                    info[key] = parse_time(vals[i + 1])
+            if first in ("Container Summary", "Crane Productivity", "QC Stoppage", "Vessel Stoppage"):
+                section = first
+                continue
+            if first in ("GC No.", "Start", "Print Date/Time :") or first.startswith("Print"):
+                continue
+            if section == "Crane Productivity" and first != "Total" and len(vals) >= 10 \
+                    and parse_time(vals[1]):
+                info["cranes"].append({
+                    "code": first, "start": parse_time(vals[1]), "end": parse_time(vals[2]),
+                    "dis": int(float(vals[7])), "load": int(float(vals[8])),
+                    "shift": int(float(vals[9])),
+                })
+            elif section == "QC Stoppage" and len(vals) >= 5 and parse_time(vals[1]):
+                ded_i = next((i for i, v in enumerate(vals) if str(v).strip() in DEDUCTIONS), None)
+                if ded_i is None:
+                    warn("Baris QC stoppage tanpa deduction type dilewati: %s" % vals)
+                    continue
+                info["qc_stop"].append({
+                    "crane": first, "start": parse_time(vals[1]), "end": parse_time(vals[2]),
+                    "reason": str(vals[ded_i - 1]).strip(),
+                    "group": DEDUCTIONS[str(vals[ded_i]).strip()],
+                    "remark": " ".join(str(v).strip() for v in vals[ded_i + 1:]) or None,
+                })
+            elif section == "Vessel Stoppage" and len(vals) >= 4 and parse_time(vals[0]):
+                ded_i = next((i for i, v in enumerate(vals) if str(v).strip() in DEDUCTIONS), None)
+                if ded_i is None:
+                    continue
+                info["vessel_stop"].append({
+                    "crane": "KAPAL", "start": parse_time(vals[0]), "end": parse_time(vals[1]),
+                    "reason": str(vals[ded_i - 1]).strip(),
+                    "group": DEDUCTIONS[str(vals[ded_i]).strip()],
+                    "remark": " ".join(str(v).strip() for v in vals[ded_i + 1:]) or None,
+                })
+    wb.close()
+    for k in ("name", "Berthing", "Departure", "Work Start", "Work End"):
+        if not info.get(k):
+            raise SystemExit("Vessel Operation Report: '%s' tidak ditemukan" % k)
+    return info
+
+
+def parse_worklist(path):
+    wb = open_source(path)
+    ws = wb.worksheets[0]
+    it = ws.iter_rows(values_only=True)
+    header = [str(h).strip() if h is not None else "" for h in next(it)]
+    idx = {h: i for i, h in enumerate(header)}
+    moves = []
+    for r in it:
+        if not r or r[idx["PlanType"]] is None:
+            continue
+        get = lambda k: r[idx[k]] if k in idx else None  # noqa: E731
+        qc = get("Act. QC") or get("QC")
+        moves.append({
+            "type": str(get("PlanType")).strip(),
+            "iso": str(get("ISO") or "").strip(),
+            "qc": str(qc).strip() if qc else None,
+            "time": parse_time(get("Complete Date")),
+            "pol": get("POL"), "pod": get("POD"), "opr": get("OPR"),
+        })
+    wb.close()
+    return moves
+
+
+# ---------------------------------------------------------------- master data
+
+def load_masters(template):
+    wb = openpyxl.load_workbook(template, read_only=True, data_only=True)
+    m = {}
+    m["alat"] = {str(r[0]).strip() for r in wb["Master Alat"].iter_rows(values_only=True) if r[0]}
+    m["agen"] = [str(r[0]).strip() for r in wb["Master agen"].iter_rows(values_only=True) if r[0]]
+    m["port"] = {}
+    for r in wb["PORTCODE"].iter_rows(min_row=2, values_only=True):
+        if r[0] and r[1]:
+            m["port"].setdefault(str(r[1]).strip(), str(r[0]).strip())
+    m["notit"] = []
+    for r in wb["Master NOT IT"].iter_rows(values_only=True):
+        if r[1] and r[3]:
+            m["notit"].append({"desc": str(r[1]).strip(), "kind": str(r[2]).strip(),
+                               "code": str(r[3]).strip(), "lvl": str(r[7] or "").strip()})
+    m["palka"] = {}
+    ws = wb["Master Kapal"]
+    for r in ws.iter_rows(min_row=2, values_only=True):
+        if r and len(r) > 17 and r[1]:
+            m["palka"][norm(r[1])] = (r[16], r[17])
+    m["summary_labels"] = [(i + 1, r[1]) for i, r in
+                           enumerate(wb["Summary_NOT_IT"].iter_rows(values_only=True)) if len(r) > 1]
+    wb.close()
+    return m
+
+
+def notit_label(e):
+    return "%s - %s" % (e["code"], e["desc"])
+
+
+def map_reason(reason, group, masters):
+    """Teks alasan TOS + grup (IDLE/NOT1/NOT2/NOT3) -> entri Master NOT IT."""
+    code_m = re.match(r"^([A-Z0-9]{4,6}?)\d*\s*:\s*(.*)$", reason)
+    if code_m:
+        for e in masters["notit"]:
+            if reason.upper().startswith(e["code"]):
+                return e
+        reason = code_m.group(2)
+    lvl = {"NOT1": "N1", "NOT2": "N2", "NOT3": "N3"}.get(group)
+    for e in masters["notit"]:
+        if norm(e["desc"]) != norm(reason):
+            continue
+        if group == "IDLE" and e["kind"] == "IDLE":
+            return e
+        if lvl and e["kind"] == "NOT" and e["code"].startswith(lvl):
+            return e
+    return None
+
+
+# ---------------------------------------------------------------- olah data
+
+def crane_name(code, masters, cfg):
+    mapping = cfg.get("nama_crane", {})
+    if code in mapping:
+        return mapping[code]
+    if code in masters["alat"]:
+        return code
+    cand = "Q" + code
+    if cand in masters["alat"]:
+        return cand
+    warn("Crane %s tidak ada di Master Alat; nama dipakai apa adanya" % code)
+    return code
+
+
+def hourly_buckets(commence, complete):
+    """Sama dengan rumus L33/M33 di template: commence -> jam bulat berikutnya, dst."""
+    out = []
+    start = commence
+    while start is not None and len(out) < 168:
+        end = start.replace(minute=0) + dt.timedelta(hours=1)
+        out.append((start, end))
+        if end >= complete:
+            break
+        start = end
+    return out
+
+
+def bucket_index(buckets, t):
+    if t < buckets[0][1]:
+        return 0
+    for i, (a, b) in enumerate(buckets):
+        if a <= t < b:
+            return i
+    return len(buckets) - 1
+
+
+def teus_formula(moves):
+    n20 = sum(1 for m in moves if m["iso"][:1] == "2")
+    n40 = len(moves) - n20
+    return "=%d*1+%d*2" % (n20, n40)
+
+
+def most_common(values):
+    c = collections.Counter(v for v in values if v)
+    return c.most_common(1)[0][0] if c else None
+
+
+def build_analysis(rows):
+    by = collections.defaultdict(lambda: [0, collections.Counter()])
+    for r in rows:
+        mins = (r["end"] - r["start"]).total_seconds() / 60
+        desc = r["entry"]["desc"] if r["entry"] else r["reason"]
+        key = (r["group"], re.sub(r"\s+", " ", desc).strip())
+        by[key][0] += mins
+        if r.get("remark"):
+            by[key][1][r["remark"]] += mins
+    notd = sorted([(k[1], v) for k, v in by.items() if k[0] == "NOT2"], key=lambda x: -x[1][0])
+    idle = sorted([(k[1], v) for k, v in by.items() if k[0] == "IDLE"], key=lambda x: -x[1][0])
+    vessel = sorted([(k[1], v) for k, v in by.items() if k[0] in ("NOT1", "NOT3")],
+                    key=lambda x: -x[1][0])
+    parts = []
+    if notd:
+        d, (m, rem) = notd[0]
+        txt = "Hambatan terbesar adalah %s (NOT During) %s jam" % (d, fmt_jam(m))
+        if rem:
+            txt += ", berupa %s" % ", ".join(k.lower() for k, _ in rem.most_common(2))
+        parts.append(txt + ".")
+    if idle:
+        d, (m, rem) = idle[0]
+        txt = "Idle tertinggi adalah %s %s jam" % (d, fmt_jam(m))
+        if len(idle) > 1:
+            d2, (m2, rem2) = idle[1]
+            txt += ", ditambah %s %s jam" % (d2, fmt_jam(m2))
+            rem = rem + rem2
+        if rem:
+            txt += ", terutama karena %s" % ", ".join(k for k, _ in rem.most_common(3))
+        parts.append(txt + ".")
+    others = [(d, v[0]) for d, v in idle[2:5]] + [(d, v[0]) for d, v in vessel[:2]]
+    others = [o for o in sorted(others, key=lambda x: -x[1]) if o[1] > 0][:4]
+    if others:
+        parts.append("Hambatan lain: " + ", ".join("%s %s jam" % (d.lower(), fmt_jam(m))
+                                                   for d, m in others) + ".")
+    return " ".join(parts)
+
+
+# ---------------------------------------------------------------- utama
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--template", required=True, help="template .xlsm kosong")
+    ap.add_argument("--sumber", nargs="+", required=True,
+                    help="Vessel Operation Report dan Vessel Working List (.xlsx), urutan bebas")
+    ap.add_argument("--out", required=True, help="file hasil .xlsm, atau folder (nama file dibuat otomatis)")
+    ap.add_argument("--config", help="JSON opsional (lihat config.contoh.json)")
+    ap.add_argument("--ata", help="ATA, format 'YYYY-MM-DD HH:MM' (tidak ada di export TOS)")
+    ap.add_argument("--voyage", help="voyage in/out, mis. '02/2026' (default dari kode voyage TOS)")
+    ap.add_argument("--shipping-line", help="nama shipping line sesuai Master agen")
+    ap.add_argument("--analisis", help="teks remarks Vessel_Information!DK8 (default: draf otomatis)")
+    ap.add_argument("--json-ringkasan", help="tulis ringkasan hasil ke file JSON")
+    a = ap.parse_args()
+
+    cfg = {}
+    if a.config:
+        with open(a.config, encoding="utf-8") as f:
+            cfg = json.load(f)
+    for k in ("ata", "voyage", "shipping_line", "analisis"):
+        v = getattr(a, k)
+        if v:
+            cfg[k] = v
+
+    report_p, work_p = detect_sources(a.sumber)
+    if not report_p:
+        raise SystemExit("Vessel Operation Report tidak ditemukan di --sumber")
+    if not work_p:
+        raise SystemExit("Vessel Working List tidak ditemukan di --sumber")
+    rep = parse_report(report_p)
+    moves = parse_worklist(work_p)
+    masters = load_masters(a.template)
+
+    atb, atd = rep["Berthing"], rep["Departure"]
+    commence, complete = rep["Work Start"], rep["Work End"]
+    ata = parse_time(cfg.get("ata"))
+    if cfg.get("ata") and not ata:
+        raise SystemExit("Format ATA tidak dikenali: %r" % cfg["ata"])
+
+    # ---- crane
+    cranes = sorted(rep["cranes"], key=lambda c: c["start"])
+    if len(cranes) > 4:
+        raise SystemExit("Template hanya menampung 4 crane, sumber berisi %d" % len(cranes))
+    for c in cranes:
+        c["name"] = crane_name(c["code"], masters, cfg)
+        cm = [m for m in moves if m["qc"] == c["code"]]
+        c["moves"] = cm
+        n_dis = sum(1 for m in cm if m["type"] == "DS")
+        n_load = sum(1 for m in cm if m["type"] == "LD")
+        if (n_dis, n_load) != (c["dis"], c["load"]):
+            warn("Jumlah B/M %s beda: Working List %d/%d vs Operation Report %d/%d"
+                 % (c["code"], n_dis, n_load, c["dis"], c["load"]))
+    other_types = collections.Counter(m["type"] for m in moves if m["type"] not in ("DS", "LD"))
+    if other_types:
+        warn("PlanType lain di Working List dihitung sebagai OTH (shifting): %s" % dict(other_types))
+    known = {c["code"] for c in cranes}
+    stray = collections.Counter(m["qc"] for m in moves if m["qc"] not in known)
+    if stray:
+        warn("Container dengan crane di luar Crane Productivity diabaikan: %s" % dict(stray))
+
+    # ---- stoppage
+    by_code = {c["code"]: c for c in cranes}
+    rows = []
+    for s in sorted(rep["qc_stop"], key=lambda s: (
+            [c["code"] for c in cranes].index(s["crane"]) if s["crane"] in by_code else 99, s["start"])):
+        c = by_code.get(s["crane"])
+        if not c:
+            warn("Stoppage crane %s tidak ada di Crane Productivity, dilewati" % s["crane"])
+            continue
+        e = map_reason(s["reason"], s["group"], masters)
+        if not e:
+            warn("Alasan '%s' (%s) tidak ada di Master NOT IT; ditulis apa adanya"
+                 % (s["reason"], s["group"]))
+        # aturan validasi macro: IDLE/NOT2 harus di dalam jam kerja crane
+        if s["start"] < c["start"]:
+            warn("%s %s mulai %s sebelum crane mulai; disesuaikan ke %s"
+                 % (c["name"], s["reason"], fmt_t(s["start"]), fmt_t(c["start"])))
+            s["start"] = c["start"]
+        if s["end"] > c["end"]:
+            warn("%s %s selesai %s setelah crane selesai; disesuaikan ke %s"
+                 % (c["name"], s["reason"], fmt_t(s["end"]), fmt_t(c["end"])))
+            s["end"] = c["end"]
+        if s["start"] > s["end"]:
+            warn("%s %s di luar jam kerja crane, dilewati" % (c["name"], s["reason"]))
+            continue
+        rows.append(dict(s, entry=e, alat=c["name"]))
+
+    # cek tumpang tindih per crane
+    for c in cranes:
+        rs = sorted([r for r in rows if r["alat"] == c["name"]], key=lambda r: r["start"])
+        for p, q in zip(rs, rs[1:]):
+            if q["start"] < p["end"]:
+                warn("Tumpang tindih %s: %s %s-%s dan %s %s-%s (durasi terhitung dua kali)"
+                     % (c["name"], p["reason"], p["start"].strftime("%H:%M"), p["end"].strftime("%H:%M"),
+                        q["reason"], q["start"].strftime("%H:%M"), q["end"].strftime("%H:%M")))
+
+    vessel_rows = []
+    for s in rep["vessel_stop"]:
+        e = map_reason(s["reason"], s["group"], masters)
+        ok = (s["group"] == "NOT1" and atb <= s["start"] <= commence and s["end"] <= commence) or \
+             (s["group"] == "NOT3" and complete <= s["start"] and s["end"] <= atd)
+        if not ok:
+            warn("Vessel stoppage %s %s s/d %s (%s) di luar periode %s, dilewati"
+                 % (s["reason"], fmt_t(s["start"]), fmt_t(s["end"]), s["group"],
+                    "ATB-Commence" if s["group"] == "NOT1" else "Complete-ATD"))
+            continue
+        vessel_rows.append(dict(s, entry=e, alat="KAPAL"))
+    not3_cfg = cfg.get("not3_default", "N3EWP - Waiting Time Pilot / Tug")
+    if not3_cfg and atd > complete and not any(r["group"] == "NOT3" for r in vessel_rows):
+        code = not3_cfg.split(" - ")[0].strip()
+        e = next((x for x in masters["notit"] if x["code"] == code), None)
+        vessel_rows.append({"group": "NOT3", "reason": not3_cfg, "entry": e, "alat": "KAPAL",
+                            "start": complete, "end": atd, "remark": cfg.get("not3_remark"),
+                            "auto": True})
+    rows += vessel_rows
+    if len(rows) > 99:
+        raise SystemExit("Baris NOT/IDLE (%d) melebihi kapasitas template (99)" % len(rows))
+
+    # ---- info kapal
+    name = rep["name"]
+    lds = [m for m in moves if m["type"] == "LD"]
+    dss = [m for m in moves if m["type"] == "DS"]
+    pod_code = most_common(m["pod"] for m in lds) or most_common(m["pol"] for m in dss)
+    pol_code = most_common(m["pol"] for m in lds) or most_common(m["pod"] for m in dss)
+    ports = {str(m[k]) for m in moves for k in ("pol", "pod") if m[k]}
+    service = cfg.get("services") or ("Domestik" if ports and all(p.startswith("ID") for p in ports)
+                                      else "International")
+    voyage = cfg.get("voyage")
+    if not voyage:
+        num = re.findall(r"\d+", rep.get("voyage_code", ""))
+        voyage = "%02d/%d" % (int(num[-1]), atb.year) if num else None
+        if not voyage:
+            warn("Voyage tidak bisa dibaca dari kode TOS; isi manual")
+    shipping = cfg.get("shipping_line")
+    if not shipping:
+        opr = most_common(m["opr"] for m in moves)
+        shipping = cfg.get("operator_ke_agen", {}).get(opr) if opr else None
+        if not shipping:
+            first = name.split()[0].upper()
+            cands = [g for g in masters["agen"] if g.upper().split()[0] == first]
+            shipping = cands[0] if len(cands) == 1 else None
+        if not shipping:
+            warn("Shipping line tidak diketahui (OPR %s); isi D4 manual atau pakai --shipping-line" % opr)
+    elif shipping not in masters["agen"]:
+        warn("Shipping line '%s' tidak ada di Master agen" % shipping)
+    palka = cfg.get("tipe_palka")
+    mk = masters["palka"].get(norm(name))
+    if not palka and mk and mk[1]:
+        palka = mk[1]
+    if not ata:
+        warn("ATA tidak ada di export TOS; E12 dikosongkan (pakai --ata)")
+
+    # ---- tulis
+    wb = Workbook(a.template)
+    sh = wb.sheet("Input Data")
+    sh.set("D3", name)
+    if shipping:
+        sh.set("D4", shipping)
+    if voyage:
+        sh.set("D5", voyage)
+        sh.set("D6", cfg.get("voyage_out", voyage))
+    if pod_code:
+        sh.set("H4", masters["port"].get(pod_code, pod_code))
+    if pol_code:
+        sh.set("H5", masters["port"].get(pol_code, pol_code))
+    sh.set("D9", service)
+    if cfg.get("jumlah_ponton") is not None:
+        sh.set("D10", cfg["jumlah_ponton"])
+    if palka:
+        sh.set("D11", palka)
+    for r, t in ((12, ata), (13, atb), (14, commence), (15, complete), (16, atd)):
+        if t:
+            sh.set("D%d" % r, t)
+            sh.set("E%d" % r, t)
+
+    sh.set("E20", len(dss))
+    sh.set("F20", len(lds))
+    sh.set("E21", teus_formula(dss))
+    sh.set("F21", teus_formula(lds))
+
+    buckets = hourly_buckets(commence, complete)
+    for i, c in enumerate(cranes):
+        r = 39 + i
+        sh.set("C%d" % r, c["name"])
+        if i == 0 and c["start"] == commence:
+            pass  # E39 sudah berisi rumus =E14
+        else:
+            sh.set("E%d" % r, c["start"])
+        sh.set("F%d" % r, c["end"])
+        n_dis = sum(1 for m in c["moves"] if m["type"] == "DS")
+        n_load = sum(1 for m in c["moves"] if m["type"] == "LD")
+        sh.set("L%d" % (20 + i), n_dis)
+        sh.set("M%d" % (20 + i), n_load)
+        counts = collections.defaultdict(lambda: [0, 0, 0])
+        for m in c["moves"]:
+            if not m["time"]:
+                continue
+            k = {"DS": 0, "LD": 1}.get(m["type"], 2)
+            counts[bucket_index(buckets, m["time"])][k] += 1
+        base = 14 + 4 * i  # N=14
+        for b, (d, l, o) in counts.items():
+            row = 33 + b
+            for off, val in ((0, d), (1, l), (2, o)):
+                if val:
+                    sh.set("%s%d" % (num_to_col(base + off), row), val)
+        c["hourly"] = [counts[b][:2] for b in range(len(buckets))]
+
+    for i, al in enumerate(cfg.get("alat_lapangan", [])[:5]):
+        r = 47 + i
+        if al.get("jenis"):
+            sh.set("C%d" % r, al["jenis"])
+        if al.get("jumlah") is not None:
+            sh.set("E%d" % r, al["jumlah"])
+        if al.get("keterangan"):
+            sh.set("F%d" % r, al["keterangan"])
+    if not cfg.get("alat_lapangan"):
+        warn("Alat lapangan (RTG/HT/SL/RS) tidak ada di export TOS; baris 47-51 tidak diisi")
+
+    sh.set("H56", "=E14")  # NOT1 bawaan template: ATB s/d Commence
+    for i, rw in enumerate(rows):
+        r = 57 + i
+        sh.set("C%d" % r, rw["group"])
+        sh.set("D%d" % r, notit_label(rw["entry"]) if rw["entry"] else rw["reason"])
+        sh.set("E%d" % r, rw["alat"])
+        sh.set("G%d" % r, rw["start"])
+        sh.set("H%d" % r, rw["end"])
+        if rw.get("remark"):
+            sh.set("J%d" % r, rw["remark"])
+
+    # ---- Summary_NOT_IT
+    all_rows = rows + [{"group": "NOT1", "start": atb, "end": commence,
+                        "entry": next((x for x in masters["notit"] if x["code"] == "N1ILU"), None)}]
+    mins_by_code = collections.Counter()
+    for rw in all_rows:
+        if rw["entry"]:
+            mins_by_code[rw["entry"]["code"]] += (rw["end"] - rw["start"]).total_seconds() / 60
+    ss = wb.sheet("Summary_NOT_IT")
+    section = None
+    summary_out = {}
+    special = {"waiting truck / container (heavy traffic)": "ITWTH"}
+    for rown, label in masters["summary_labels"]:
+        if not isinstance(label, str) or not label.strip():
+            continue
+        lab = norm(label)
+        if lab.startswith("not pre"):
+            section = "N1"; continue
+        if lab.startswith("not during"):
+            section = "N2"; continue
+        if lab.startswith("idle"):
+            section = "IDLE"; continue
+        if lab.startswith("not post"):
+            section = "N3"; continue
+        if section is None or ss.has_formula("C%d" % rown) or ss.has_formula("B%d" % rown):
+            continue  # baris rumus (array formula) dibiarkan
+        code = None
+        m = re.match(r"^([A-Z0-9]{4,6})\s*-", label.strip())
+        if m:
+            code = m.group(1)
+        elif lab in special and section == "IDLE":
+            code = special[lab]
+        else:
+            for e in masters["notit"]:
+                if norm(e["desc"]) == lab and (
+                        (section == "IDLE" and e["kind"] == "IDLE") or
+                        (section != "IDLE" and e["code"].startswith(section))):
+                    code = e["code"]
+                    break
+        if not code:
+            continue
+        hours = mins_by_code.get(code, 0) / 60.0
+        ss.set("C%d" % rown, round(hours, 10))
+        if hours:
+            summary_out[label.replace("\n", " ")] = round(hours, 2)
+
+    analysis = cfg.get("analisis") or build_analysis(rows)
+    if analysis:
+        wb.sheet("Vessel_Information").set("DK8", analysis)
+
+    out = a.out
+    if os.path.isdir(out):
+        # pola nama template: dd-mm-yy_Laporan_Kinerja_Kapal_<Nama_Kapal>_Voyage_<vv>_.xlsm
+        vv = (voyage or "").split("/")[0] or "00"
+        out = os.path.join(out, "%s_Laporan_Kinerja_Kapal_%s_Voyage_%s_.xlsm" % (
+            atd.strftime("%d-%m-%y"), re.sub(r"\W+", "_", name).strip("_"), vv))
+    a.out = out
+    wb.save(out)
+
+    ringkasan = {
+        "output": a.out,
+        "kapal": name, "voyage": voyage, "shipping_line": shipping,
+        "pol": masters["port"].get(pol_code, pol_code), "pod": masters["port"].get(pod_code, pod_code),
+        "ATA": fmt_t(ata), "ATB": fmt_t(atb), "Commence": fmt_t(commence),
+        "Complete": fmt_t(complete), "ATD": fmt_t(atd),
+        "bongkar_box": len(dss), "muat_box": len(lds),
+        "teus_bongkar": teus_formula(dss), "teus_muat": teus_formula(lds),
+        "crane": [{"nama": c["name"], "mulai": fmt_t(c["start"]), "selesai": fmt_t(c["end"]),
+                   "bongkar": c["dis"], "muat": c["load"]} for c in cranes],
+        "jumlah_baris_not_idle": len(rows) + 1,
+        "summary_not_it_jam": summary_out,
+        "analisis_DK8": analysis,
+        "peringatan": PERINGATAN,
+    }
+    if a.json_ringkasan:
+        with open(a.json_ringkasan, "w", encoding="utf-8") as f:
+            json.dump(ringkasan, f, ensure_ascii=False, indent=2)
+    print(json.dumps(ringkasan, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

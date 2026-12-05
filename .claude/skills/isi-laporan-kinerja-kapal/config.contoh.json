@@ -1,0 +1,25 @@
+{
+  "ata": "2026-11-30 10:00",
+  "voyage": "02/2026",
+  "voyage_out": "02/2026",
+  "shipping_line": "MERATUS LINE, PT",
+  "operator_ke_agen": {
+    "MRT": "MERATUS LINE, PT"
+  },
+  "tipe_palka": "Hidrolik & Non Hidrolik",
+  "jumlah_ponton": null,
+  "nama_crane": {
+    "CC04": "QCC04",
+    "CC05": "QCC05"
+  },
+  "alat_lapangan": [
+    {"jenis": "RTG", "jumlah": 9, "keterangan": "RTG 05,07,08,09,11,12,13,15,16"},
+    {"jenis": "HEADTRUCK", "jumlah": 8, "keterangan": "HT 20, 07, 24, 21, 18, 25, 10, 23"},
+    {"jenis": "SIDELOADER", "jumlah": 3, "keterangan": "SL 01, SL 02, SL 03"},
+    {"jenis": "RS", "jumlah": 1, "keterangan": "RS 01"},
+    {"jenis": "E-RTG", "jumlah": 4, "keterangan": "E-RTG 1, 2, 3, 4"}
+  ],
+  "not3_default": "N3EWP - Waiting Time Pilot / Tug",
+  "not3_remark": null,
+  "analisis": null
+}
