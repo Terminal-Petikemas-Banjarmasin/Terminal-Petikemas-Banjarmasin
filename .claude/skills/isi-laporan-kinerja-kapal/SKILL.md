@@ -26,7 +26,7 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
      --template <template.xlsm> \
      --sumber <file1.xlsx> <file2.xlsx> [vessel_voyage.pdf] [manning.pdf] \
      --out <folder-hasil>/ \
-     [--ata "YYYY-MM-DD HH:MM"] [--voyage "02/2026"] [--shipping-line "..."] \
+     [--ata "YYYY-MM-DD HH:MM"] [--voyage "BJ596S"] [--shipping-line "..."] \
      [--config config.json] [--json-ringkasan ringkasan.json]
    ```
 
