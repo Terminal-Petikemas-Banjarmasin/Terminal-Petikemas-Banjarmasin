@@ -35,6 +35,18 @@ import macro_sim  # noqa: E402
 
 PERINGATAN = []
 
+# Kode operator (kolom OPR di Vessel Working List) -> nama di sheet "Master agen".
+# Bisa ditambah/ditimpa lewat "operator_ke_agen" di config.json.
+OPERATOR_KE_AGEN = {
+    "MRT": "MERATUS LINE, PT",
+    "SPL": "SALAM PACIFIC INDONESIA LINES, PT",
+    "TNT": "TANTO INTIM LINE, PT",
+    "ICL": "INDO CONTAINER LINES, PT",
+    "PAN": "PELAYARAN NUSANTARA PANURJWAN, PT",
+    "CTP": "CARAKA TIRTA PERKASA, PT",
+    "TMS": "TEMAS SHIPPING, PT",
+}
+
 
 def warn(msg):
     PERINGATAN.append(msg)
@@ -745,7 +757,9 @@ def main():
     shipping = cfg.get("shipping_line")
     if not shipping:
         opr = most_common(m["opr"] for m in moves)
-        shipping = cfg.get("operator_ke_agen", {}).get(opr) if opr else None
+        peta = dict(OPERATOR_KE_AGEN, **{str(k).upper(): v for k, v in
+                                          (cfg.get("operator_ke_agen") or {}).items()})
+        shipping = peta.get(str(opr).strip().upper()) if opr else None
         if not shipping:
             first = name.split()[0].upper()
             cands = [g for g in masters["agen"] if g.upper().split()[0] == first]

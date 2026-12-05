@@ -42,7 +42,19 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
 ## Yang diisi script
 
 **Input Data**
-- D3 nama kapal; D4 shipping line (dari `operator_ke_agen`, atau nama agen di *Master agen* yang kata pertamanya sama dengan nama kapal, misalnya MERATUS jadi `MERATUS LINE, PT`).
+- D3 nama kapal; D4 shipping line dari kode OPR terbanyak di Working List, lewat tabel bawaan `OPERATOR_KE_AGEN` di `isi_laporan.py` (bisa ditambah/ditimpa `operator_ke_agen` di config):
+
+  | OPR | Shipping line (Master agen) |
+  |---|---|
+  | MRT | MERATUS LINE, PT |
+  | SPL | SALAM PACIFIC INDONESIA LINES, PT |
+  | TNT | TANTO INTIM LINE, PT |
+  | ICL | INDO CONTAINER LINES, PT |
+  | PAN | PELAYARAN NUSANTARA PANURJWAN, PT |
+  | CTP | CARAKA TIRTA PERKASA, PT |
+  | TMS | TEMAS SHIPPING, PT |
+
+  Kode lain: nama agen di *Master agen* yang kata pertamanya sama dengan nama kapal; jika tidak ada, peringatan dan D4 diisi manual.
 - D5/D6 voyage in/out dari kolom **OPR. Voyage** di Vessel Voyage (bukan kode TOS `MGON-0002`). Formatnya "voyage in / voyage out". Untuk kode berhuruf, akhiran /tahun dibuang: `BJ596S/2026 / BJ596S/2026` jadi `BJ596S` (dikonfirmasi pengguna). Voyage angka dipertahankan apa adanya: `18/2026` tetap `18/2026`, `07/26 / 08/26` jadi in `07/26` dan out `08/26`. Di PDF teks kolom ini sering terpotong ke beberapa baris; script menyambungnya kembali. Jika Vessel Voyage tidak dilampirkan, D5/D6 dikosongkan dan muncul peringatan.
 - H4 POD dan H5 POL: pelabuhan tujuan dan asal muatan LD, diubah ke nama lewat sheet PORTCODE. Mengikuti contoh: H5 = BANJARMASIN.
 - D9 Domestik jika semua kode pelabuhan diawali `ID`, selain itu International. D11 tipe palka dari *Master Kapal* jika ada; jika tidak, nilai bawaan template dipertahankan.
