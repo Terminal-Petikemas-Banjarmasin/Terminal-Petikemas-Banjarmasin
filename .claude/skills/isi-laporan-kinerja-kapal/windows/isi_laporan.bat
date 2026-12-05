@@ -5,6 +5,14 @@ cd /d "%~dp0"
 set PYTHONIOENCODING=utf-8
 title Isi Laporan Kinerja Kapal
 
+if not exist "program\jalankan.py" (
+    echo File zip belum diekstrak.
+    echo Tutup jendela ini, klik kanan LaporanKinerjaKapal.zip, pilih "Extract All...",
+    echo lalu buka folder hasil ekstrak dan klik dua kali isi_laporan.bat dari sana.
+    pause
+    exit /b 1
+)
+
 set "PY="
 py -3 --version >nul 2>nul && set "PY=py -3"
 if not defined PY (
