@@ -84,30 +84,114 @@ def open_source(path):
     return openpyxl.load_workbook(path, data_only=True)
 
 
+def pdf_text(path):
+    import subprocess
+    try:
+        return subprocess.run(["pdftotext", "-layout", path, "-"], check=True,
+                              capture_output=True, text=True).stdout
+    except (OSError, subprocess.CalledProcessError) as e:
+        warn("PDF %s tidak bisa dibaca (perlu pdftotext/poppler-utils): %s" % (path, e))
+        return ""
+
+
 def detect_sources(paths):
-    report = worklist = None
+    found_all = {}
     for p in paths:
-        wb = open_source(p)
         found = None
-        for ws in wb.worksheets:
-            for i, vals in enumerate(rows_of(ws)):
-                if i > 6:
-                    break
-                txt = " ".join(str(v) for v in vals)
-                if "Vessel Operation Report" in txt:
-                    found = "report"
-                if "Complete Date" in vals and "PlanType" in vals:
-                    found = "worklist"
+        if p.lower().endswith(".pdf"):
+            txt = pdf_text(p)
+            if "VESSEL VOYAGE" in txt:
+                found = "voyage"
+            elif "MANNING & DEPLOYMENT" in txt.upper():
+                found = "manning"
             if found:
-                break
-        wb.close()
-        if found == "report":
-            report = p
-        elif found == "worklist":
-            worklist = p
+                found_all[found] = txt
         else:
-            warn("File %s tidak dikenali (bukan Vessel Operation Report / Vessel Working List)" % p)
-    return report, worklist
+            wb = open_source(p)
+            for ws in wb.worksheets:
+                for i, vals in enumerate(rows_of(ws)):
+                    if i > 6:
+                        break
+                    txt = " ".join(str(v) for v in vals)
+                    if "Vessel Operation Report" in txt:
+                        found = "report"
+                    if "Complete Date" in vals and "PlanType" in vals:
+                        found = "worklist"
+                if found:
+                    break
+            wb.close()
+            if found:
+                found_all[found] = p
+        if not found:
+            warn("File %s tidak dikenali (bukan Vessel Operation Report / Vessel Working List / "
+                 "Vessel Voyage / Manning & Deployment)" % p)
+    return found_all
+
+
+def parse_voyage_pdf(txt, voyage_code):
+    """Baris Vessel Voyage untuk kode voyage TOS (mis. MGON-0002) -> ATA (kolom ATA(ETA))."""
+    lines = txt.splitlines()
+    for i, line in enumerate(lines):
+        if not re.search(r"\b%s\b" % re.escape(voyage_code), line):
+            continue
+        times = re.findall(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", line)
+        out = {"ata": parse_time(times[0]) if times else None}
+        return out
+    warn("Kode voyage %s tidak ditemukan di PDF Vessel Voyage" % voyage_code)
+    return {}
+
+
+def parse_manning_pdf(txt, vessel_name):
+    """Ambil blok BERTH yang memuat kapal, lalu daftar alat lapangan seperti format contoh."""
+    lines = txt.splitlines()
+    starts = [i for i, l in enumerate(lines) if re.search(r"\bBERTH \d+\b", l)
+              and "ALLOCATION" not in l]
+    ends = [i for i, l in enumerate(lines) if "YARD OPERATION" in l]
+    for k, st in enumerate(starts):
+        en = starts[k + 1] if k + 1 < len(starts) else (min([e for e in ends if e > st] or [len(lines)]))
+        block = lines[st:en]
+        if not any(vessel_name.upper() in l.upper() and "VESSEL NAME" in l.upper() for l in block):
+            continue
+        berth = re.search(r"BERTH (\d+)", lines[st]).group(1)
+        shift = next((l.strip() for l in lines[:6] if "JAM" in l.upper()), "")
+        units = collections.OrderedDict()
+        for l in block:
+            for m in re.finditer(r"\b(E-RTG|RTG|RMGC|RS|SL)\s+(\d+)\s{2,}(\S[^\n]*?)(?=\s{2,}|$)", l):
+                units[(m.group(1), m.group(2))] = m.group(3).strip().upper()
+        hts = re.findall(r"\d+\.\s*HT\s*(\d+)", "\n".join(block))
+
+        def ok(kind):
+            return sorted([n for (k2, n), op in units.items() if k2 == kind and op != "BREAKDOWN"],
+                          key=int)
+
+        def bd(kind):
+            return sorted([n for (k2, n), op in units.items() if k2 == kind and op == "BREAKDOWN"],
+                          key=int)
+
+        alat = []
+        rtg, rtg_bd = ok("RTG"), bd("RTG")
+        if rtg or rtg_bd:
+            ket = "RTG " + ",".join(rtg)
+            if rtg_bd:
+                ket += " (RTG %s breakdown)" % (" & ".join(", ".join(rtg_bd).rsplit(", ", 1)))
+            alat.append({"jenis": "RTG", "jumlah": len(rtg), "keterangan": ket})
+        if hts:
+            alat.append({"jenis": "HEADTRUCK", "jumlah": len(hts),
+                         "keterangan": "HT %s (Berth %s - %s)" % (", ".join(hts), berth, vessel_name)})
+        sl = ok("SL")
+        if sl:
+            alat.append({"jenis": "SIDELOADER", "jumlah": len(sl),
+                         "keterangan": ", ".join("SL " + n for n in sl)})
+        rs = ok("RS")
+        if rs:
+            alat.append({"jenis": "RS", "jumlah": len(rs), "keterangan": ", ".join("RS " + n for n in rs)})
+        ertg = ok("E-RTG")
+        if ertg:
+            alat.append({"jenis": "E-RTG", "jumlah": len(ertg),
+                         "keterangan": "E-RTG " + ", ".join(ertg)})
+        return {"alat_lapangan": alat, "berth": berth, "shift": shift}
+    warn("Kapal %s tidak ditemukan di PDF Manning & Deployment" % vessel_name)
+    return {}
 
 
 DEDUCTIONS = {"IDLE TIME": "IDLE", "NOT DURING": "NOT2", "NOT PRE": "NOT1", "NOT POST": "NOT3"}
@@ -338,7 +422,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--template", required=True, help="template .xlsm kosong")
     ap.add_argument("--sumber", nargs="+", required=True,
-                    help="Vessel Operation Report dan Vessel Working List (.xlsx), urutan bebas")
+                    help="Vessel Operation Report & Vessel Working List (.xlsx), opsional PDF Vessel Voyage & Manning Deployment; urutan bebas")
     ap.add_argument("--out", required=True, help="file hasil .xlsm, atau folder (nama file dibuat otomatis)")
     ap.add_argument("--config", help="JSON opsional (lihat config.contoh.json)")
     ap.add_argument("--ata", help="ATA, format 'YYYY-MM-DD HH:MM' (tidak ada di export TOS)")
@@ -357,14 +441,26 @@ def main():
         if v:
             cfg[k] = v
 
-    report_p, work_p = detect_sources(a.sumber)
-    if not report_p:
+    src = detect_sources(a.sumber)
+    if "report" not in src:
         raise SystemExit("Vessel Operation Report tidak ditemukan di --sumber")
-    if not work_p:
+    if "worklist" not in src:
         raise SystemExit("Vessel Working List tidak ditemukan di --sumber")
-    rep = parse_report(report_p)
-    moves = parse_worklist(work_p)
+    rep = parse_report(src["report"])
+    moves = parse_worklist(src["worklist"])
     masters = load_masters(a.template)
+    sumber_info = {}
+    if "voyage" in src and rep.get("voyage_code"):
+        vi = parse_voyage_pdf(src["voyage"], rep["voyage_code"])
+        if vi.get("ata") and not cfg.get("ata"):
+            cfg["ata"] = vi["ata"].strftime("%Y-%m-%d %H:%M")
+            sumber_info["ata_dari"] = "PDF Vessel Voyage"
+    if "manning" in src:
+        mi = parse_manning_pdf(src["manning"], rep["name"])
+        if mi.get("alat_lapangan") and not cfg.get("alat_lapangan"):
+            cfg["alat_lapangan"] = mi["alat_lapangan"]
+            sumber_info["alat_lapangan_dari"] = "Manning & Deployment Berth %s, %s" % (
+                mi["berth"], mi["shift"])
 
     atb, atd = rep["Berthing"], rep["Departure"]
     commence, complete = rep["Work Start"], rep["Work End"]
@@ -632,6 +728,8 @@ def main():
                    "bongkar": c["dis"], "muat": c["load"]} for c in cranes],
         "jumlah_baris_not_idle": len(rows) + 1,
         "summary_not_it_jam": summary_out,
+        "alat_lapangan": cfg.get("alat_lapangan", []),
+        "sumber_tambahan": sumber_info,
         "analisis_DK8": analysis,
         "peringatan": PERINGATAN,
     }

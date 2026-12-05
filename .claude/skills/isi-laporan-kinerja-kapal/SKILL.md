@@ -1,6 +1,6 @@
 ---
 name: isi-laporan-kinerja-kapal
-description: Isi otomatis template Excel "Laporan Kinerja Kapal" (.xlsm, TPK Banjarmasin) dari export TOS, yaitu Vessel Operation Report dan Vessel Working List. Pakai skill ini saat pengguna melampirkan template laporan kinerja kapal (dd-mm-yy_Laporan_Kinerja_Kapal_...xlsm) bersama file export TOS (.xlsx), atau minta laporan kinerja kapal/voyage diisi, dibuat, atau di-generate.
+description: Isi otomatis template Excel "Laporan Kinerja Kapal" (.xlsm, TPK Banjarmasin) dari export TOS (Vessel Operation Report dan Vessel Working List), ditambah PDF Vessel Voyage untuk ATA dan PDF Manning & Deployment untuk alat lapangan. Pakai skill ini saat pengguna melampirkan template laporan kinerja kapal (dd-mm-yy_Laporan_Kinerja_Kapal_...xlsm) bersama file export TOS (.xlsx), atau minta laporan kinerja kapal/voyage diisi, dibuat, atau di-generate.
 ---
 
 # Isi Laporan Kinerja Kapal
@@ -11,6 +11,8 @@ Skill ini mengisi template `.xlsm` dengan data dari dua export TOS:
 |---|---|---|
 | **Vessel Operation Report** | sheet `Page 1`, judul "Vessel Operation Report" | nama kapal dan kode voyage, Berthing, Work Start/End, Departure, Crane Productivity, QC Stoppage, Vessel Stoppage |
 | **Vessel Working List** | kolom `PlanType`, `ISO`, `Act. QC`, `Complete Date` | satu baris per container (DS = bongkar, LD = muat) |
+| **Vessel Voyage** (PDF, opsional) | teks "VESSEL VOYAGE" | ATA: kolom ATA(ETA) pada baris kode voyage TOS (mis. `MGON-0002`) |
+| **Manning & Deployment** (PDF, opsional) | teks "MANNING & DEPLOYMENT" | alat lapangan dari blok BERTH yang memuat kapal: RTG (beserta yang breakdown), HT, SL, RS, E-RTG |
 
 Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
 
@@ -22,7 +24,7 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
    ```bash
    python3 -I .claude/skills/isi-laporan-kinerja-kapal/scripts/isi_laporan.py \
      --template <template.xlsm> \
-     --sumber <file1.xlsx> <file2.xlsx> \
+     --sumber <file1.xlsx> <file2.xlsx> [vessel_voyage.pdf] [manning.pdf] \
      --out <folder-hasil>/ \
      [--ata "YYYY-MM-DD HH:MM"] [--voyage "02/2026"] [--shipping-line "..."] \
      [--config config.json] [--json-ringkasan ringkasan.json]
@@ -61,8 +63,8 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
 
 | Data | Cara mengisi |
 |---|---|
-| ATA | `--ata` atau `"ata"` di config. Jika tidak ada, E12 dibiarkan kosong dan muncul peringatan. |
-| Alat lapangan (RTG/HT/SL/RS/E-RTG) | `"alat_lapangan"` di config, lihat `config.contoh.json` |
+| ATA | PDF Vessel Voyage, atau `--ata` / `"ata"` di config (yang manual diutamakan). Jika tidak ada, E12 dibiarkan kosong dan muncul peringatan. |
+| Alat lapangan (RTG/HT/SL/RS/E-RTG) | PDF Manning & Deployment, atau `"alat_lapangan"` di config, lihat `config.contoh.json`. Manning berlaku per shift: sebutkan ke pengguna shift mana yang terbaca (`sumber_tambahan` di ringkasan). |
 | Jumlah ponton | `"jumlah_ponton"` |
 | Shipping line yang tidak bisa ditebak | `--shipping-line` atau `"operator_ke_agen"` |
 | Voyage dengan format lain | `--voyage` |
@@ -83,4 +85,5 @@ Tanyakan data ini ke pengguna jika belum diberikan. Jangan mengarang nilainya.
 
 - File ditulis langsung ke XML di dalam paket (`scripts/xlsx_xml.py`). Jangan menyimpan template dengan openpyxl, karena openpyxl membuang validasi data x14, conditional formatting x14, dan gambar WMF.
 - `calcChain.xml` dihapus dan `fullCalcOnLoad` diaktifkan, sehingga Excel menghitung ulang semua rumus saat file dibuka.
+- PDF dibaca dengan `pdftotext -layout` (paket poppler-utils).
 - Cek hasil tanpa Excel: konversi dengan LibreOffice dalam mode recalc "always", lalu baca nilainya. Error `#N/A` di BE48:BG49, `#VALUE!` di AU202:AU203, dan Performance_Crane AX27:AX30 sudah ada di template aslinya.
