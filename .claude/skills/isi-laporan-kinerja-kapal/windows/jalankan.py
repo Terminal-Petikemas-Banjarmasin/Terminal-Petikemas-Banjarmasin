@@ -86,7 +86,8 @@ def main():
             pc.get("NOT_irisan_jam"), pc.get("IDLE_irisan_jam")) if pc.get("dijalankan")
             else "TIDAK terisi, lihat peringatan"),
         "",
-        "Alat lapangan:",
+        "Alat lapangan (dari %s):" % ((d.get("sumber_tambahan") or {}).get("alat_lapangan_dari")
+                                     or "config / tidak ada Manning"),
     ]
     lines += ["  - %s %s: %s" % (a["jenis"], a["jumlah"], a["keterangan"]) for a in d.get("alat_lapangan", [])] \
         or ["  (tidak ada)"]

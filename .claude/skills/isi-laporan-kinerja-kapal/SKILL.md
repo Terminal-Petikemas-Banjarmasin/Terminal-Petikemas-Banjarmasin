@@ -12,7 +12,7 @@ Skill ini mengisi template `.xlsm` dengan data dari dua export TOS:
 | **Vessel Operation Report** | sheet `Page 1`, judul "Vessel Operation Report" | nama kapal dan kode voyage, Berthing, Work Start/End, Departure, Crane Productivity, QC Stoppage, Vessel Stoppage |
 | **Vessel Working List** | kolom `PlanType`, `ISO`, `Act. QC`, `Complete Date` | satu baris per container (DS = bongkar, LD = muat) |
 | **Vessel Voyage** (PDF atau export Excel) | teks "VESSEL VOYAGE" / kolom `OPR. Voyage` | baris kode voyage TOS (mis. `MGON-0002`): **voyage** dari kolom OPR. Voyage, **ATA** dari kolom ATA(ETA) |
-| **Manning & Deployment** (PDF, opsional) | teks "MANNING & DEPLOYMENT" | alat lapangan dari blok BERTH yang memuat kapal: RTG (beserta yang breakdown), HT, SL, RS, E-RTG |
+| **Manning & Deployment** (PDF, opsional, **boleh banyak file**) | teks "MANNING & DEPLOYMENT" | alat lapangan dari blok BERTH yang memuat kapal: RTG (beserta yang breakdown), HT, SL, RS, E-RTG. Dari banyak PDF (per shift), dipakai shift yang memuat kapal dan beririsan dengan ATB-ATD (`pilih_manning`); alatnya digabung: alat yang beroperasi di shift mana pun dihitung, breakdown hanya jika tidak pernah beroperasi, HT digabung urut kemunculan. Shift di luar ATB-ATD dilewati dengan peringatan. |
 
 Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
 
@@ -78,7 +78,7 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
 | Data | Cara mengisi |
 |---|---|
 | ATA | PDF Vessel Voyage, atau `--ata` / `"ata"` di config (yang manual diutamakan). Jika tidak ada, E12 dibiarkan kosong dan muncul peringatan. |
-| Alat lapangan (RTG/HT/SL/RS/E-RTG) | PDF Manning & Deployment, atau `"alat_lapangan"` di config, lihat `config.contoh.json`. Manning berlaku per shift: sebutkan ke pengguna shift mana yang terbaca (`sumber_tambahan` di ringkasan). |
+| Alat lapangan (RTG/HT/SL/RS/E-RTG) | PDF Manning & Deployment, atau `"alat_lapangan"` di config, lihat `config.contoh.json`. Manning berlaku per shift: minta semua PDF Manning selama kapal sandar, lalu sebutkan file dan shift yang dipakai (`sumber_tambahan.alat_lapangan_dari` di ringkasan). |
 | Jumlah ponton | `"jumlah_ponton"` |
 | Shipping line yang tidak bisa ditebak | `--shipping-line` atau `"operator_ke_agen"` |
 | Voyage (jika Vessel Voyage tidak ada) | `--voyage` / `"voyage"` dan `"voyage_out"` di config |

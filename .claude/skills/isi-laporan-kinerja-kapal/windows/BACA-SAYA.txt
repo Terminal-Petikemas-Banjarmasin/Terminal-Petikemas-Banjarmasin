@@ -27,7 +27,9 @@ B. SETIAP KALI MEMBUAT LAPORAN (SATU KAPAL)
    - Vessel Operation Report  (.xlsx dari TOS)                  (wajib)
    - Vessel Working List      (.xlsx dari TOS)                  (wajib)
    - Vessel Voyage            (PDF atau Excel)  -> voyage & ATA
-   - Manning & Deployment     (PDF)             -> alat lapangan
+   - Manning & Deployment     (PDF, boleh BANYAK file) -> alat lapangan
+     Masukkan semua PDF Manning selama kapal sandar (semua shift). Program memakai
+     shift yang memuat kapal dan berada di antara ATB-ATD, lalu menggabungkan alatnya.
    Nama file bebas; program mengenali jenis file dari isinya.
 3. Klik dua kali isi_laporan.bat.
 4. Folder "hasil" terbuka otomatis. Isinya:

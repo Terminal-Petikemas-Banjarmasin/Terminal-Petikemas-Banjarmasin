@@ -187,7 +187,9 @@ def detect_sources(paths):
                 found = "manning"
                 if pdftotext_layout(p) is None:
                     txt = pdf_text(p, kind="manning")
-            if found:
+            if found == "manning":
+                found_all.setdefault("manning", []).append((p, txt))
+            elif found:
                 found_all[found] = txt
         else:
             wb = open_source(p)
@@ -323,8 +325,26 @@ def parse_voyage_xlsx(path, voyage_code):
     return {}
 
 
-def parse_manning_pdf(txt, vessel_name):
-    """Ambil blok BERTH yang memuat kapal, lalu daftar alat lapangan seperti format contoh."""
+BULAN_ID = {"JANUARI": 1, "FEBRUARI": 2, "MARET": 3, "APRIL": 4, "MEI": 5, "JUNI": 6, "JULI": 7,
+            "AGUSTUS": 8, "SEPTEMBER": 9, "OKTOBER": 10, "NOVEMBER": 11, "DESEMBER": 12}
+
+
+def parse_shift(text):
+    """'SELASA, 01 DESEMBER 2026 JAM 08:00 - 16:00' -> (mulai, selesai) atau (None, None)."""
+    m = re.search(r"(\d{1,2})\s+([A-Z]+)\s+(\d{4})\s+JAM\s+(\d{1,2})[:.](\d{2})\s*-\s*(\d{1,2})[:.](\d{2})",
+                  (text or "").upper())
+    if not m or m.group(2) not in BULAN_ID:
+        return None, None
+    d = dt.datetime(int(m.group(3)), BULAN_ID[m.group(2)], int(m.group(1)))
+    mulai = d + dt.timedelta(hours=int(m.group(4)), minutes=int(m.group(5)))
+    selesai = d + dt.timedelta(hours=int(m.group(6)), minutes=int(m.group(7)))
+    if selesai <= mulai:
+        selesai += dt.timedelta(days=1)
+    return mulai, selesai
+
+
+def extract_manning(txt, vessel_name):
+    """Blok BERTH yang memuat kapal di satu PDF Manning -> data mentah alat, atau None."""
     lines = txt.splitlines()
     starts = [i for i, l in enumerate(lines) if re.search(r"\bBERTH \d+\b", l)
               and "ALLOCATION" not in l]
@@ -334,46 +354,98 @@ def parse_manning_pdf(txt, vessel_name):
         block = lines[st:en]
         if not any(vessel_name.upper() in l.upper() and "VESSEL NAME" in l.upper() for l in block):
             continue
-        berth = re.search(r"BERTH (\d+)", lines[st]).group(1)
         shift = next((l.strip() for l in lines[:6] if "JAM" in l.upper()), "")
         units = collections.OrderedDict()
         for l in block:
             for m in re.finditer(r"\b(E-RTG|RTG|RMGC|RS|SL)\s+(\d+)\s{2,}(\S[^\n]*?)(?=\s{2,}|$)", l):
                 units[(m.group(1), m.group(2))] = m.group(3).strip().upper()
-        hts = re.findall(r"\d+\.\s*HT\s*(\d+)", "\n".join(block))
+        mulai, selesai = parse_shift(shift)
+        return {"berth": re.search(r"BERTH (\d+)", lines[st]).group(1), "shift": shift,
+                "mulai": mulai, "selesai": selesai, "units": units,
+                "hts": re.findall(r"\d+\.\s*HT\s*(\d+)", "\n".join(block))}
+    return None
 
-        def ok(kind):
-            return sorted([n for (k2, n), op in units.items() if k2 == kind and op != "BREAKDOWN"],
-                          key=int)
 
-        def bd(kind):
-            return sorted([n for (k2, n), op in units.items() if k2 == kind and op == "BREAKDOWN"],
-                          key=int)
+def combine_manning(parts, vessel_name):
+    """Gabungkan alat lapangan dari beberapa shift: alat yang beroperasi di shift mana pun
+    dihitung; breakdown hanya jika tidak pernah beroperasi di shift yang dipakai."""
+    ops, bds, hts, berths = collections.OrderedDict(), collections.OrderedDict(), [], []
+    for p in parts:
+        for key, op in p["units"].items():
+            (bds if op == "BREAKDOWN" else ops)[key] = True
+        hts += [h for h in p["hts"] if h not in hts]
+        if p["berth"] not in berths:
+            berths.append(p["berth"])
 
-        alat = []
-        rtg, rtg_bd = ok("RTG"), bd("RTG")
-        if rtg or rtg_bd:
-            ket = "RTG " + ",".join(rtg)
-            if rtg_bd:
-                ket += " (RTG %s breakdown)" % (" & ".join(", ".join(rtg_bd).rsplit(", ", 1)))
-            alat.append({"jenis": "RTG", "jumlah": len(rtg), "keterangan": ket})
-        if hts:
-            alat.append({"jenis": "HEADTRUCK", "jumlah": len(hts),
-                         "keterangan": "HT %s (Berth %s - %s)" % (", ".join(hts), berth, vessel_name)})
-        sl = ok("SL")
-        if sl:
-            alat.append({"jenis": "SIDELOADER", "jumlah": len(sl),
-                         "keterangan": ", ".join("SL " + n for n in sl)})
-        rs = ok("RS")
-        if rs:
-            alat.append({"jenis": "RS", "jumlah": len(rs), "keterangan": ", ".join("RS " + n for n in rs)})
-        ertg = ok("E-RTG")
-        if ertg:
-            alat.append({"jenis": "E-RTG", "jumlah": len(ertg),
-                         "keterangan": "E-RTG " + ", ".join(ertg)})
-        return {"alat_lapangan": alat, "berth": berth, "shift": shift}
-    warn("Kapal %s tidak ditemukan di PDF Manning & Deployment" % vessel_name)
-    return {}
+    def ok(kind):
+        return sorted({n for (k2, n) in ops if k2 == kind}, key=int)
+
+    def bd(kind):
+        return sorted({n for (k2, n) in bds if k2 == kind and (k2, n) not in ops}, key=int)
+
+    alat = []
+    rtg, rtg_bd = ok("RTG"), bd("RTG")
+    if rtg or rtg_bd:
+        ket = "RTG " + ",".join(rtg)
+        if rtg_bd:
+            ket += " (RTG %s breakdown)" % (" & ".join(", ".join(rtg_bd).rsplit(", ", 1)))
+        alat.append({"jenis": "RTG", "jumlah": len(rtg), "keterangan": ket})
+    berth = " & ".join(berths)
+    if hts:
+        alat.append({"jenis": "HEADTRUCK", "jumlah": len(hts),
+                     "keterangan": "HT %s (Berth %s - %s)" % (", ".join(hts), berth, vessel_name)})
+    sl = ok("SL")
+    if sl:
+        alat.append({"jenis": "SIDELOADER", "jumlah": len(sl),
+                     "keterangan": ", ".join("SL " + n for n in sl)})
+    rs = ok("RS")
+    if rs:
+        alat.append({"jenis": "RS", "jumlah": len(rs), "keterangan": ", ".join("RS " + n for n in rs)})
+    ertg = ok("E-RTG")
+    if ertg:
+        alat.append({"jenis": "E-RTG", "jumlah": len(ertg),
+                     "keterangan": "E-RTG " + ", ".join(ertg)})
+    return {"alat_lapangan": alat, "berth": berth,
+            "shift": "; ".join(dict.fromkeys(p["shift"] for p in parts if p["shift"]))}
+
+
+def pilih_manning(manning_files, vessel_name, atb=None, atd=None):
+    """Dari banyak PDF Manning, ambil shift yang memuat kapal dan beririsan dengan ATB-ATD,
+    lalu gabungkan alat lapangannya. manning_files: [(nama_file, teks), ...]."""
+    found = []
+    for path, txt in manning_files:
+        p = extract_manning(txt, vessel_name)
+        if p:
+            p["file"] = os.path.basename(path)
+            found.append(p)
+    if not found:
+        warn("Kapal %s tidak ditemukan di %d PDF Manning & Deployment" % (vessel_name, len(manning_files)))
+        return {}
+    dipakai = found
+    if atb and atd:
+        dalam = [p for p in found if p["mulai"] is None
+                 or (p["mulai"] < atd and p["selesai"] > atb)]
+        luar = [p for p in found if p not in dalam]
+        if dalam:
+            dipakai = dalam
+            for p in luar:
+                warn("Manning %s (%s) di luar periode ATB-ATD kapal, tidak dipakai" % (p["file"], p["shift"]))
+        else:
+            warn("Tidak ada shift Manning yang beririsan dengan ATB-ATD; semua %d PDF yang memuat "
+                 "kapal dipakai" % len(found))
+    dipakai.sort(key=lambda p: p["mulai"] or dt.datetime.max)
+    out = combine_manning(dipakai, vessel_name)
+    out["file"] = [p["file"] for p in dipakai]
+    return out
+
+
+def parse_manning_pdf(txt, vessel_name):
+    """Satu PDF Manning (dipakai untuk uji/kompatibilitas)."""
+    p = extract_manning(txt, vessel_name)
+    if not p:
+        warn("Kapal %s tidak ditemukan di PDF Manning & Deployment" % vessel_name)
+        return {}
+    return combine_manning([p], vessel_name)
 
 
 DEDUCTIONS = {"IDLE TIME": "IDLE", "NOT DURING": "NOT2", "NOT PRE": "NOT1", "NOT POST": "NOT3"}
@@ -650,11 +722,11 @@ def main():
             cfg["voyage"] = vi["voyage_in"]
             cfg.setdefault("voyage_out", vi.get("voyage_out") or vi["voyage_in"])
     if "manning" in src:
-        mi = parse_manning_pdf(src["manning"], rep["name"])
+        mi = pilih_manning(src["manning"], rep["name"], rep.get("Berthing"), rep.get("Departure"))
         if mi.get("alat_lapangan") and not cfg.get("alat_lapangan"):
             cfg["alat_lapangan"] = mi["alat_lapangan"]
-            sumber_info["alat_lapangan_dari"] = "Manning & Deployment Berth %s, %s" % (
-                mi["berth"], mi["shift"])
+            sumber_info["alat_lapangan_dari"] = "Manning & Deployment Berth %s, %d file (%s): %s" % (
+                mi["berth"], len(mi["file"]), ", ".join(mi["file"]), mi["shift"])
 
     atb, atd = rep["Berthing"], rep["Departure"]
     commence, complete = rep["Work Start"], rep["Work End"]
