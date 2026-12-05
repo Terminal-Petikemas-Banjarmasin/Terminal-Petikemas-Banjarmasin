@@ -1,0 +1,63 @@
+ISI LAPORAN KINERJA KAPAL - TANPA AI
+====================================
+
+Program ini mengisi template Laporan Kinerja Kapal (.xlsm) secara otomatis dari
+export TOS dan PDF, langsung di laptop Anda. Tidak memakai AI dan tidak mengirim data
+ke internet. Internet hanya dibutuhkan sekali, saat pemasangan pertama.
+
+
+A. PEMASANGAN (SEKALI SAJA)
+---------------------------
+1. Buka https://www.python.org/downloads/ lalu klik "Download Python".
+2. Jalankan file installer yang terunduh.
+   PENTING: di layar pertama, centang "Add python.exe to PATH",
+   lalu klik "Install Now".
+3. Ekstrak folder ini (LaporanKinerjaKapal) ke tempat tetap, misalnya
+   Dokumen\LaporanKinerjaKapal.
+4. Klik dua kali isi_laporan.bat. Saat pertama kali, program memasang komponen
+   tambahan (openpyxl, lxml, pypdf, pdfplumber) secara otomatis. Tunggu sampai selesai.
+
+
+B. SETIAP KALI MEMBUAT LAPORAN (SATU KAPAL)
+-------------------------------------------
+1. Kosongkan folder "masukan" dari file kapal sebelumnya.
+2. Taruh file-file ini di folder "masukan":
+   - Template kosong  dd-mm-yy_Laporan_Kinerja_Kapal_....xlsm   (wajib, hanya satu .xlsm)
+   - Vessel Operation Report  (.xlsx dari TOS)                  (wajib)
+   - Vessel Working List      (.xlsx dari TOS)                  (wajib)
+   - Vessel Voyage            (PDF atau Excel)  -> voyage & ATA
+   - Manning & Deployment     (PDF)             -> alat lapangan
+   Nama file bebas; program mengenali jenis file dari isinya.
+3. Klik dua kali isi_laporan.bat.
+4. Folder "hasil" terbuka otomatis. Isinya:
+   - dd-mm-yy_Laporan_Kinerja_Kapal_<KAPAL>_Voyage_<VOY>_.xlsm   (laporan jadi)
+   - ..._ringkasan.txt   (ringkasan dan daftar PERINGATAN yang perlu dicek)
+5. Buka file .xlsm di Excel. Sheet Performance_Crane sudah terisi, jadi Anda
+   TIDAK perlu mengklik tombol MULAI dan tidak perlu mengaktifkan macro.
+
+
+C. YANG PERLU DICEK SETIAP KALI
+-------------------------------
+- Baca bagian PERINGATAN di jendela hitam atau di file _ringkasan.txt.
+- Voyage dan ATA terisi (butuh Vessel Voyage).
+- Shipping line terisi. Jika kosong, isi D4 manual atau atur config.json (lihat E).
+- Alat lapangan sesuai berth kapal (butuh Manning & Deployment).
+
+
+D. JIKA ADA MASALAH
+-------------------
+- "Python belum terpasang": ulangi langkah A.1-A.2 dan pastikan "Add python.exe
+  to PATH" dicentang. Tutup lalu buka lagi isi_laporan.bat.
+- "Template .xlsm tidak ada / lebih dari satu": di folder "masukan" harus ada
+  tepat satu file .xlsm, yaitu template kosong.
+- "Ada lebih dari satu Vessel Operation Report / Working List": folder "masukan"
+  masih berisi file kapal sebelumnya. Hapus atau pindahkan.
+- Jika ingin menjalankan macro sendiri di file hasil dan muncul "Cannot run the
+  macro": klik kanan file -> Properties -> centang Unblock -> OK.
+
+
+E. PENGATURAN TAMBAHAN (OPSIONAL)
+---------------------------------
+Salin program\config.contoh.json menjadi program\config.json lalu ubah isinya,
+misalnya nama shipping line per kode operator ("operator_ke_agen").
+Hapus baris yang tidak dipakai. Isian di config.json mengalahkan data dari file.

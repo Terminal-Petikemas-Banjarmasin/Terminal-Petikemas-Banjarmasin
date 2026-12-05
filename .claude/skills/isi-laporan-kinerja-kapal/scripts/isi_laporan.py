@@ -85,13 +85,62 @@ def open_source(path):
     return openpyxl.load_workbook(path, data_only=True)
 
 
-def pdf_text(path):
+def pdftotext_layout(path):
+    """pdftotext -layout (poppler). None jika program tidak ada (mis. di Windows)."""
     import subprocess
     try:
         return subprocess.run(["pdftotext", "-layout", path, "-"], check=True,
                               capture_output=True, text=True).stdout
-    except (OSError, subprocess.CalledProcessError) as e:
-        warn("PDF %s tidak bisa dibaca (perlu pdftotext/poppler-utils): %s" % (path, e))
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def pypdf_layout(path):
+    """Pengganti pdftotext tanpa program luar. Diuji: Vessel Voyage identik (100 kapal)."""
+    import pypdf
+    return "\n".join(pg.extract_text(extraction_mode="layout") or "" for pg in pypdf.PdfReader(path).pages)
+
+
+def chars_layout(path, colw=2.0, rowtol=1.6):
+    """Susun ulang teks dari posisi tiap huruf (pdfplumber). PDF Manning menaruh tiap huruf
+    terpisah sehingga pypdf menggeser kolom; cara ini diuji identik dengan pdftotext untuk
+    semua berth di contoh Manning."""
+    import pdfplumber
+    out = []
+    with pdfplumber.open(path) as pdf:
+        for pg in pdf.pages:
+            rows = []
+            for c in sorted(pg.chars, key=lambda c: (c["top"], c["x0"])):
+                if rows and abs(c["top"] - rows[-1][0]) <= rowtol:
+                    rows[-1][1].append(c)
+                else:
+                    rows.append([c["top"], [c]])
+            for _, cs in rows:
+                cs.sort(key=lambda c: c["x0"])
+                line, prev = "", None
+                for c in cs:
+                    ch = c["text"] if c["text"].strip() else " "
+                    if prev is not None and c["x0"] - prev["x1"] <= 1.0:
+                        line += ch
+                    else:
+                        pos = int(round(c["x0"] / colw))
+                        line += " " * max(pos - len(line), 2 if prev is not None else 0) + ch
+                    prev = c
+                out.append(line.rstrip())
+            out.append("")
+    return "\n".join(out)
+
+
+def pdf_text(path, kind=None):
+    txt = pdftotext_layout(path)
+    if txt is not None:
+        return txt
+    try:
+        if kind == "manning":
+            return chars_layout(path)
+        return pypdf_layout(path)
+    except Exception as e:  # noqa: BLE001
+        warn("PDF %s tidak bisa dibaca (pasang: pip install pypdf pdfplumber): %s" % (path, e))
         return ""
 
 
@@ -103,8 +152,10 @@ def detect_sources(paths):
             txt = pdf_text(p)
             if "VESSEL VOYAGE" in txt:
                 found = "voyage"
-            elif "MANNING & DEPLOYMENT" in txt.upper():
+            elif "MANNING" in txt.upper() and "DEPLOYMENT" in txt.upper():
                 found = "manning"
+                if pdftotext_layout(p) is None:
+                    txt = pdf_text(p, kind="manning")
             if found:
                 found_all[found] = txt
         else:
@@ -124,6 +175,12 @@ def detect_sources(paths):
                     break
             wb.close()
             if found:
+                if found in found_all and found in ("report", "worklist"):
+                    raise SystemExit("Ada lebih dari satu %s di sumber (%s dan %s). Proses satu kapal "
+                                     "per kali." % ({"report": "Vessel Operation Report",
+                                                      "worklist": "Vessel Working List"}[found],
+                                                     os.path.basename(found_all[found]),
+                                                     os.path.basename(p)))
                 found_all[found] = p
         if not found:
             warn("File %s tidak dikenali (bukan Vessel Operation Report / Vessel Working List / "

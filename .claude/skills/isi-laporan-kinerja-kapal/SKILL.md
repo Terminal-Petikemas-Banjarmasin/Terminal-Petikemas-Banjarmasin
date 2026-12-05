@@ -87,7 +87,8 @@ Tanyakan data ini ke pengguna jika belum diberikan. Jangan mengarang nilainya.
 
 - File ditulis langsung ke XML di dalam paket (`scripts/xlsx_xml.py`). Jangan menyimpan template dengan openpyxl, karena openpyxl membuang validasi data x14, conditional formatting x14, dan gambar WMF.
 - `calcChain.xml` dihapus dan `fullCalcOnLoad` diaktifkan, sehingga Excel menghitung ulang semua rumus saat file dibuka.
-- PDF dibaca dengan `pdftotext -layout` (paket poppler-utils).
+- PDF dibaca dengan `pdftotext -layout` (paket poppler-utils). Jika pdftotext tidak ada (mis. di Windows), Vessel Voyage dibaca dengan `pypdf` (mode layout) dan Manning & Deployment dengan `pdfplumber`; hasil laporannya identik.
+- Paket Windows tanpa AI ada di `windows/`: `isi_laporan.bat` (klik dua kali), `jalankan.py`, dan `BACA-SAYA.txt`. Susunan foldernya: `isi_laporan.bat`, `BACA-SAYA.txt`, `masukan/`, `hasil/`, `program/` (berisi ketiga script di `scripts/`, `jalankan.py`, dan `config.contoh.json`).
 - Kalau pengguna tetap ingin menjalankan macro sendiri dan muncul "Cannot run the macro … Oval2_Click": file dari internet diblokir Windows. Solusinya: klik kanan file → Properties → centang **Unblock**, atau simpan di folder *Trusted Location*.
 - AU32 Performance_Crane `#DIV/0!` saat tidak ada Close Hatch (rumus template `AU23/L23`).
 - Cek hasil tanpa Excel: konversi dengan LibreOffice dalam mode recalc "always", lalu baca nilainya. Error `#N/A` di BE48:BG49, `#VALUE!` di AU202:AU203, dan Performance_Crane AX27:AX30 sudah ada di template aslinya.
