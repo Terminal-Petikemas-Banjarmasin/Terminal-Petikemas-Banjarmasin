@@ -26,10 +26,10 @@ if not defined PY (
     exit /b 1
 )
 
-%PY% -c "import openpyxl, lxml, pypdf, pdfplumber" >nul 2>nul
+%PY% -c "import openpyxl, pypdf" >nul 2>nul
 if errorlevel 1 (
     echo Memasang komponen yang dibutuhkan, hanya sekali, perlu internet...
-    %PY% -m pip install --user --disable-pip-version-check openpyxl lxml pypdf pdfplumber
+    %PY% -m pip install --user --disable-pip-version-check openpyxl pypdf
     if errorlevel 1 (
         echo Gagal memasang komponen. Pastikan laptop terhubung ke internet lalu coba lagi.
         pause

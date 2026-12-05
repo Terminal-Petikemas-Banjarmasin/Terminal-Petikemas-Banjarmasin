@@ -15,7 +15,8 @@ A. PEMASANGAN (SEKALI SAJA)
 3. Ekstrak folder ini (LaporanKinerjaKapal) ke tempat tetap, misalnya
    Dokumen\LaporanKinerjaKapal.
 4. Klik dua kali isi_laporan.bat. Saat pertama kali, program memasang komponen
-   tambahan (openpyxl, lxml, pypdf, pdfplumber) secara otomatis. Tunggu sampai selesai.
+   tambahan (openpyxl dan pypdf) secara otomatis. Tunggu sampai selesai.
+   Semua komponen ini pure Python, jadi tidak diblokir Smart App Control Windows.
 
 
 B. SETIAP KALI MEMBUAT LAPORAN (SATU KAPAL)

@@ -102,32 +102,47 @@ def pypdf_layout(path):
 
 
 def chars_layout(path, colw=2.0, rowtol=1.6):
-    """Susun ulang teks dari posisi tiap huruf (pdfplumber). PDF Manning menaruh tiap huruf
-    terpisah sehingga pypdf menggeser kolom; cara ini diuji identik dengan pdftotext untuk
-    semua berth di contoh Manning."""
-    import pdfplumber
+    """Susun ulang teks dari posisi tiap operasi teks (internal layout pypdf). PDF Manning
+    menaruh tiap huruf terpisah sehingga layout bawaan pypdf menggeser kolom; cara ini diuji
+    identik dengan pdftotext untuk semua berth di contoh Manning (pypdf 6.17 dan 7.2).
+    Hanya memakai pustaka pure Python, sehingga lolos Smart App Control Windows."""
+    import pypdf
+    from pypdf.generic import ContentStream
+    from pypdf._text_extraction._layout_mode import _fixed_width_page as F
+    from pypdf._text_extraction._layout_mode._text_state_manager import TextStateManager
     out = []
-    with pdfplumber.open(path) as pdf:
-        for pg in pdf.pages:
-            rows = []
-            for c in sorted(pg.chars, key=lambda c: (c["top"], c["x0"])):
-                if rows and abs(c["top"] - rows[-1][0]) <= rowtol:
-                    rows[-1][1].append(c)
+    for pg in pypdf.PdfReader(path).pages:
+        fonts = pg._layout_mode_fonts()
+        contents = pg.get("/Contents")
+        if contents is None:
+            out.append(""); continue
+        ops = iter(ContentStream(contents.get_object(), pg.pdf, "bytes").operations)
+        mgr, tjs = TextStateManager(), []
+        for operands, op in ops:
+            if op in (b"BT", b"q"):
+                tjs += F.recurse_to_target_op(ops, mgr, b"ET" if op == b"BT" else b"Q", fonts, True)[1]
+            elif op == b"Tf":
+                if hasattr(F, "set_font_operation"): F.set_font_operation(mgr, fonts, operands)
+                else: mgr.set_font(F.resolve_font(fonts, operands[0]), operands[1])
+            else:
+                mgr.set_state_param(op, operands)
+        runs = sorted(((-t.ty * (-1 if t.flip_vertical else 1), t.tx, t.displaced_tx, t.text)
+                       for t in tjs if t.text and not t.rotated), key=lambda r: (r[0], r[1]))
+        rows = []
+        for r in runs:
+            if rows and abs(r[0] - rows[-1][0]) <= rowtol: rows[-1][1].append(r)
+            else: rows.append([r[0], [r]])
+        for _, rs in rows:
+            rs.sort(key=lambda r: r[1]); line, prev = "", None
+            for _, x0, x1, txt in rs:
+                txt = txt.replace("\n", " ")
+                if prev is not None and x0 - prev <= 1.0: line += txt
                 else:
-                    rows.append([c["top"], [c]])
-            for _, cs in rows:
-                cs.sort(key=lambda c: c["x0"])
-                line, prev = "", None
-                for c in cs:
-                    ch = c["text"] if c["text"].strip() else " "
-                    if prev is not None and c["x0"] - prev["x1"] <= 1.0:
-                        line += ch
-                    else:
-                        pos = int(round(c["x0"] / colw))
-                        line += " " * max(pos - len(line), 2 if prev is not None else 0) + ch
-                    prev = c
-                out.append(line.rstrip())
-            out.append("")
+                    pos = int(round(x0 / colw))
+                    line += " " * max(pos - len(line), 2 if prev is not None else 0) + txt
+                prev = x1
+            out.append(line.rstrip())
+        out.append("")
     return "\n".join(out)
 
 
@@ -137,10 +152,14 @@ def pdf_text(path, kind=None):
         return txt
     try:
         if kind == "manning":
-            return chars_layout(path)
+            try:
+                return chars_layout(path)
+            except Exception as e:  # noqa: BLE001  (internal pypdf berubah)
+                warn("Pembacaan presisi PDF Manning gagal (%s); memakai layout pypdf biasa, "
+                     "cek jumlah RTG." % e)
         return pypdf_layout(path)
     except Exception as e:  # noqa: BLE001
-        warn("PDF %s tidak bisa dibaca (pasang: pip install pypdf pdfplumber): %s" % (path, e))
+        warn("PDF %s tidak bisa dibaca (pasang: pip install pypdf): %s" % (path, e))
         return ""
 
 
