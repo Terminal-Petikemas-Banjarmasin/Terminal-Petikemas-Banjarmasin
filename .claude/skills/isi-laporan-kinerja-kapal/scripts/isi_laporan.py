@@ -118,6 +118,8 @@ def detect_sources(paths):
                         found = "report"
                     if "Complete Date" in vals and "PlanType" in vals:
                         found = "worklist"
+                    if "opr.voyage" in [re.sub(r"\s+", "", str(v)).lower() for v in vals]:
+                        found = "voyage_xlsx"
                 if found:
                     break
             wb.close()
@@ -129,16 +131,107 @@ def detect_sources(paths):
     return found_all
 
 
+def split_opr_voyage(raw):
+    """'BJ596S/2026 / BJ596S/2026' -> ('BJ596S', 'BJ596S'); '29/2026 / 29/2026' -> ('29/2026', '29/2026').
+
+    Kolom OPR. Voyage berisi "voyage in / voyage out". Untuk kode berhuruf (BJ596S, KN315S)
+    akhiran /tahun dibuang, mengikuti koreksi pengguna (MERATUS CILEGON: BJ596S).
+    Teks dari PDF bisa terpotong ke beberapa baris, jadi spasi dibuang lalu dicari titik
+    potong '/' yang membuat kedua sisi sama (sisi kanan boleh terpotong)."""
+    if not raw:
+        return None, None
+    raw = re.sub(r"OPR\.|Voyage", "", str(raw)).strip()
+    sep = re.search(r"\s/\s*|\s*/\s", raw)
+    if sep:
+        left, right = raw[:sep.start()].strip(), raw[sep.end():].strip()
+    else:
+        t = re.sub(r"\s+", "", raw).strip("/")
+        cuts = [k for k, ch in enumerate(t) if ch == "/"]
+        pick = None
+        for k in cuts:  # 1) kedua sisi sama persis
+            if t[:k] == t[k + 1:]:
+                pick = k
+                break
+        if pick is None:  # 2) sisi kanan terpotong (PDF)
+            for k in cuts:
+                l, r = t[:k], t[k + 1:]
+                if r and l.startswith(r) and len(l) - len(r) <= 3:
+                    pick = k
+                    break
+        if pick is None and cuts:  # 3) potong di '/' tengah
+            pick = cuts[len(cuts) // 2]
+        if pick is None:
+            left = right = t
+        else:
+            left, right = t[:pick], t[pick + 1:]
+    if right and left.startswith(right) and len(right) < len(left):
+        right = left  # sisi kanan terpotong di PDF
+
+    def clean(v):
+        v = (v or "").strip().strip("/").strip()
+        m = re.fullmatch(r"([A-Za-z0-9-]*[A-Za-z][A-Za-z0-9-]*)/(\d{2,4})", v)
+        return m.group(1) if m else (v or None)
+    return clean(left), clean(right) or clean(left)
+
+
 def parse_voyage_pdf(txt, voyage_code):
-    """Baris Vessel Voyage untuk kode voyage TOS (mis. MGON-0002) -> ATA (kolom ATA(ETA))."""
+    """Baris Vessel Voyage untuk kode voyage TOS (mis. MGON-0002) -> ATA dan OPR. Voyage."""
     lines = txt.splitlines()
     for i, line in enumerate(lines):
         if not re.search(r"\b%s\b" % re.escape(voyage_code), line):
             continue
         times = re.findall(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", line)
         out = {"ata": parse_time(times[0]) if times else None}
+        # kolom OPR. Voyage: tepat setelah kode voyage s/d kolom OPR (kode operator 2-4 huruf)
+        start = line.index(voyage_code) + len(voyage_code)
+        m = re.search(r"\s([A-Z]{2,4})\s{2,}", line[start:])
+        width = m.start() + 1 if m and m.start() > 0 else 14
+        # baris pecahan milik kapal ini: dalam blok tanpa baris kosong, dan lebih dekat ke
+        # baris kapal ini daripada ke baris kapal lain (kapal bisa berdempetan)
+        lo = i
+        while lo > 0 and lines[lo - 1].strip() and i - lo < 3:
+            lo -= 1
+        hi = i
+        while hi + 1 < len(lines) and lines[hi + 1].strip() and hi - i < 3:
+            hi += 1
+        mains = [k for k in range(max(0, i - 6), min(len(lines), i + 7))
+                 if re.search(r"\b[A-Z0-9]{4}-\d{4}\b", lines[k])]
+        frags = []
+        for k in range(lo, hi + 1):
+            if k != i and re.search(r"\b[A-Z0-9]{4}-\d{4}\b", lines[k]):
+                continue
+            if min(mains, key=lambda m: (abs(m - k), m != i)) != i:
+                continue
+            if re.search(r"Calling|Position|Bitt|Alongside", lines[k]):
+                continue
+            frags.append(lines[k][start:start + width])
+        raw = "".join(f.strip() for f in frags if f.strip())
+        out["opr_voyage_raw"] = raw
+        out["voyage_in"], out["voyage_out"] = split_opr_voyage(raw)
         return out
     warn("Kode voyage %s tidak ditemukan di PDF Vessel Voyage" % voyage_code)
+    return {}
+
+
+def parse_voyage_xlsx(path, voyage_code):
+    """Export Excel Vessel Voyage (kolom Voyage, OPR. Voyage, ATA(ETA))."""
+    wb = open_source(path)
+    for ws in wb.worksheets:
+        header = None
+        for row in ws.iter_rows(values_only=True):
+            keys = [re.sub(r"\s+", "", str(v or "")).lower() for v in row]
+            if header is None:
+                if "opr.voyage" in keys:
+                    header = keys
+                continue
+            get = lambda k: row[header.index(k)] if k in header and header.index(k) < len(row) else None  # noqa: E731
+            if str(get("voyage") or "").strip() != voyage_code:
+                continue
+            raw = get("opr.voyage")
+            vin, vout = split_opr_voyage(raw)
+            ata = get("ata(eta)") or get("ata")
+            return {"ata": parse_time(ata), "opr_voyage_raw": raw, "voyage_in": vin, "voyage_out": vout}
+    warn("Kode voyage %s tidak ditemukan di Excel Vessel Voyage" % voyage_code)
     return {}
 
 
@@ -427,7 +520,7 @@ def main():
     ap.add_argument("--out", required=True, help="file hasil .xlsm, atau folder (nama file dibuat otomatis)")
     ap.add_argument("--config", help="JSON opsional (lihat config.contoh.json)")
     ap.add_argument("--ata", help="ATA, format 'YYYY-MM-DD HH:MM' (tidak ada di export TOS)")
-    ap.add_argument("--voyage", help="voyage in/out, mis. '02/2026' (default dari kode voyage TOS)")
+    ap.add_argument("--voyage", help="voyage in/out, mis. 'BJ596S' (default dari kolom OPR. Voyage di Vessel Voyage)")
     ap.add_argument("--shipping-line", help="nama shipping line sesuai Master agen")
     ap.add_argument("--analisis", help="teks remarks Vessel_Information!DK8 (default: draf otomatis)")
     ap.add_argument("--json-ringkasan", help="tulis ringkasan hasil ke file JSON")
@@ -453,11 +546,21 @@ def main():
     moves = parse_worklist(src["worklist"])
     masters = load_masters(a.template)
     sumber_info = {}
-    if "voyage" in src and rep.get("voyage_code"):
-        vi = parse_voyage_pdf(src["voyage"], rep["voyage_code"])
-        if vi.get("ata") and not cfg.get("ata"):
-            cfg["ata"] = vi["ata"].strftime("%Y-%m-%d %H:%M")
-            sumber_info["ata_dari"] = "PDF Vessel Voyage"
+    vi = {}
+    if rep.get("voyage_code"):
+        if "voyage_xlsx" in src:
+            vi = parse_voyage_xlsx(src["voyage_xlsx"], rep["voyage_code"])
+            vi["dari"] = "Excel Vessel Voyage"
+        if not vi.get("voyage_in") and "voyage" in src:
+            vi = dict(parse_voyage_pdf(src["voyage"], rep["voyage_code"]), dari="PDF Vessel Voyage")
+    if vi.get("ata") and not cfg.get("ata"):
+        cfg["ata"] = vi["ata"].strftime("%Y-%m-%d %H:%M")
+        sumber_info["ata_dari"] = vi["dari"]
+    if vi.get("voyage_in"):
+        sumber_info["opr_voyage"] = "%s (%s)" % (vi.get("opr_voyage_raw"), vi["dari"])
+        if not cfg.get("voyage"):
+            cfg["voyage"] = vi["voyage_in"]
+            cfg.setdefault("voyage_out", vi.get("voyage_out") or vi["voyage_in"])
     if "manning" in src:
         mi = parse_manning_pdf(src["manning"], rep["name"])
         if mi.get("alat_lapangan") and not cfg.get("alat_lapangan"):
@@ -561,10 +664,8 @@ def main():
                                       else "International")
     voyage = cfg.get("voyage")
     if not voyage:
-        num = re.findall(r"\d+", rep.get("voyage_code", ""))
-        voyage = "%02d/%d" % (int(num[-1]), atb.year) if num else None
-        if not voyage:
-            warn("Voyage tidak bisa dibaca dari kode TOS; isi manual")
+        warn("OPR. Voyage tidak ditemukan (lampirkan Vessel Voyage PDF/Excel atau pakai --voyage); "
+             "D5/D6 dikosongkan")
     shipping = cfg.get("shipping_line")
     if not shipping:
         opr = most_common(m["opr"] for m in moves)
@@ -735,7 +836,7 @@ def main():
     out = a.out
     if os.path.isdir(out):
         # pola nama template: dd-mm-yy_Laporan_Kinerja_Kapal_<Nama_Kapal>_Voyage_<vv>_.xlsm
-        vv = (voyage or "").split("/")[0] or "00"
+        vv = re.sub(r"\W+", "_", (voyage or "").split("/")[0]).strip("_") or "00"
         out = os.path.join(out, "%s_Laporan_Kinerja_Kapal_%s_Voyage_%s_.xlsm" % (
             atd.strftime("%d-%m-%y"), re.sub(r"\W+", "_", name).strip("_"), vv))
     a.out = out

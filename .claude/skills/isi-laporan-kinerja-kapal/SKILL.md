@@ -11,7 +11,7 @@ Skill ini mengisi template `.xlsm` dengan data dari dua export TOS:
 |---|---|---|
 | **Vessel Operation Report** | sheet `Page 1`, judul "Vessel Operation Report" | nama kapal dan kode voyage, Berthing, Work Start/End, Departure, Crane Productivity, QC Stoppage, Vessel Stoppage |
 | **Vessel Working List** | kolom `PlanType`, `ISO`, `Act. QC`, `Complete Date` | satu baris per container (DS = bongkar, LD = muat) |
-| **Vessel Voyage** (PDF, opsional) | teks "VESSEL VOYAGE" | ATA: kolom ATA(ETA) pada baris kode voyage TOS (mis. `MGON-0002`) |
+| **Vessel Voyage** (PDF atau export Excel) | teks "VESSEL VOYAGE" / kolom `OPR. Voyage` | baris kode voyage TOS (mis. `MGON-0002`): **voyage** dari kolom OPR. Voyage, **ATA** dari kolom ATA(ETA) |
 | **Manning & Deployment** (PDF, opsional) | teks "MANNING & DEPLOYMENT" | alat lapangan dari blok BERTH yang memuat kapal: RTG (beserta yang breakdown), HT, SL, RS, E-RTG |
 
 Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
@@ -31,7 +31,7 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
    ```
 
    Kalau `--out` berupa folder, nama file dibuat otomatis:
-   `dd-mm-yy_Laporan_Kinerja_Kapal_<NAMA_KAPAL>_Voyage_<vv>_.xlsm` (tanggal dari ATD).
+   `dd-mm-yy_Laporan_Kinerja_Kapal_<NAMA_KAPAL>_Voyage_<voyage in>_.xlsm` (tanggal dari ATD), mis. `01-12-26_Laporan_Kinerja_Kapal_MERATUS_CILEGON_Voyage_BJ596S_.xlsm`.
 3. Baca JSON ringkasan yang dicetak script, terutama `peringatan`. Laporkan ke pengguna:
    - angka utama: B/M, TEUs, crane beserta jam kerjanya, jumlah baris NOT/IDLE;
    - setiap peringatan beserta artinya;
@@ -43,7 +43,7 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
 
 **Input Data**
 - D3 nama kapal; D4 shipping line (dari `operator_ke_agen`, atau nama agen di *Master agen* yang kata pertamanya sama dengan nama kapal, misalnya MERATUS jadi `MERATUS LINE, PT`).
-- D5/D6 voyage. Default dari kode TOS (`MGON-0002` jadi `02/2026`, tahun dari ATB).
+- D5/D6 voyage in/out dari kolom **OPR. Voyage** di Vessel Voyage (bukan kode TOS `MGON-0002`). Formatnya "voyage in / voyage out". Untuk kode berhuruf, akhiran /tahun dibuang: `BJ596S/2026 / BJ596S/2026` jadi `BJ596S` (dikonfirmasi pengguna). Voyage angka dipertahankan apa adanya: `18/2026` tetap `18/2026`, `07/26 / 08/26` jadi in `07/26` dan out `08/26`. Di PDF teks kolom ini sering terpotong ke beberapa baris; script menyambungnya kembali. Jika Vessel Voyage tidak dilampirkan, D5/D6 dikosongkan dan muncul peringatan.
 - H4 POD dan H5 POL: pelabuhan tujuan dan asal muatan LD, diubah ke nama lewat sheet PORTCODE. Mengikuti contoh: H5 = BANJARMASIN.
 - D9 Domestik jika semua kode pelabuhan diawali `ID`, selain itu International. D11 tipe palka dari *Master Kapal* jika ada; jika tidak, nilai bawaan template dipertahankan.
 - D12:E16: ATA (dari `--ata`), ATB = Berthing, ATCommence = Work Start, ATComplete = Work End, ATD = Departure. Kolom D dan E diisi sama.
@@ -69,7 +69,7 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
 | Alat lapangan (RTG/HT/SL/RS/E-RTG) | PDF Manning & Deployment, atau `"alat_lapangan"` di config, lihat `config.contoh.json`. Manning berlaku per shift: sebutkan ke pengguna shift mana yang terbaca (`sumber_tambahan` di ringkasan). |
 | Jumlah ponton | `"jumlah_ponton"` |
 | Shipping line yang tidak bisa ditebak | `--shipping-line` atau `"operator_ke_agen"` |
-| Voyage dengan format lain | `--voyage` |
+| Voyage (jika Vessel Voyage tidak ada) | `--voyage` / `"voyage"` dan `"voyage_out"` di config |
 
 Tanyakan data ini ke pengguna jika belum diberikan. Jangan mengarang nilainya.
 
