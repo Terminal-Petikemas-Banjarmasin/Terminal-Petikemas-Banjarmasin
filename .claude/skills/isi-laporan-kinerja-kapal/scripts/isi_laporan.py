@@ -30,7 +30,8 @@ warnings.filterwarnings("ignore")
 import openpyxl  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from xlsx_xml import Workbook, num_to_col  # noqa: E402
+from xlsx_xml import Workbook, num_to_col, excel_serial  # noqa: E402
+import macro_sim  # noqa: E402
 
 PERINGATAN = []
 
@@ -430,6 +431,8 @@ def main():
     ap.add_argument("--shipping-line", help="nama shipping line sesuai Master agen")
     ap.add_argument("--analisis", help="teks remarks Vessel_Information!DK8 (default: draf otomatis)")
     ap.add_argument("--json-ringkasan", help="tulis ringkasan hasil ke file JSON")
+    ap.add_argument("--tanpa-macro", action="store_true",
+                    help="jangan isi Performance_Crane (biarkan untuk tombol macro MULAI2 di Excel)")
     a = ap.parse_args()
 
     cfg = {}
@@ -703,6 +706,28 @@ def main():
         if hours:
             summary_out[label.replace("\n", " ")] = round(hours, 2)
 
+    # ---- Performance_Crane: tiruan macro MULAI2 (tidak perlu klik tombol di Excel)
+    macro_info = {"dijalankan": False}
+    if not a.tanpa_macro:
+        S = excel_serial
+        sim_cranes = [("QC%02d" % (i + 1), S(c["start"]), S(c["end"])) for i, c in enumerate(cranes)]
+        code_of = {c["name"]: "QC%02d" % (i + 1) for i, c in enumerate(cranes)}
+        code_of["KAPAL"] = "KAPAL"
+        sim_rows = [("NOT1", "KAPAL", S(atb), S(commence))]
+        sim_rows += [(rw["group"], code_of.get(rw["alat"], ""), S(rw["start"]), S(rw["end"])) for rw in rows]
+        cek = macro_sim.validasi(S(atb), S(commence), S(complete), S(atd), sim_cranes, sim_rows)
+        if cek != "OK":
+            warn("Validasi macro gagal: %s. Performance_Crane tidak diisi; perbaiki lalu jalankan "
+                 "ulang (atau klik tombol MULAI di Excel)." % cek)
+        else:
+            res = macro_sim.simulate(S(atb), S(atd), sim_cranes, sim_rows)
+            macro_sim.apply(wb.sheet("Performance_Crane"), res)
+            t = res["tot"]
+            macro_info = {"dijalankan": True, "baris_per_menit": len(res["rows"]),
+                          "NOT_irisan_jam": round(t["not"] / 60.0, 2),
+                          "IDLE_irisan_jam": round(t["idle"] / 60.0, 2),
+                          "NOT_IDLE_irisan_jam": round(t["notidle"] / 60.0, 2)}
+
     analysis = cfg.get("analisis") or build_analysis(rows)
     if analysis:
         wb.sheet("Vessel_Information").set("DK8", analysis)
@@ -727,6 +752,7 @@ def main():
         "crane": [{"nama": c["name"], "mulai": fmt_t(c["start"]), "selesai": fmt_t(c["end"]),
                    "bongkar": c["dis"], "muat": c["load"]} for c in cranes],
         "jumlah_baris_not_idle": len(rows) + 1,
+        "performance_crane": macro_info,
         "summary_not_it_jam": summary_out,
         "alat_lapangan": cfg.get("alat_lapangan", []),
         "sumber_tambahan": sumber_info,

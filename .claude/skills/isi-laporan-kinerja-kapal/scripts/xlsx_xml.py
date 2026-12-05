@@ -21,6 +21,7 @@ NS_CT = "http://schemas.openxmlformats.org/package/2006/content-types"
 XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 
 _EPOCH = _dt.datetime(1899, 12, 30)
+_KEEP = object()
 
 
 def col_to_num(col):
@@ -49,7 +50,8 @@ def excel_serial(value):
     if isinstance(value, _dt.date) and not isinstance(value, _dt.datetime):
         value = _dt.datetime(value.year, value.month, value.day)
     delta = value - _EPOCH
-    return round(delta.days + delta.seconds / 86400.0, 10)
+    # Excel menyimpan angka dengan 15 digit signifikan
+    return float("%.15g" % (delta.days + delta.seconds / 86400.0))
 
 
 def _fmt_number(v):
@@ -185,8 +187,9 @@ class Sheet:
                 return c.find("{%s}f" % NS) is not None
         return False
 
-    def set(self, ref, value):
-        """Tulis nilai ke sel. Style sel (s=...) dipertahankan.
+    def set(self, ref, value, style=_KEEP):
+        """Tulis nilai ke sel. Style sel (s=...) dipertahankan, kecuali style diberikan
+        (indeks cellXfs, atau None untuk style default).
 
         value: None (kosongkan), angka, datetime, str, atau str diawali '='
         (rumus).
@@ -202,6 +205,12 @@ class Sheet:
             del c.attrib["t"]
         if "cm" in c.attrib:
             del c.attrib["cm"]
+
+        if style is not _KEEP:
+            if style is None:
+                c.attrib.pop("s", None)
+            else:
+                c.set("s", str(style))
 
         if value is None:
             pass

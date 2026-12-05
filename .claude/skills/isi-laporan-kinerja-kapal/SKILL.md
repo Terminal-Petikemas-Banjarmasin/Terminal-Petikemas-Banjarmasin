@@ -37,7 +37,7 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
    - setiap peringatan beserta artinya;
    - data yang tidak ada di export TOS dan harus diisi manual (lihat tabel di bawah).
 4. Periksa draf analisis `analisis_DK8`. Kalau kurang enak dibaca, tulis ulang dengan gaya contoh di bawah, lalu jalankan ulang script dengan `--analisis "<teks>"`.
-5. Kirim file hasil ke pengguna. Ingatkan: **buka di Excel, aktifkan macro, lalu klik tombol macro (MULAI2)** untuk mengisi sheet Performance_Crane. Excel akan menghitung ulang semua rumus otomatis saat file dibuka.
+5. Kirim file hasil ke pengguna. Performance_Crane sudah terisi (tiruan macro MULAI2), jadi pengguna **tidak perlu mengklik tombol MULAI atau mengaktifkan macro**. Excel menghitung ulang semua rumus otomatis saat file dibuka. Kalau `performance_crane.dijalankan` bernilai false, sampaikan pesan validasinya (sama dengan pesan MsgBox macro).
 
 ## Yang diisi script
 
@@ -57,7 +57,9 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
 
 **Vessel_Information!DK8**: paragraf analisis hambatan.
 
-**Tidak diisi**: Performance_Crane (diisi macro MULAI2) dan baris rumus/array formula.
+**Performance_Crane** (`scripts/macro_sim.py`): tiruan Python dari macro `MULAI2`, termasuk `validasi()`, `QCCWork`, dan `CekNot`. Hasilnya timeline per menit B61:I.. (Work/NOT/IDLE/ALL STOP, beserta warnanya), G43/H43, dan G46:G48. Sudah diuji dengan file contoh 55: 1.493 baris, nilai, warna, dan totalnya identik dengan hasil macro asli. Penambahan waktu per menit sengaja meniru float VBA (`DateAdd` berulang), sehingga menit di batas akhir stoppage terhitung sama seperti di Excel. Waktu ditulis dengan 15 digit signifikan, seperti cara Excel menyimpannya. Opsi `--tanpa-macro` melewati langkah ini.
+
+**Tidak diisi**: baris rumus/array formula.
 
 ## Data yang tidak ada di export TOS
 
@@ -86,4 +88,6 @@ Tanyakan data ini ke pengguna jika belum diberikan. Jangan mengarang nilainya.
 - File ditulis langsung ke XML di dalam paket (`scripts/xlsx_xml.py`). Jangan menyimpan template dengan openpyxl, karena openpyxl membuang validasi data x14, conditional formatting x14, dan gambar WMF.
 - `calcChain.xml` dihapus dan `fullCalcOnLoad` diaktifkan, sehingga Excel menghitung ulang semua rumus saat file dibuka.
 - PDF dibaca dengan `pdftotext -layout` (paket poppler-utils).
+- Kalau pengguna tetap ingin menjalankan macro sendiri dan muncul "Cannot run the macro … Oval2_Click": file dari internet diblokir Windows. Solusinya: klik kanan file → Properties → centang **Unblock**, atau simpan di folder *Trusted Location*.
+- AU32 Performance_Crane `#DIV/0!` saat tidak ada Close Hatch (rumus template `AU23/L23`).
 - Cek hasil tanpa Excel: konversi dengan LibreOffice dalam mode recalc "always", lalu baca nilainya. Error `#N/A` di BE48:BG49, `#VALUE!` di AU202:AU203, dan Performance_Crane AX27:AX30 sudah ada di template aslinya.
