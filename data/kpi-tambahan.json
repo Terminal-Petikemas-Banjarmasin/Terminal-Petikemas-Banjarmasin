@@ -46,9 +46,9 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-07T22:52:53.000Z",
+ "lastSyncIso": "2026-12-07T23:15:15.000Z",
  "liveBerthStatus": {
-  "asOfIso": "2026-12-07T22:52:53.000Z",
+  "asOfIso": "2026-12-07T23:15:15.000Z",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 3,
   "vesselsBerthedNote": "Nilai snapshot dari pengguna; kapal yang sedang sandar belum ada di rekap kapal selesai, jadi tidak dapat diverifikasi dari data.json.",
