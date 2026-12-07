@@ -4,6 +4,7 @@ Dashboard kinerja kunjungan kapal 2026, berdasarkan dashboard buatan Claude dan 
 
 - `index.html`: dashboard utama Januari–Desember sementara, termasuk analisis Januari–November yang ditandai periodenya
 - `data.json`: 957 kunjungan (939 Januari–November + 18 Desember sementara) dan penyebab henti
+- `analisis-manajemen.html`: analisis komprehensif & acuan keputusan manajemen (Januari–November + Desember sementara) dengan lampiran audit angka
 - `kapal.html` + `kapal.json`: detail kinerja per kapal Januari–November (linimasa, crane, penyebab berhenti, rekomendasi)
 - `simulasi.html`: simulasi jumlah kapal pelayaran dengan skenario Desember sementara
 - `perbarui.html`: menyiapkan `data.json` baru dari file Excel kinerja
