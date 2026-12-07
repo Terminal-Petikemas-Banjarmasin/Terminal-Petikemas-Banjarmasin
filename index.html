@@ -782,7 +782,12 @@ function startApp(DATA) {
   function lastDay() {
     var lf = d3.max(D.r, function (r) { return r.fl; }); if (!lf) return null;
     var d = new Date(lf + 'T00:00:00'), e = new Date(d.getFullYear(), TUTUP, 0);
-    return e > d ? e : d;
+    var base = e > d ? e : d;
+    // Data Desember sementara: kapal terakhir bisa berangkat sesudah first line terakhir.
+    // Tanggal pembaruan data (D.u, WIB) adalah batas data, supaya sisa hari target RKAP
+    // dihitung dari hari sesudah data terakhir (mis. data s.d. 7 Des -> 24 hari tersisa).
+    if (D.u) { var u = new Date(new Date(D.u).toLocaleString('en-US', { timeZone: 'Asia/Jakarta' })); u.setHours(0, 0, 0, 0); if (u > base) return u; }
+    return base;
   }
   var YOY = {
     bln: [[45819, 46890], [42653, 44314], [49244.5, 44654], [36242.5, 49555], [48222, 48350], [47640, 48501], [47661.75, 55481], [51714, 51077], [48277, 51804], [51632, 53779], [49979, 51586]],
