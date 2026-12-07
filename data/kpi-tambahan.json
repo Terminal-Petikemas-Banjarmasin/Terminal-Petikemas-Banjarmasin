@@ -1,1 +1,82 @@
-{"bottleneckKpis":{"dwellingTimeDays":{"empty":3.59,"exportFull":2.77,"importFull":4.17,"period":"November 2026","source":"Form input utilisasi (data dashboard): bongkar Full 4,172 hari; muat Full 2,771 hari; Empty rata-rata bongkar 3,598 dan muat 3,588 hari.","targetDays":3.0},"equipmentAvailabilityPct":{"headTruck":null,"qcc":null,"qccActiveUnits":null,"qccTotalUnits":null,"rtg":null,"targetAvailabilityPct":85.0},"truckAndGate":{"activeHtPerCrane":null,"externalGateTrtMinutes":null,"htRoundTimeMinutes":null,"targetHtPerCrane":5},"yardOccupancyPct":{"aggregateNov":45.0,"highestBlockName":"Blok 3C","highestBlockNote":"Rata-rata 16–30 November 2026 (sampai 95%); blok 3B rata-rata 80%. Sumber: analisis yard November di dashboard.","highestBlockYorPct":82.0,"targetMaxPct":65.0}},"financialQualityJanNov":{"containerRevenueRp":301248000000,"depreciationActualRp":8674000000,"depreciationRkapRp":40897000000,"officialTeusYtd":545992.5,"operatingExpenseRp":307022000000,"operatingRevenueRp":341318000000,"reportedOperatingProfitRp":34296000000,"unbilledMaintenanceRp":{"isEstimated":true,"note":"BPR slide 22/24 menyebut tagihan pemeliharaan PT BIMA dan PT LEGI belum masuk, tetapi nilainya tidak ada di BPR. Isi estimasi di sini bila sudah ada; selama null, laba riil belum dapat dihitung.","other":null,"ptBima":null,"ptLegi":null}},"lastSyncIso":"2026-12-07T09:48:00Z","liveBerthStatus":{"asOfIso":"2026-12-07T09:48:00Z","escalationTriggerAnchorage":4,"vesselsBerthed":3,"vesselsBerthedNote":"Nilai snapshot dari pengguna; kapal yang sedang sandar belum ada di rekap kapal selesai, jadi tidak dapat diverifikasi dari data.json.","vesselsWaitingAnchorage":null,"vesselsWaitingOver72h":4,"vesselsWaitingOver72hNote":"Kapal Desember sementara (18 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json."},"methodology":{"borNote":"BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.","financialSource":"BPR November 2026 (Slide 5, 6, 8, 22, 24, 25, 43)","productivitySource":"Laporan Kinerja Seluruh Kapal (Simple Avg per kapal, BSH BWT exclude <10 box)","teusOfficialSource":"Form Input Operasional"},"timezone":"Asia/Makassar","turnaroundBreakdownHours":{"approachTimeAt":null,"notBreakdown":{"documentsAndOther":null,"hatchCoverAndLashing":18.0,"hatchCoverAndLashingNote":"Jam crane total Desember: Open Hatch 0,52 + Close Hatch 1,52 + Lashing/Unlashing Internal 16,00 dari data.json c[].","shiftChange":null,"weatherRain":0.02,"weatherRainNote":"Jam crane total Desember: Bad Weather 0,02 dari data.json c[]."},"period":"Desember 2026 (sementara, 18 kapal)","postponeTimePt":null,"waitingTimeBerth":49.0,"waitingTimeBerthNote":"Rata-rata waiting time per kapal Desember sementara dari data.json (49,04 jam).","waitingTimeTideChannel":null}}
+{
+ "bottleneckKpis": {
+  "dwellingTimeDays": {
+   "empty": 3.59,
+   "exportFull": 2.77,
+   "importFull": 4.17,
+   "period": "November 2026",
+   "source": "Form input utilisasi (data dashboard): bongkar Full 4,172 hari; muat Full 2,771 hari; Empty rata-rata bongkar 3,598 dan muat 3,588 hari.",
+   "targetDays": 3.0
+  },
+  "equipmentAvailabilityPct": {
+   "headTruck": null,
+   "qcc": null,
+   "qccActiveUnits": null,
+   "qccTotalUnits": null,
+   "rtg": null,
+   "targetAvailabilityPct": 85.0
+  },
+  "truckAndGate": {
+   "activeHtPerCrane": null,
+   "externalGateTrtMinutes": null,
+   "htRoundTimeMinutes": null,
+   "targetHtPerCrane": 5
+  },
+  "yardOccupancyPct": {
+   "aggregateNov": 45.0,
+   "highestBlockName": "Blok 3C",
+   "highestBlockNote": "Rata-rata 16–30 November 2026 (sampai 95%); blok 3B rata-rata 80%. Sumber: analisis yard November di dashboard.",
+   "highestBlockYorPct": 82.0,
+   "targetMaxPct": 65.0
+  }
+ },
+ "financialQualityJanNov": {
+  "containerRevenueRp": 301248000000,
+  "depreciationActualRp": 8674000000,
+  "depreciationRkapRp": 40897000000,
+  "officialTeusYtd": 545992.5,
+  "operatingExpenseRp": 307022000000,
+  "operatingRevenueRp": 341318000000,
+  "reportedOperatingProfitRp": 34296000000,
+  "unbilledMaintenanceRp": {
+   "isEstimated": true,
+   "note": "BPR slide 22/24 menyebut tagihan pemeliharaan PT BIMA dan PT LEGI belum masuk, tetapi nilainya tidak ada di BPR. Isi estimasi di sini bila sudah ada; selama null, laba riil belum dapat dihitung.",
+   "other": null,
+   "ptBima": null,
+   "ptLegi": null
+  }
+ },
+ "lastSyncIso": "2026-12-07T14:08:04.000Z",
+ "liveBerthStatus": {
+  "asOfIso": "2026-12-07T14:08:04.000Z",
+  "escalationTriggerAnchorage": 4,
+  "vesselsBerthed": 3,
+  "vesselsBerthedNote": "Nilai snapshot dari pengguna; kapal yang sedang sandar belum ada di rekap kapal selesai, jadi tidak dapat diverifikasi dari data.json.",
+  "vesselsWaitingAnchorage": null,
+  "vesselsWaitingOver72h": 5,
+  "vesselsWaitingOver72hNote": "Kapal Desember sementara (18 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json."
+ },
+ "methodology": {
+  "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
+  "financialSource": "BPR November 2026 (Slide 5, 6, 8, 22, 24, 25, 43)",
+  "productivitySource": "Laporan Kinerja Seluruh Kapal (Simple Avg per kapal, BSH BWT exclude <10 box)",
+  "teusOfficialSource": "Form Input Operasional"
+ },
+ "timezone": "Asia/Makassar",
+ "turnaroundBreakdownHours": {
+  "approachTimeAt": null,
+  "notBreakdown": {
+   "documentsAndOther": null,
+   "hatchCoverAndLashing": 18.54,
+   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 0,52 + Close Hatch 1,52 + Lashing/Unlashing Internal 16,00 dari data.json c[].",
+   "shiftChange": null,
+   "weatherRain": 0.02,
+   "weatherRainNote": "Jam crane total Desember: Bad Weather 0,02 dari data.json c[]."
+  },
+  "period": "Desember 2026 (sementara, 19 kapal)",
+  "postponeTimePt": null,
+  "waitingTimeBerth": 50.4,
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (49,04 jam).",
+  "waitingTimeTideChannel": null
+ }
+}
