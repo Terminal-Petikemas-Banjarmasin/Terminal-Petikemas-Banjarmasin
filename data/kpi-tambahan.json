@@ -46,9 +46,9 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-07T21:04:49.000Z",
+ "lastSyncIso": "2026-12-07T22:07:23.000Z",
  "liveBerthStatus": {
-  "asOfIso": "2026-12-07T21:04:49.000Z",
+  "asOfIso": "2026-12-07T22:07:23.000Z",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 3,
   "vesselsBerthedNote": "Nilai snapshot dari pengguna; kapal yang sedang sandar belum ada di rekap kapal selesai, jadi tidak dapat diverifikasi dari data.json.",
@@ -67,15 +67,15 @@
   "approachTimeAt": null,
   "notBreakdown": {
    "documentsAndOther": null,
-   "hatchCoverAndLashing": 19.27,
+   "hatchCoverAndLashing": 20.02,
    "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 0,52 + Close Hatch 1,52 + Lashing/Unlashing Internal 16,00 dari data.json c[].",
    "shiftChange": null,
    "weatherRain": 0.02,
    "weatherRainNote": "Jam crane total Desember: Bad Weather 0,02 dari data.json c[]."
   },
-  "period": "Desember 2026 (sementara, 20 kapal)",
+  "period": "Desember 2026 (sementara, 21 kapal)",
   "postponeTimePt": null,
-  "waitingTimeBerth": 50.6,
+  "waitingTimeBerth": 49.7,
   "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (49,04 jam).",
   "waitingTimeTideChannel": null
  }
