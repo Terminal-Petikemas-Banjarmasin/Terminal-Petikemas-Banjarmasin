@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='white'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='white'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='white'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f766e">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kinerja TPK">
@@ -326,7 +326,7 @@ dd{margin:0}
       z.file('kapal.json', await fetchText('kapal.json'));
       z.file('simulasi.html', await fetchText('simulasi.html'));
       for (var p of ['icons/icon.svg']) z.file(p, await fetchText(p));
-      for (var p2 of ['icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png']) { var rb = await fetch(p2); if (!rb.ok) throw new Error(p2 + ' tidak bisa diambil'); z.file(p2, await rb.arrayBuffer()); }
+      for (var p2 of ['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon.svg']) { var rb = await fetch(p2); if (!rb.ok) throw new Error(p2 + ' tidak bisa diambil'); z.file(p2, await rb.arrayBuffer()); }
       download(await z.generateAsync({ type: 'blob', compression: 'DEFLATE' }), 'kinerja-terminal.zip');
       $('step3').hidden = false; setStatus('Paket kinerja-terminal.zip sudah diunduh. Ekstrak dulu, lalu unggah semua isinya (termasuk folder icons) ke repositori seperti langkah 3.');
     } catch (e) { setStatus('Gagal membuat paket: ' + ((e && e.message) || 'tidak diketahui') + '. Pakai tombol Unduh data.json saja.', true); }

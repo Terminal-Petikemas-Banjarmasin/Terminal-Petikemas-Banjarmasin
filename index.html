@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='white'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='white'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='white'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f766e">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kinerja TPK">
@@ -129,13 +129,21 @@ dd{margin:0}
   </div>
   <div class="stamp" aria-live="polite"><span class="dot"></span><span id="stamp" data-dyn=""></span></div>
 </header>
-<nav class="sub" style="margin:0"><a href="kapal.html" style="color:var(--c1);font-weight:600">Lihat detail kinerja per kapal →</a><span aria-hidden="true">&nbsp;·</span> <a href="#keuangan" style="color:var(--c1);font-weight:600">Kinerja keuangan ↓</a><span aria-hidden="true">&nbsp;·</span> <a href="#analisis-jurnal" style="color:var(--c1);font-weight:600">Analisis lanjutan tiga jurnal ↓</a><span aria-hidden="true">&nbsp;·</span> <a href="kapal.html?bulan=2026-11#sec-gate" style="color:var(--c1);font-weight:600">Receiving dan delivery November 2026 →</a><span aria-hidden="true">&nbsp;·</span> <a href="simulasi.html" style="color:var(--c1);font-weight:600">Simulasi jumlah kapal pelayaran →</a></nav>
+<nav class="sub" style="margin:0"><a href="kapal.html" style="color:var(--c1);font-weight:600">Lihat detail kinerja per kapal →</a><span aria-hidden="true">&nbsp;·</span> <a href="#keuangan" style="color:var(--c1);font-weight:600">Kinerja keuangan ↓</a><span aria-hidden="true">&nbsp;·</span> <a href="#analisis-jurnal" style="color:var(--c1);font-weight:600">Analisis lanjutan tiga jurnal ↓</a><span aria-hidden="true">&nbsp;·</span> <a href="kapal.html?bulan=2026-11#sec-gate" style="color:var(--c1);font-weight:600">Receiving dan delivery November 2026 (detail kapal) →</a><span aria-hidden="true">&nbsp;·</span> <a href="simulasi.html" style="color:var(--c1);font-weight:600">Simulasi jumlah kapal pelayaran →</a></nav>
 
 <div class="chips" id="chips" data-dyn="" role="group" aria-label="Pilih bulan"></div>
 
 <p class="take" id="take" data-dyn=""></p>
 
 <section class="kpis" id="kpis" data-dyn="" aria-label="Angka utama"></section>
+
+<section class="card" id="desember-sementara">
+  <h2>Update Desember 2026 sementara</h2>
+  <p class="asof">Data terbaru dari Drive Laporankinerjakapal folder desember 2026, file 12-2026 Laporan Kinerja Seluruh Kapal (Desember).xlsx. Desember masih sementara: 18 kapal pertama, kapal terakhir ICON CORINTUS berangkat 7 Desember 2026 pukul 08.19 WITA. Grafik, filter bulan, KPI, market share, waiting time, dan penyebab henti di dashboard ini sudah memakai data Desember; teks analisis Januari–November di bawah tetap ditandai sebagai analisis periode itu.</p>
+  <p><b>Desember sementara:</b> <b>18 kapal</b>, <b>9.824 box</b> dan <b>11.680 TEUs</b> (bongkar 5.108 box / 6.160 TEUs, muat 4.716 box / 5.520 TEUs). Rata-rata per kapal: waiting time <b>49,0 jam</b>, waktu sandar (BT) <b>22,3 jam</b>, waktu efektif ET/BT <b>65,9%</b>, BCH <b>28,4</b> dan BSH <b>37,4</b>. Penyebab henti terbesar Desember: Rest 77,5 jam, Waiting Truck 65,0 jam, dan Waiting Container 35,2 jam.</p>
+  <p><b>Januari–Desember sementara:</b> <b>957 kapal</b>, <b>468.078 box</b> dan <b>557.672,5 TEUs</b>, atau <b>94,5%</b> dari RKAP 2026 sebesar 589.966 TEUs. Sisa target <b>32.293,5 TEUs</b>. TEUs Desember sendiri baru 23,1% dari target RKAP Desember 50.510 TEUs karena bulan belum selesai.</p>
+  <p class="cap">Catatan angka: total TEUs Januari–November memakai angka resmi form input (545.992,5 TEUs), sehingga total Januari–Desember 557.672,5 TEUs; penjumlahan TEUs per kapal yang dibulatkan menghasilkan 557.671 TEUs.</p>
+</section>
 
 <section class="card">
   <h2>Market share pelayaran</h2>

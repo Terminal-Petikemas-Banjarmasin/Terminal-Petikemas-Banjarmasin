@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Simulasi Kapal Pelayaran – Kinerja TPK Banjarmasin</title>
-<meta name="description" content="Simulasi 4 minggu rute Surabaya – Banjarmasin: berapa kapal yang dibutuhkan pelayaran dengan kinerja TPK Banjarmasin November 2026, Januari–Mei 2026, dan target.">
+<meta name="description" content="Simulasi 4 minggu rute Surabaya – Banjarmasin: berapa kapal yang dibutuhkan pelayaran dengan kinerja TPK Banjarmasin Desember 2026 sementara, Januari–Mei 2026, dan target.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='white'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='white'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='white'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a1d24">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -147,6 +148,12 @@ html.rec .wrap{display:block;max-width:none;padding:0}
 html.rec .top,html.rec .ctl,html.rec .facts,html.rec .playbig{display:none}
 html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.playbig{box-shadow:none}}
+
+.try{background:#0f2730;border-radius:12px;padding:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.try h2{font-size:19px;margin:0 0 4px}.try .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:12px}
+.try label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px;text-transform:uppercase;letter-spacing:.03em}
+.try output{color:var(--fg);font-size:16px;font-weight:700;text-transform:none}.try input{width:100%;accent-color:var(--ok)}
+.try .result{font-size:18px;margin-top:14px}.try .result b{color:var(--ok);font-size:26px}
 .back{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
 .back a{color:var(--ok);font-weight:600;text-decoration:none}
 .back a:hover,.back a:focus-visible{text-decoration:underline}
@@ -159,8 +166,8 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
   <nav class="back" aria-label="Navigasi"><a href="index.html">← Dashboard kinerja</a><a href="kapal.html">Detail kinerja per kapal →</a></nav>
   <header class="top">
     <h1>Kinerja terminal dan jumlah kapal pelayaran</h1>
-    <p>Simulasi empat minggu di rute Surabaya – Banjarmasin. Muatan dan jadwalnya sama, hanya waktu tunggu dan sandar di TPK Banjarmasin yang berbeda: November 2026, Januari–Mei 2026, dan target.</p>
-    <p class="asof" data-asof="2026-11-29">Angka simulasi memakai data kapal sampai 29 November 2026.</p>
+    <p>Simulasi empat minggu di rute Surabaya – Banjarmasin. Muatan dan jadwalnya sama, hanya waktu tunggu dan sandar di TPK Banjarmasin yang berbeda: Desember 2026 sementara, Januari–Mei 2026, dan target.</p>
+    <p class="asof" data-asof="2026-12-06">Angka simulasi memakai data kapal sampai 6 Desember 2026. Desember masih sementara: 18 kapal.</p>
   </header>
 
   <div class="film" id="film">
@@ -180,8 +187,8 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
         <div class="card" id="card">
           <h3>Dampak kinerja TPK Banjarmasin bagi pelayaran</h3>
           <div class="rw"><span class="tg" style="background:var(--t-vol)">Muatan</span><span class="tx">Muatan dan jadwal sama: 2 kunjungan per minggu, ±500 box per kunjungan. Kapal yang dibutuhkan 3, 2 dan 2.</span></div>
-          <div class="rw"><span class="tg" style="background:var(--t-fleet)">Armada</span><span class="tx">Seluruh TPK: rata-rata 9 kapal menunggu atau sandar di Banjarmasin setiap saat pada November, 4 kapal pada Januari–Mei.</span></div>
-          <div class="rw"><span class="tg" style="background:var(--t-rel)">Keandalan</span><span class="tx">Waktu di Banjarmasin per kunjungan 83 jam pada November, 36 jam pada Januari–Mei dan 29 jam pada target.</span></div>
+          <div class="rw"><span class="tg" style="background:var(--t-fleet)">Armada</span><span class="tx">Seluruh TPK: rata-rata 8 kapal menunggu atau sandar di Banjarmasin setiap saat pada Desember sementara, 4 kapal pada Januari–Mei.</span></div>
+          <div class="rw"><span class="tg" style="background:var(--t-rel)">Keandalan</span><span class="tx">Waktu di Banjarmasin per kunjungan 71 jam pada Desember sementara, 36 jam pada Januari–Mei dan 29 jam pada target.</span></div>
           <div class="rw"><span class="tg" style="background:var(--t-opp)">Peluang</span><span class="tx">Kapal dan waktu yang dibebaskan bisa dipakai pelayaran untuk muatan dan rute tambahan.</span></div>
         </div>
       </div>
@@ -189,7 +196,7 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
       <div class="intro" id="intro">
         <div class="e">TPK BANJARMASIN · SIMULASI 4 MINGGU</div>
         <h2>Kinerja terminal menentukan<br>jumlah kapal yang dibutuhkan pelayaran</h2>
-        <div class="s">Dengan data kapal Januari–November 2026</div>
+        <div class="s">Dengan data kapal Januari–Desember 2026</div>
       </div>
     </div>
     <button class="playbig" id="playBig" type="button">Putar simulasi · 1:40</button>
@@ -205,18 +212,30 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
   <section class="facts">
     <h2>Angka yang dipakai</h2>
     <div class="sc3">
-      <div class="scn" style="--c:var(--now)"><div class="h"><span class="dot"></span>November 2026</div><div class="big">3 kapal</div><dl><div><dt>Tunggu sandar</dt><dd>60 jam</dd></div><div><dt>Sandar</dt><dd>23 jam</dd></div><div><dt>Satu putaran</dt><dd>8,9 hari</dd></div></dl></div>
+      <div class="scn" style="--c:var(--now)"><div class="h"><span class="dot"></span>Desember 2026 sementara</div><div class="big">3 kapal</div><dl><div><dt>Tunggu sandar</dt><dd>49 jam</dd></div><div><dt>Sandar</dt><dd>22 jam</dd></div><div><dt>Satu putaran</dt><dd>8,4 hari</dd></div></dl></div>
       <div class="scn" style="--c:var(--mid)"><div class="h"><span class="dot"></span>Januari–Mei 2026</div><div class="big">2 kapal</div><dl><div><dt>Tunggu sandar</dt><dd>19 jam</dd></div><div><dt>Sandar</dt><dd>17 jam</dd></div><div><dt>Satu putaran</dt><dd>6,9 hari</dd></div></dl></div>
       <div class="scn" style="--c:var(--ok)"><div class="h"><span class="dot"></span>Target, tanpa antrean dermaga</div><div class="big">2 kapal</div><dl><div><dt>Tunggu sandar</dt><dd>13 jam</dd></div><div><dt>Sandar</dt><dd>16 jam</dd></div><div><dt>Satu putaran</dt><dd>6,7 hari</dd></div></dl></div>
     </div>
     <ul>
-      <li><b>Layanan contoh:</b> Surabaya – Banjarmasin, 2 kali seminggu, sekitar 500 box per kunjungan (rata-rata Januari–November 488 box). Rute Surabaya dipilih karena 6 dari 10 kapal di TPK Banjarmasin berangkat ke Surabaya.</li>
+      <li><b>Layanan contoh:</b> Surabaya – Banjarmasin, 2 kali seminggu, sekitar 500 box per kunjungan (rata-rata Januari–Desember 489 box). Rute Surabaya dipilih karena 6 dari 10 kapal di TPK Banjarmasin berangkat ke Surabaya.</li>
       <li><b>Berlayar pulang-pergi dan di Surabaya:</b> dianggap tetap 131 jam (5,5 hari), yaitu median waktu kapal rute Surabaya sejak berangkat dari Banjarmasin sampai tiba lagi, 288 putaran tahun 2026.</li>
-      <li><b>Tunggu dan sandar:</b> rata-rata Laporan Kinerja TPK Banjarmasin. November memakai 85 kapal yang dilayani 30 Oktober–29 November.</li>
+      <li><b>Tunggu dan sandar:</b> rata-rata Laporan Kinerja TPK Banjarmasin. Desember sementara memakai 18 kapal pertama; angka berubah mengikuti kapal berikutnya.</li>
       <li><b>Target:</b> sandar 16 jam sesuai target di laporan kapal. Tunggu 13 jam adalah bagian waktu tunggu yang tidak terkait dermaga penuh, perkiraan di dashboard.</li>
       <li><b>Kapal dibutuhkan:</b> satu putaran dibagi 3,5 hari (jarak antarkapal untuk 2 kali seminggu), dibulatkan ke atas.</li>
-      <li><b>Rata-rata kapal di Banjarmasin:</b> kapal per hari dikali rata-rata tunggu ditambah sandar. Januari–Mei 413 kapal dalam 151 hari (4 kapal), November 85 kapal dalam 31 hari (9 kapal).</li>
+      <li><b>Rata-rata kapal di Banjarmasin:</b> kapal per hari dikali rata-rata tunggu ditambah sandar. Januari–Mei 413 kapal dalam 151 hari (4 kapal), Desember sementara 18 kapal dalam 7 hari (sekitar 8 kapal).</li>
     </ul>
+  </section>
+
+  <section class="try" aria-label="Coba sendiri">
+    <h2>Coba sendiri</h2>
+    <p style="color:var(--muted);margin:0">Geser angkanya untuk melihat kapan pelayaran butuh kapal tambahan.</p>
+    <div class="grid">
+      <label>Frekuensi layanan <output id="o-freq"></output><input id="in-freq" type="range" min="1" max="7" step="0.5" value="2"></label>
+      <label>Waiting time sandar <output id="o-wait"></output><input id="in-wait" type="range" min="0" max="96" step="1" value="49"></label>
+      <label>Waktu sandar (BT) <output id="o-berth"></output><input id="in-berth" type="range" min="8" max="40" step="0.5" value="22.3"></label>
+      <label>Berlayar + di Surabaya <output id="o-sea"></output><input id="in-sea" type="range" min="72" max="192" step="1" value="131"></label>
+    </div>
+    <p class="result" id="try-result"></p>
   </section>
 </div>
 
@@ -227,8 +246,8 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
 
   var A = 131, S0 = 24, HEAD = 84, BOX = 500, DAYS = 28, T0 = 5, T1 = 95, TEND = 100, H0 = 25;
   var SC = [
-    { badge: 'SEKARANG', title: 'November 2026', c: 'var(--now)', wt: 59.87, bt: 23.11, n: 3,
-      wtS: '60 jam', wtD: '(2,5 hari)', btS: '23 jam', btD: '(1,0 hari)', rot: '8,9 hari', rotX: '',
+    { badge: 'SEKARANG', title: 'Desember 2026 sementara', c: 'var(--now)', wt: 49.04, bt: 22.3, n: 3,
+      wtS: '49 jam', wtD: '(2,0 hari)', btS: '22 jam', btD: '(0,9 hari)', rot: '8,4 hari', rotX: '',
       note: 'Kapal ketiga ditambah agar tetap 2 kali seminggu', reveal: 15 },
     { badge: 'PERNAH TERCAPAI', title: 'Januari–Mei 2026', c: 'var(--mid)', wt: 18.94, bt: 16.67, n: 2,
       wtS: '19 jam', wtD: '(0,8 hari)', btS: '17 jam', btD: '(0,7 hari)', rot: '6,9 hari', rotX: '',
@@ -243,16 +262,16 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
     [15, 20.5, 'Kita lihat empat minggu di rute Surabaya – Banjarmasin, rute paling ramai di TPK Banjarmasin.'],
     [20.5, 26, 'Kapal datang dua kali seminggu dan membongkar muat sekitar 500 box di Banjarmasin.'],
     [26, 32, 'Berlayar pulang-pergi dan singgah di Surabaya butuh sekitar 5,5 hari, sesuai data kapal tahun ini.'],
-    [32, 38, 'Pada November, kapal menunggu rata-rata 60 jam sebelum sandar, lalu sandar 23 jam.'],
-    [38, 43, 'Satu putaran Surabaya – Banjarmasin – Surabaya menjadi hampir 9 hari.'],
+    [32, 38, 'Pada Desember sementara, kapal menunggu rata-rata 49 jam sebelum sandar, lalu sandar 22 jam.'],
+    [38, 43, 'Satu putaran Surabaya – Banjarmasin – Surabaya menjadi 8,4 hari.'],
     [43, 48, 'Agar tetap dua kali seminggu, pelayaran harus menambah kapal ketiga.'],
     [48, 53.5, 'Dengan kinerja Januari–Mei, kapal menunggu 19 jam dan sandar 17 jam.'],
     [53.5, 59, 'Satu putaran kembali sekitar 7 hari, jadi cukup 2 kapal.'],
     [59, 65, 'Dengan target, menunggu 13 jam dan sandar 16 jam. Masih ada cadangan 8 jam setiap putaran.'],
     [65, 71, 'Muatan sama, jadwal sama, tetapi jumlah kapalnya 3, 2 dan 2.'],
-    [71, 75.5, 'Di seluruh TPK, pada November rata-rata 9 kapal menunggu atau sandar di Banjarmasin setiap saat.'],
+    [71, 75.5, 'Di seluruh TPK, pada Desember sementara rata-rata 8 kapal menunggu atau sandar di Banjarmasin setiap saat.'],
     [75.5, 79, 'Pada Januari–Mei hanya 4 kapal.'],
-    [79, 85, 'Selisih sekitar 5 kapal itu tertahan di Banjarmasin karena antrean dan sandar yang lebih lama.'],
+    [79, 85, 'Selisih sekitar 4 kapal itu tertahan di Banjarmasin karena antrean dan sandar yang lebih lama.'],
     [85, 92, 'Terminal yang lebih cepat membuat jadwal lebih andal dengan kapal lebih sedikit.'],
     [92, 100.1, 'Kapal yang dibebaskan bisa dipakai pelayaran untuk muatan dan rute tambahan.']
   ];
@@ -458,8 +477,8 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
   var BL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
   if (location.hash === '#rekam' || !window.fetch) return;
   fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    if (!d || !d.r) return;
-    var last = d.r.reduce(function (m, r) { return r.fl && r.fl > m ? r.fl : m; }, '');
+    var rows = d && (d.r || d.visits); if (!rows) return;
+    var last = rows.reduce(function (m, r) { return r.fl && r.fl > m ? r.fl : m; }, '');
     document.querySelectorAll('.asof[data-asof]').forEach(function (p) {
       if (last && last > p.getAttribute('data-asof')) {
         var t = new Date(last + 'T00:00:00'), s = document.createElement('span');
@@ -469,6 +488,25 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
       }
     });
   }).catch(function () {});
+})();
+</script>
+
+<script>
+(function(){
+  var df=new Intl.NumberFormat('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function v(id){return +document.getElementById(id).value}
+  function render(){
+    var freq=v('in-freq'),wait=v('in-wait'),berth=v('in-berth'),sea=v('in-sea');
+    var roundD=(sea+wait+berth)/24,headway=7/freq,ships=Math.max(1,Math.ceil(roundD/headway-1e-9));
+    var slack=(ships*headway-roundD)*24,maxWait=ships*headway*24-sea-berth;
+    document.getElementById('o-freq').textContent=df.format(freq)+' kali/minggu';
+    document.getElementById('o-wait').textContent=df.format(wait)+' jam';
+    document.getElementById('o-berth').textContent=df.format(berth)+' jam';
+    document.getElementById('o-sea').textContent=df.format(sea)+' jam';
+    document.getElementById('try-result').innerHTML='Butuh <b>'+ships+' kapal</b> · satu putaran '+df.format(roundD)+' hari · slack '+df.format(slack)+' jam · waiting maksimum dengan '+ships+' kapal: '+df.format(maxWait)+' jam.';
+  }
+  ['in-freq','in-wait','in-berth','in-sea'].forEach(function(id){document.getElementById(id).addEventListener('input',render)});
+  render();
 })();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
