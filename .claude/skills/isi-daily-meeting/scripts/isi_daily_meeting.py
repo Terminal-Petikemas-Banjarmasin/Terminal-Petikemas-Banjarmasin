@@ -7,7 +7,7 @@ Sumber (semua opsional, jenis dikenali dari isinya, urutan bebas):
                                      -> Manning Deployment, BIMA, Equipment Breakdown,
                                         sisa bongkar/muat kapal during
 - Vessel Operation Report (.xlsx, boleh banyak kapal)
-                                     -> BSH/GBP, NBP, B/M, hambatan IDLE/NOT terbesar
+                                     -> BSH (= NBP TOS), B/M, hambatan IDLE terbesar
 - config JSON                        -> isian manual (HSSE, Yard Planning, solusi, dst.)
 
 Contoh:
@@ -285,6 +285,14 @@ def report_metrics(path):
     return rep
 
 
+def bsh(rep, cfg=None):
+    """BSH = NBP Operation Report (box per jam kerja), sesuai keputusan pengguna.
+    Bisa diganti ke GBP lewat config "bsh_dari": "GBP"."""
+    if not rep:
+        return None
+    return rep["metrics"].get((cfg or {}).get("bsh_dari", "NBP"))
+
+
 def hambatan(rep, top=3, grup=("IDLE", "NOT2")):
     """Hambatan terbesar per alasan (jam crane); bawaan IDLE dan NOT DURING."""
     tot = collections.OrderedDict()
@@ -380,12 +388,10 @@ def susun(waktu, voyages, manning, reports, cfg):
         r = rep_by_code.get(v["code"])
         s = "%s (%s) ATB %s - ATD %s" % (label_kapal(v), v.get("berth") or "-", fmt_dt(v["atb"]), fmt_dt(v["atd"]))
         if r:
-            met = r["metrics"]
             s += ", B/M %d/%d box" % (r["bongkar"], r["muat"])
-            if met.get("GBP"):
-                s += ", BSH %s" % fmt_num(met["GBP"])
-                prod.append("%s BSH %s%s" % (label_kapal(v), fmt_num(met["GBP"]),
-                                             ", NBP %s" % fmt_num(met["NBP"]) if met.get("NBP") else ""))
+            if bsh(r, cfg):
+                s += ", BSH %s" % fmt_num(bsh(r, cfg))
+                prod.append("%s BSH %s" % (label_kapal(v), fmt_num(bsh(r, cfg))))
             hb = hambatan(r)
             if hb:
                 s += "; hambatan: " + ", ".join("%s %s jam" % (h[0], fmt_num(h[1], 1)) for h in hb)
@@ -410,9 +416,9 @@ def susun(waktu, voyages, manning, reports, cfg):
             if mk.get("actual"):
                 s += " (realisasi %d/%d)" % mk["actual"]
         r = rep_by_code.get(v["code"])
-        if r and r["metrics"].get("GBP"):
-            s += ", BSH %s" % fmt_num(r["metrics"]["GBP"])
-            prod.append("%s (during) BSH %s" % (label_kapal(v), fmt_num(r["metrics"]["GBP"])))
+        if bsh(r, cfg):
+            s += ", BSH %s" % fmt_num(bsh(r, cfg))
+            prod.append("%s (during) BSH %s" % (label_kapal(v), fmt_num(bsh(r, cfg))))
         if r:
             for reason, jam, remark in hambatan(r, top=10, grup=("IDLE",)):
                 kendala.setdefault(reason, [0.0, []])
@@ -623,14 +629,14 @@ def main():
         n = berth_no(vals["C%d" % r])
         kap = [v for v in grup["during"] if berth_no(v.get("berth")) == n]
         setv("D%d" % r, " / ".join(label_kapal(v) for v in kap) if kap else "-")
-        bsh = []
+        nilai_bsh = []
         for v in kap:
             rp = rep_by_code.get(v["code"])
-            if rp and rp["metrics"].get("GBP"):
-                bsh.append(fmt_num(rp["metrics"]["GBP"]))
+            if bsh(rp, cfg):
+                nilai_bsh.append(fmt_num(bsh(rp, cfg)))
             else:
                 warn("BSH WORKING Berth %s (%s): Operation Report kapal ini belum dilampirkan" % (n, label_kapal(v)))
-        setv("E%d" % r, "BSH WORKING  %s" % (" / ".join(bsh) if bsh else "-"))
+        setv("E%d" % r, "BSH WORKING  %s" % (" / ".join(nilai_bsh) if nilai_bsh else "-"))
         berth_isi[n] = [label_kapal(v) for v in kap]
     lain = [v for v in grup["during"] if berth_no(v.get("berth")) not in berth_isi]
     for v in lain:
