@@ -37,7 +37,8 @@
       set('live-yor-meta', fmt(ly.teu) + ' dari ' + fmt(ly.capacityTeu) + ' TEU terisi · ' + fmt(ly.box) +
         ' box · tersedia ' + fmt(ly.availableTeu) + ' TEU · blok terpadat ' + ly.densestBlock.name + ' ' +
         fmt(ly.densestBlock.densityPct, 2) + '% (' + fmt(ly.densestBlock.teu) + '/' + fmt(ly.densestBlock.capacityTeu) +
-        ' TEU). Density resmi TOS termasuk BF3 (700 TEU kosong); tanpa BF3 55,37%.');
+        ' TEU). Density resmi TOS termasuk BF3 (700 TEU kosong); tanpa BF3 ' +
+        fmt(ly.teu / (ly.capacityTeu - 700) * 100, 2) + '%.');
     }
     if (ld.totalDays != null) {
       set('live-dwelling-nilai', fmt(ld.totalDays, 2) + ' hari');
