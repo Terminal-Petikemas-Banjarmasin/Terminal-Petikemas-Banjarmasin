@@ -475,9 +475,8 @@ def tabel_loa(cfg):
     return loa
 
 
-def hitung_bor(sumber, cfg, mulai, sampai):
-    panjang = float(cfg.get("panjang_dermaga_m", 600))
-    jarak = float(cfg.get("jarak_aman_m", 5))
+def kapal_voyage(sumber, cfg):
+    """Kunjungan kapal dari Vessel Voyage + LOA + batas data. Dipakai juga oleh skill hitung-bor."""
     loa_def = float(cfg.get("loa_default_m", 106))
     loa_tab = tabel_loa(cfg)
     kapal = collections.OrderedDict()
@@ -503,47 +502,72 @@ def hitung_bor(sumber, cfg, mulai, sampai):
     aktual = [k["atd"] for k in ks if k["status"].startswith("depart") and k["atd"]] + \
              [k["atb"] for k in ks if k["status"] == "working"]
     batas = max(data_sampai) if data_sampai else (max(aktual) if aktual else None)
+    tanpa_loa = []
+    for k in ks:
+        if k["status"].startswith("depart"):
+            k["akhir"] = k["atd"]
+        elif k["status"] == "working":
+            k["akhir"] = batas  # masih sandar saat export: dihitung sampai data terakhir
+        else:
+            k["akhir"] = None  # planned / arrival: belum sandar
+        k["loa"] = k["loa_kolom"] or loa_tab.get(norm(k["nama"]))
+        if not k["loa"]:
+            k["loa"] = loa_def
+            if k["akhir"]:
+                tanpa_loa.append(k["nama"])
+    if tanpa_loa:
+        warn("LOA tidak diketahui untuk %s: dipakai %g m (isi \"loa_kapal\" di config)"
+             % (", ".join(sorted(set(tanpa_loa))), loa_def))
+    return {"kapal": ks, "batas": batas, "panjang": float(cfg.get("panjang_dermaga_m", 600)),
+            "jarak": float(cfg.get("jarak_aman_m", 5))}
+
+
+def awal_bor_default(ks, batas):
+    """Awal periode default: 00:00 setelah ATB paling awal, agar hari pertama tidak kehilangan kapal
+    yang sudah sandar sebelum rentang export."""
+    t = dt.datetime.combine(min(k["atb"] for k in ks).date() + dt.timedelta(days=1), dt.time())
+    return t if t < batas else dt.datetime.combine(min(k["atb"] for k in ks).date(), dt.time())
+
+
+def bor_periode(data, mulai, sampai):
+    """BOR satu periode: sum (LOA + jarak) x jam sandar / (panjang dermaga x jam periode)."""
+    jam_periode = (sampai - mulai).total_seconds() / 3600.0
+    if jam_periode <= 0:
+        return None
+    detail, total, jam_kapal = [], 0.0, 0.0
+    for k in data["kapal"]:
+        if not k["akhir"]:
+            continue
+        a, b = max(k["atb"], mulai), min(k["akhir"], sampai)
+        jam = (b - a).total_seconds() / 3600.0
+        if jam <= 0:
+            continue
+        mj = (k["loa"] + data["jarak"]) * jam
+        total += mj
+        jam_kapal += jam
+        detail.append(dict(k, mulai_hitung=a, akhir_hitung=b, jam=round(jam, 2), meter_jam=round(mj, 1)))
+    return {"periode": [mulai, sampai], "bor": round(total / (data["panjang"] * jam_periode) * 100, 2),
+            "meter_jam": round(total, 1), "panjang_dermaga_m": data["panjang"], "jam_periode": round(jam_periode, 2),
+            "rata2_kapal_sandar": round(jam_kapal / jam_periode, 2), "detail": detail}
+
+
+def hitung_bor(sumber, cfg, mulai, sampai):
+    data = kapal_voyage(sumber, cfg)
+    ks, batas = data["kapal"], data["batas"]
     if not ks or batas is None:
         warn("Vessel Voyage tidak berisi kapal yang sandar: BOR tidak dihitung")
         return None
     if mulai is None:
-        mulai = dt.datetime.combine(min(k["atb"] for k in ks).date(), dt.time())
+        mulai = awal_bor_default(ks, batas)
     if sampai is None or sampai > batas:
         if sampai is not None:
             warn("Akhir periode BOR dipotong ke %s (data Vessel Voyage tercatat sampai jam itu)"
                  % batas.strftime("%d-%m-%Y %H:%M"))
         sampai = batas
-    jam_periode = (sampai - mulai).total_seconds() / 3600.0
-    if jam_periode <= 0:
+    hasil = bor_periode(data, mulai, sampai)
+    if hasil is None:
         warn("Periode BOR kosong")
-        return None
-    tanpa_loa, detail, total = [], [], 0.0
-    for k in ks:
-        if k["status"].startswith("depart"):
-            akhir = k["atd"]
-        elif k["status"] == "working":
-            akhir = batas  # masih sandar saat export: dihitung sampai data terakhir
-        else:
-            continue  # planned / arrival: belum sandar
-        if not akhir:
-            continue
-        a, b = max(k["atb"], mulai), min(akhir, sampai)
-        jam = (b - a).total_seconds() / 3600.0
-        if jam <= 0:
-            continue
-        loa = k["loa_kolom"] or loa_tab.get(norm(k["nama"]))
-        if not loa:
-            loa = loa_def
-            tanpa_loa.append(k["nama"])
-        mj = (loa + jarak) * jam
-        total += mj
-        detail.append(dict(k, loa=loa, mulai_hitung=a, akhir_hitung=b, jam=round(jam, 2), meter_jam=round(mj, 1)))
-    if tanpa_loa:
-        warn("LOA tidak diketahui untuk %s: dipakai %g m (isi \"loa_kapal\" di config)"
-             % (", ".join(sorted(set(tanpa_loa))), loa_def))
-    return {"periode": [mulai, sampai], "bor": round(total / (panjang * jam_periode) * 100, 2),
-            "meter_jam": round(total, 1), "panjang_dermaga_m": panjang, "jam_periode": round(jam_periode, 2),
-            "detail": detail}
+    return hasil
 
 
 # ------------------------------------------------------------------ keluaran
