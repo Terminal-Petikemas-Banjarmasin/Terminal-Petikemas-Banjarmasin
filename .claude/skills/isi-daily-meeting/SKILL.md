@@ -17,7 +17,7 @@ lengkap makin banyak yang terisi.
 |---|---|
 | **Vessel Voyage** (PDF atau Excel, boleh banyak) | BERTH 1/3/4 (kolom Berth B1/B3/B4, bukan nomor berth di Manning), Kapal Sebelumnya (ATD dalam 24 jam sebelum rapat, dikonfirmasi pengguna), Kapal During (sandar saat rapat), Kapal Sandar (ETB 24 jam ke depan). Kapal berstatus "Voyage Canceled" dibuang. |
 | **Manning & Deployment** (PDF, boleh banyak) | dipilih shift yang memuat jam rapat (atau shift terakhir sebelumnya). Manning Deployment (group/shift, personel on duty, alat beroperasi, breakdown, cuti/standby), BIMA (Ketidaksiapan Alat yang teknisinya BIMA), Equipment Breakdown, sisa/realisasi B/M kapal during. |
-| **Vessel Operation Report** (.xlsx, satu per kapal, boleh banyak) | **BSH = NBP** TOS (box per jam kerja, dikonfirmasi pengguna), B/M, hambatan terbesar. Dicocokkan ke Vessel Voyage lewat kode voyage TOS (mis. MGON-0002). |
+| **Vessel Operation Report** (.xlsx, satu per kapal, boleh banyak) | **BSH = GBP** TOS (box per jam berthing, keputusan terakhir pengguna), B/M, hambatan terbesar. Dicocokkan ke Vessel Voyage lewat kode voyage TOS (mis. MGON-0002). |
 | config JSON (`config.contoh.json`) | pemimpin rapat, lokasi, isian manual, checkbox dokumen |
 
 Pemetaan ke daftar Reporting TOSNOS (List Reporting Terminal Petikemas): BCH/BSH/ET-BT dan
@@ -53,7 +53,7 @@ manual lewat config).
 - Nama sheet `TGL ddmmyyyy JAM HH.MM` (print area ikut diganti), C4 `dd-mm-yyyy/HH.MM`, C5 lokasi
   (config), C6 pemimpin rapat (config).
 - Baris BERTH n (C8:C10): D = kapal during di berth Bn (`NAMA V.voyage`), E = `BSH WORKING  x`
-  (NBP Operation Report kapal itu; `-` jika belum ada).
+  (GBP Operation Report kapal itu; `-` jika belum ada).
 - Checkbox dokumen F13:F23 (checkbox sel Excel, nilai TRUE/FALSE): otomatis TRUE untuk Berth
   Allocation Map (ada Vessel Voyage), Manning & Deployment, Kesiapan Alat, Kesiapan Alat PT BIMA
   (ada Manning), Notulen. Lainnya lewat `"dokumen"` di config.
@@ -66,8 +66,9 @@ manual lewat config).
 
 ## Keputusan pengguna
 
-- BSH di semua bagian (BSH WORKING, kapal sebelumnya/during, Produktivitas) = NBP Operation
-  Report. Config `"bsh_dari": "GBP"` hanya bila pengguna memintanya.
+- BSH di semua bagian (BSH WORKING, kapal sebelumnya/during, Produktivitas) = GBP Operation
+  Report (box ÷ jam berthing). Pengguna sempat memilih NBP, lalu menetapkan GBP. Config
+  `"bsh_dari": "NBP"` hanya bila pengguna memintanya.
 - Kapal Sebelumnya = kapal yang ATD-nya dalam 24 jam sebelum rapat (`jam_ke_belakang`).
 
 ## Belum pasti (konfirmasi ke pengguna)

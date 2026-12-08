@@ -7,7 +7,7 @@ Sumber (semua opsional, jenis dikenali dari isinya, urutan bebas):
                                      -> Manning Deployment, BIMA, Equipment Breakdown,
                                         sisa bongkar/muat kapal during
 - Vessel Operation Report (.xlsx, boleh banyak kapal)
-                                     -> BSH (= NBP TOS), B/M, hambatan IDLE terbesar
+                                     -> BSH (= GBP TOS), B/M, hambatan IDLE terbesar
 - config JSON                        -> isian manual (HSSE, Yard Planning, solusi, dst.)
 
 Contoh:
@@ -286,11 +286,11 @@ def report_metrics(path):
 
 
 def bsh(rep, cfg=None):
-    """BSH = NBP Operation Report (box per jam kerja), sesuai keputusan pengguna.
-    Bisa diganti ke GBP lewat config "bsh_dari": "GBP"."""
+    """BSH = GBP Operation Report (box per jam berthing), sesuai keputusan terakhir pengguna.
+    Bisa diganti ke NBP lewat config "bsh_dari": "NBP"."""
     if not rep:
         return None
-    return rep["metrics"].get((cfg or {}).get("bsh_dari", "NBP"))
+    return rep["metrics"].get((cfg or {}).get("bsh_dari", "GBP"))
 
 
 def hambatan(rep, top=3, grup=("IDLE", "NOT2")):
