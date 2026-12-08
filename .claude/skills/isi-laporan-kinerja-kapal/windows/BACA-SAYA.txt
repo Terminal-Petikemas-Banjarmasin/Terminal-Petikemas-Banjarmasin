@@ -79,7 +79,10 @@ F. DAILY MEETING (NOTULEN RAPAT HARIAN)
 1. Kosongkan folder "masukan_daily" dari file hari sebelumnya.
 2. Taruh di folder "masukan_daily":
    - Format FORMAT_DAILY_MEETING_EXCEL.xlsx kosong          (wajib, satu file)
-   - Vessel Voyage (PDF atau Excel)       -> kapal per berth, sebelumnya, during, sandar
+   - Vessel Voyage (Excel TOSNOS, atau PDF) -> kapal per berth, sebelumnya, during, sandar
+       Export menjelang rapat, periode mulai kemarin, SEMUA status (Departure,
+       Working, Planned). Working = kapal during (baris BERTH), Departure 24 jam
+       terakhir = kapal sebelumnya, Planned 24 jam ke depan = kapal sandar.
    - Manning & Deployment (PDF, boleh banyak; program memilih shift jam rapat)
                                           -> Manning Deployment, BIMA, Equipment Breakdown
    - Vessel Operation Report (.xlsx) kapal sebelumnya dan yang sedang sandar

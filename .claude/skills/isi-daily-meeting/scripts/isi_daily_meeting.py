@@ -104,6 +104,14 @@ def parse_voyage_table(txt):
     return out
 
 
+def angka_bm(b, m):
+    """(bongkar, muat) box dari kolom Vessel Voyage Excel; None bila kosong (kapal belum selesai)."""
+    try:
+        return (int(b), int(m)) if b not in (None, "") and m not in (None, "") else None
+    except (TypeError, ValueError):
+        return None
+
+
 def parse_voyage_table_xlsx(path):
     wb = il.open_source(path)
     out = []
@@ -132,6 +140,7 @@ def parse_voyage_table_xlsx(path):
                 "status": str(get("callingstatus", "status") or "").strip(),
                 "berth": str(get("berth") or "").strip(),
                 "opr_voyage_raw": get("opr.voyage"),
+                "bm": angka_bm(get("bongkar(box)"), get("muat(box)")),
             })
     wb.close()
     return out
@@ -273,6 +282,21 @@ def pilih_shift(mannings, waktu, maks_jam=24):
     return mannings[0]
 
 
+def waktu_export_xlsx(path):
+    """Waktu file Excel dibuat (docProps/core.xml dcterms:created, UTC) dalam WITA (UTC+8)."""
+    try:
+        import zipfile
+        with zipfile.ZipFile(path) as z:
+            core = z.read("docProps/core.xml").decode("utf-8", "replace")
+        m = re.search(r"<dcterms:created[^>]*>(\d{4}-\d\d-\d\dT\d\d:\d\d)(:\d\d)?(Z?)", core)
+        if not m:
+            return None
+        t = dt.datetime.strptime(m.group(1), "%Y-%m-%dT%H:%M")
+        return t + dt.timedelta(hours=8) if m.group(3) else t
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def waktu_export_pdf(path):
     """Waktu file PDF dibuat (metadata CreationDate dari JasperReports TOS), jam lokal."""
     try:
@@ -317,6 +341,15 @@ def bsh(rep, cfg=None):
     if not rep:
         return None
     return rep["metrics"].get((cfg or {}).get("bsh_dari", "GBP"))
+
+
+def bsh_voyage(v, cfg=None):
+    """GBP dari Vessel Voyage Excel: (bongkar + muat) box / jam ATB-ATD. Sama dengan GBP
+    Operation Report (MERATUS CILEGON: 579 box / 21,08 jam = 27,46). Tidak untuk NBP."""
+    if (cfg or {}).get("bsh_dari", "GBP") != "GBP" or not v.get("bm") or not (v["atb"] and v["atd"]):
+        return None
+    jam = (v["atd"] - v["atb"]).total_seconds() / 3600
+    return sum(v["bm"]) / jam if jam > 0 else None
 
 
 def hambatan(rep, top=3, grup=("IDLE", "NOT2")):
@@ -372,22 +405,27 @@ def susun(waktu, voyages, manning, reports, cfg):
     awal = waktu - dt.timedelta(hours=cfg.get("jam_ke_belakang", 24))
     akhir = waktu + dt.timedelta(hours=cfg.get("jam_ke_depan", 24))
 
-    def st(v):
-        return (v.get("status") or "").lower()
+    def status(v):
+        """Status kapal pada jam rapat (aturan pengguna: Departure = kapal sebelumnya, Working =
+        kapal during, Planned = kapal selanjutnya). Vessel Voyage menyimpan status saat diexport;
+        bila rapat lebih awal dari export (uji tanggal lalu), status diturunkan dari ATB/ATD aktual,
+        sehingga hasilnya sama dengan status yang tercatat bila export dilakukan pada jam rapat."""
+        s_ = (v.get("status") or "").lower()
+        if s_ in ("departure", ""):
+            if v["atd"] and v["atd"] <= waktu:
+                return "departure"
+            return "working" if v["atb"] and v["atb"] <= waktu else "planned"
+        if s_ == "working":
+            return "working" if v["atb"] and v["atb"] <= waktu else "planned"
+        return s_  # planned / arrival
 
-    def sandar_saat_rapat(v):
-        if not (v["atb"] and v["atb"] <= waktu):
-            return False
-        if st(v) == "working":  # ATD masih ETD; tetap during walau ETD sudah lewat
-            return True
-        if st(v) in ("planned", "arrival"):  # ETB lewat tetapi belum sandar
-            return False
-        return bool(v["atd"] and waktu < v["atd"])  # Departure / kosong: pakai ATB-ATD
-
-    sebelumnya = [v for v in voyages if st(v) in ("departure", "") and v["atd"] and awal <= v["atd"] <= waktu
-                  and not sandar_saat_rapat(v)]
-    during = [v for v in voyages if sandar_saat_rapat(v)]
-    sandar = [v for v in voyages if v not in during and v["atb"] and waktu < v["atb"] <= akhir]
+    during = [v for v in voyages if status(v) == "working"]
+    sebelumnya = [v for v in voyages if status(v) == "departure" and awal <= v["atd"] <= waktu]
+    # kapal selanjutnya: Planned/Arrival dengan ETB s.d. 24 jam ke depan; yang ETB-nya sudah lewat
+    # (terlambat, belum sandar) tetap dimasukkan selama belum lewat 24 jam
+    sandar = [v for v in voyages if status(v) in ("planned", "arrival") and v["atb"] and awal <= v["atb"] <= akhir]
+    for v in voyages:
+        v["status_rapat"] = status(v)
     # Operation Report kapal yang tidak ada di Vessel Voyage: anggap kapal sebelumnya
     for code, r in rep_by_code.items():
         if code not in vby and r.get("Departure") and r["Departure"] <= waktu:
@@ -426,6 +464,14 @@ def susun(waktu, voyages, manning, reports, cfg):
                 kendala[reason][0] += jam
                 if remark and remark not in kendala[reason][1]:
                     kendala[reason][1].append(remark)
+        elif v.get("bm"):
+            s += ", B/M %d/%d box" % v["bm"]
+            nilai = bsh_voyage(v, cfg)
+            if nilai:
+                s += ", BSH %s" % fmt_num(nilai)
+                prod.append("%s BSH %s" % (label_kapal(v), fmt_num(nilai)))
+            warn("Operation Report %s (%s) tidak dilampirkan: B/M dan BSH dari Vessel Voyage, hambatan "
+                 "kapal ini kosong" % (label_kapal(v), v["code"]))
         else:
             warn("Operation Report %s (%s) tidak dilampirkan: BSH dan hambatan kapal sebelumnya kosong"
                  % (label_kapal(v), v["code"]))
@@ -456,7 +502,9 @@ def susun(waktu, voyages, manning, reports, cfg):
 
     # --- Kapal Sandar
     teks["Kapal Sandar"] = "; ".join(
-        "%s (%s) ETA %s, ETB %s" % (label_kapal(v), v.get("berth") or "-", fmt_dt(v["ata"]), fmt_dt(v["atb"]))
+        "%s (%s) %s %s, ETB %s" % (label_kapal(v), v.get("berth") or "-",
+                                   "tiba" if v["status_rapat"] == "arrival" else "ETA", fmt_dt(v["ata"]),
+                                   fmt_dt(v["atb"]))
         for v in sorted(sandar, key=lambda v: v["atb"])) or "-"
 
     teks["Produktivitas"] = "; ".join(prod)
@@ -602,6 +650,10 @@ def main():
     if not voyages:
         warn("Vessel Voyage tidak dilampirkan: daftar kapal per berth, sebelumnya, during, dan sandar kosong")
     ekspor = [w for w in (waktu_export_pdf(p) for p, _ in src["voyage_pdf"]) if w]
+    ekspor += [w for w in (waktu_export_xlsx(p) for p in src["voyage_xlsx"]) if w]
+    if voyages and not [v for v in voyages if (v.get("status") or "").lower() in ("planned", "arrival")]:
+        warn("Vessel Voyage tidak memuat kapal berstatus Planned/Arrival: Kapal Sandar (selanjutnya) "
+             "hanya dari kapal yang sandar setelah jam rapat; export Vessel Voyage dengan status Planned")
     if ekspor and waktu - max(ekspor) > dt.timedelta(hours=6):
         warn("Vessel Voyage diexport %s, %d jam sebelum rapat: status Working/Planned dan ETB/ETD belum "
              "terbaru, jadi kapal during/sandar bisa keliru; export ulang Vessel Voyage menjelang rapat"
