@@ -240,8 +240,10 @@ def manning_info(txt):
     return info
 
 
-def pilih_shift(mannings, waktu):
-    """Shift yang memuat waktu rapat; kalau tidak ada, shift terakhir sebelum rapat."""
+def pilih_shift(mannings, waktu, maks_jam=24):
+    """Shift yang memuat waktu rapat; kalau tidak ada, shift terakhir sebelum rapat.
+    Manning yang selisihnya lebih dari `maks_jam` dari rapat tidak dipakai: alat breakdown dan sisa
+    B/M hari lain menyesatkan, lebih baik kosong dengan peringatan."""
     if not mannings:
         return None
     dalam = [m for m in mannings if m["info"]["mulai"] and m["info"]["mulai"] <= waktu < m["info"]["selesai"]]
@@ -250,12 +252,36 @@ def pilih_shift(mannings, waktu):
     sebelum = [m for m in mannings if m["info"]["mulai"] and m["info"]["mulai"] <= waktu]
     if sebelum:
         m = max(sebelum, key=lambda m: m["info"]["mulai"])
-        if waktu - m["info"]["selesai"] > dt.timedelta(hours=8):
+        jeda = waktu - m["info"]["selesai"]
+        if jeda > dt.timedelta(hours=maks_jam):
+            warn("PDF Manning terbaru (%s) selesai %d jam sebelum rapat: TIDAK dipakai; lampirkan Manning "
+                 "shift yang sedang berjalan" % (m["info"]["shift"], jeda.total_seconds() // 3600))
+            return None
+        if jeda > dt.timedelta(hours=8):
             warn("PDF Manning terbaru (%s) sudah lewat lebih dari 8 jam sebelum rapat; lampirkan Manning "
                  "shift yang sedang berjalan" % m["info"]["shift"])
         return m
-    warn("Tidak ada PDF Manning dengan shift sebelum waktu rapat; dipakai %s" % mannings[0]["file"])
+    sesudah = [m for m in mannings if m["info"]["mulai"]]
+    if sesudah:
+        m = min(sesudah, key=lambda m: m["info"]["mulai"])
+        if m["info"]["mulai"] - waktu > dt.timedelta(hours=8):
+            warn("PDF Manning paling awal (%s) dimulai setelah rapat: TIDAK dipakai" % m["info"]["shift"])
+            return None
+        warn("Tidak ada PDF Manning dengan shift sebelum waktu rapat; dipakai %s" % m["info"]["shift"])
+        return m
+    warn("Shift di PDF Manning tidak terbaca; dipakai %s" % mannings[0]["file"])
     return mannings[0]
+
+
+def waktu_export_pdf(path):
+    """Waktu file PDF dibuat (metadata CreationDate dari JasperReports TOS), jam lokal."""
+    try:
+        from pypdf import PdfReader
+        d = (PdfReader(path).metadata or {}).get("/CreationDate") or ""
+        m = re.match(r"D:(\d{12})", str(d))
+        return dt.datetime.strptime(m.group(1), "%Y%m%d%H%M") if m else None
+    except Exception:  # noqa: BLE001
+        return None
 
 
 # ------------------------------------------------------------------ Operation Report
@@ -575,10 +601,15 @@ def main():
     voyages = lengkapi_voyage(list(uniq.values()), src["voyage_pdf"])
     if not voyages:
         warn("Vessel Voyage tidak dilampirkan: daftar kapal per berth, sebelumnya, during, dan sandar kosong")
+    ekspor = [w for w in (waktu_export_pdf(p) for p, _ in src["voyage_pdf"]) if w]
+    if ekspor and waktu - max(ekspor) > dt.timedelta(hours=6):
+        warn("Vessel Voyage diexport %s, %d jam sebelum rapat: status Working/Planned dan ETB/ETD belum "
+             "terbaru, jadi kapal during/sandar bisa keliru; export ulang Vessel Voyage menjelang rapat"
+             % (max(ekspor).strftime("%d-%m-%Y %H:%M"), (waktu - max(ekspor)).total_seconds() // 3600))
 
     mannings = [{"file": os.path.basename(p), "txt": t, "info": manning_info(t)} for p, t in src["manning"]]
     manning = pilih_shift(mannings, waktu)
-    if not manning:
+    if not mannings:
         warn("PDF Manning & Deployment tidak dilampirkan: Manning Deployment, BIMA, dan Equipment Breakdown kosong")
 
     reports = []

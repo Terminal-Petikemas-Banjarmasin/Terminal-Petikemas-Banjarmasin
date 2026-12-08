@@ -15,8 +15,8 @@ lengkap makin banyak yang terisi.
 
 | Sumber (TOSNOS/Palapa) | Dipakai untuk |
 |---|---|
-| **Vessel Voyage** (PDF atau Excel, boleh banyak) | BERTH 1/3/4 (kolom Berth B1/B3/B4, bukan nomor berth di Manning), Kapal Sebelumnya (ATD dalam 24 jam sebelum rapat, dikonfirmasi pengguna), Kapal During (sandar saat rapat), Kapal Sandar (ETB 24 jam ke depan). Kapal berstatus "Voyage Canceled" dibuang. |
-| **Manning & Deployment** (PDF, boleh banyak) | dipilih shift yang memuat jam rapat (atau shift terakhir sebelumnya). Manning Deployment (group/shift, personel on duty, alat beroperasi, breakdown, cuti/standby), BIMA (Ketidaksiapan Alat yang teknisinya BIMA), Equipment Breakdown, sisa/realisasi B/M kapal during. |
+| **Vessel Voyage** (PDF atau Excel, boleh banyak) | BERTH 1/3/4 (kolom Berth B1/B3/B4, bukan nomor berth di Manning), Kapal Sebelumnya (ATD dalam 24 jam sebelum rapat, dikonfirmasi pengguna), Kapal During (sandar saat rapat), Kapal Sandar (ETB 24 jam ke depan). Kapal berstatus "Voyage Canceled" dibuang. Waktu export dibaca dari metadata PDF; kalau lebih dari 6 jam sebelum rapat muncul peringatan (status Working/Planned sudah basi). |
+| **Manning & Deployment** (PDF, boleh banyak) | dipilih shift yang memuat jam rapat (atau shift terakhir sebelumnya). Shift yang selesai lebih dari 24 jam sebelum rapat TIDAK dipakai (breakdown hari lain menyesatkan); bagian Manning dibiarkan kosong dengan peringatan. Manning Deployment (group/shift, personel on duty, alat beroperasi, breakdown, cuti/standby), BIMA (Ketidaksiapan Alat yang teknisinya BIMA), Equipment Breakdown, sisa/realisasi B/M kapal during. |
 | **Vessel Operation Report** (.xlsx, satu per kapal, boleh banyak) | **BSH = GBP** TOS (box per jam berthing, keputusan terakhir pengguna), B/M, hambatan terbesar. Dicocokkan ke Vessel Voyage lewat kode voyage TOS (mis. MGON-0002). |
 | config JSON (`config.contoh.json`) | pemimpin rapat, lokasi, isian manual, checkbox dokumen |
 
