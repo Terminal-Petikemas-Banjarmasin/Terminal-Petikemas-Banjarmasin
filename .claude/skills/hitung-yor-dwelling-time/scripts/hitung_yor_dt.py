@@ -6,12 +6,16 @@ Sumber (List Reporting Terminal Petikemas):
   Dwelling Time  Palapa "Terminal in/out"                (Praya: "Dwelling Time")
   Lama tumpuk    dari Terminal in/out: petikemas yang belum keluar pada akhir periode
                  (Praya: "Report Container long stay with tagihan storage")
+  BOR            dari Vessel Voyage (Excel TOSNOS); Palapa tidak punya laporan BOR (Praya: "BOR")
 
 Rumus:
   YOR blok  = TEU terisi / kapasitas TEU x 100%; YOR total = jumlah TEU terisi / jumlah kapasitas.
               Beberapa file blok summary (snapshot) -> YOR rata-rata periode.
-  DT        = waktu keluar - waktu masuk (hari), petikemas yang KELUAR dalam periode;
-              rata-rata per box, dipisah Import/Export/Transhipment dan Full/Empty.
+  DT        = waktu keluar - waktu masuk (hari), petikemas yang KELUAR dalam periode.
+              Angka utama mengikuti form input (Dwelling Time Dalam Negeri): rata-rata bongkar dan
+              muat, masing-masing rata-rata full dan empty, TIDAK ditimbang jumlah box.
+  BOR       = sum (LOA + 5 m) x jam sandar / (panjang dermaga 600 m x 24 jam x jumlah hari) x 100%
+              (Laporan BOR BTP, sama dengan website Kinerja Terminal).
 
 Jenis file dikenali dari judul kolomnya. Bila kolom tidak terbaca, jalankan --periksa lalu isi
 "kolom" di config (lihat config.contoh.json).
@@ -117,6 +121,17 @@ POLA = {
         ("kategori", [r"(category|kategori|cat|trade|impexp|exim|importexport|kegiatan|activity|jenis)",
                       r"(ie|ei)"]),
     ]),
+    "voyage": collections.OrderedDict([
+        ("kode", [r"voyage(code|no|id)?", r"(kode|no)voyage"]),
+        ("nama", [r"(vessel|ship)name", r"(nama)?kapal", r"vessel"]),
+        ("atb", [r"atb.*", r"(actual)?(time)?berth(ing)?(time)?"]),
+        ("atd", [r"atd.*", r"(actual)?(time)?depart(ure)?(time)?"]),
+        ("status", [r"(calling)?status"]),
+        ("berth", [r"berth", r"dermaga", r"tambatan"]),
+        ("loa", [r"loa.*", r"(panjang|length)(kapal|vessel|overall)?.*"]),
+        ("bongkar", [r"bongkar(box)?", r"disch(arge)?(box)?"]),
+        ("muat", [r"muat(box)?", r"load(ing)?(box)?"]),
+    ]),
 }
 
 
@@ -156,7 +171,7 @@ def cari_header(rows, jenis, paksa=None):
                 variasi.append([("%s %s" % (a, b)).strip() if b else a for a, b in zip(atas, bawah + [""] * len(atas))])
         for k, hdr in enumerate(variasi):
             peta = cocokkan(hdr, jenis, paksa)
-            inti = {"yor": ("blok",), "inout": ("masuk", "keluar")}[jenis]
+            inti = {"yor": ("blok",), "inout": ("masuk", "keluar"), "voyage": ("nama", "atb", "atd")}[jenis]
             if not all(p in peta for p in inti):
                 continue
             skor = len(peta)
@@ -166,14 +181,15 @@ def cari_header(rows, jenis, paksa=None):
 
 
 def kenali(path, cfg):
-    """Jenis laporan ('yor' / 'inout') dari judul kolom."""
+    """Jenis laporan ('yor' / 'inout' / 'voyage') dari judul kolom."""
     kolom = cfg.get("kolom") or {}
     hasil = []
     for sheet, rows in baca_lembar(path):
-        for jenis in ("inout", "yor"):
+        for jenis in ("inout", "voyage", "yor"):
             h = cari_header(rows, jenis, kolom.get(jenis))
             if h and (jenis == "yor" and any(p in h[2] for p in ("kapasitas", "terisi_teu", "yor_persen", "c20"))
-                      or jenis == "inout" and "no_cont" in h[2]):
+                      or jenis == "inout" and "no_cont" in h[2]
+                      or jenis == "voyage" and ("status" in h[2] or "kode" in h[2])):
                 hasil.append((jenis, sheet, rows, h))
                 break
     return hasil
@@ -402,15 +418,132 @@ def hitung_dt(sumber, cfg, mulai, sampai):
     if keluar and all(r["fe"] == "?" for r in keluar):
         warn("Kolom Full/Empty tidak terbaca: DT tidak dipisah Full/Empty")
 
+    # angka utama seperti form input (Dwelling Time Dalam Negeri): bongkar = IMPORT, muat = EXPORT
+    komp = collections.OrderedDict()
+    for kode, kat, fe in (("bongkar_full", "IMPORT", "FULL"), ("bongkar_empty", "IMPORT", "EMPTY"),
+                          ("muat_full", "EXPORT", "FULL"), ("muat_empty", "EXPORT", "EMPTY")):
+        rs = [r["dt_hari"] for r in keluar if r["kategori"] == kat and r["fe"] == fe]
+        komp[kode] = sum(rs) / len(rs) if rs else None
+
+    def rata(*v):
+        v = [x for x in v if x is not None]
+        return sum(v) / len(v) if v else None
+    b = rata(komp["bongkar_full"], komp["bongkar_empty"])
+    m = rata(komp["muat_full"], komp["muat_empty"])
+    form = {k: (round(v, 2) if v is not None else None)
+            for k, v in list(komp.items()) + [("bongkar", b), ("muat", m), ("nilai", rata(b, m))]}
+    kurang = [k for k, v in komp.items() if v is None]
+    if keluar and kurang and len(kurang) < 4:
+        warn("DT form input: komponen %s tidak ada datanya, rata-rata dari komponen yang ada" % ", ".join(kurang))
+
     stok = [r for r in semua if r["masuk"] <= sampai and (not r["keluar"] or r["keluar"] > sampai)]
     for r in stok:
         r["umur_hari"] = (sampai - r["masuk"]).total_seconds() / 86400.0
     long_stay = sorted([r for r in stok if r["umur_hari"] > batas], key=lambda r: -r["umur_hari"])
     return {
         "periode": [mulai, sampai], "kolom": kolom, "total": ringkas(keluar), "per_kategori": per_kat,
+        "form_input": form,
         "per_grup": grup, "detail": keluar, "stok_akhir": {"box": len(stok), "teu": sum(r["teu"] for r in stok)},
         "long_stay": long_stay, "batas_long_stay_hari": batas,
     }
+
+
+# ------------------------------------------------------------------ BOR
+
+def waktu_export_xlsx(path):
+    """dcterms:created file Excel (UTC) dalam WITA (UTC+8); None bila tidak ada."""
+    try:
+        import zipfile
+        with zipfile.ZipFile(path) as z:
+            core = z.read("docProps/core.xml").decode("utf-8", "replace")
+        m = re.search(r"<dcterms:created[^>]*>(\d{4}-\d\d-\d\dT\d\d:\d\d)[^<]*?(Z?)<", core)
+        if not m:
+            return None
+        t = dt.datetime.strptime(m.group(1), "%Y-%m-%dT%H:%M")
+        return t + dt.timedelta(hours=8) if m.group(2) else t
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def tabel_loa(cfg):
+    loa = {}
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "loa_kapal.json")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            loa.update({norm(k): float(v) for k, v in json.load(f).get("loa_m", {}).items()})
+    loa.update({norm(k): float(v) for k, v in (cfg.get("loa_kapal") or {}).items()})
+    return loa
+
+
+def hitung_bor(sumber, cfg, mulai, sampai):
+    panjang = float(cfg.get("panjang_dermaga_m", 600))
+    jarak = float(cfg.get("jarak_aman_m", 5))
+    loa_def = float(cfg.get("loa_default_m", 106))
+    loa_tab = tabel_loa(cfg)
+    kapal = collections.OrderedDict()
+    data_sampai = []
+    for path, sheet, rows, (awal, hdr, peta) in sumber:
+        if path.lower().endswith((".xlsx", ".xlsm")):
+            t = waktu_export_xlsx(path)
+            if t:
+                data_sampai.append(t)
+        for row in rows[awal:]:
+            def ambil(p):
+                return row[peta[p]] if p in peta and peta[p] < len(row) else None
+            nama = str(ambil("nama") or "").strip().upper()
+            atb, atd = waktu(ambil("atb")), waktu(ambil("atd"))
+            st = norm(ambil("status"))
+            if not nama or not atb or "cancel" in st:
+                continue
+            kode = str(ambil("kode") or "").strip() or "%s %s" % (nama, atb)
+            kapal[kode] = {"kode": kode, "nama": nama, "atb": atb, "atd": atd, "status": st or "departure",
+                           "berth": str(ambil("berth") or "").strip(), "loa_kolom": angka(ambil("loa"))}
+    ks = list(kapal.values())
+    # data tercatat sampai: waktu export Excel, atau kejadian aktual terakhir
+    aktual = [k["atd"] for k in ks if k["status"].startswith("depart") and k["atd"]] + \
+             [k["atb"] for k in ks if k["status"] == "working"]
+    batas = max(data_sampai) if data_sampai else (max(aktual) if aktual else None)
+    if not ks or batas is None:
+        warn("Vessel Voyage tidak berisi kapal yang sandar: BOR tidak dihitung")
+        return None
+    if mulai is None:
+        mulai = dt.datetime.combine(min(k["atb"] for k in ks).date(), dt.time())
+    if sampai is None or sampai > batas:
+        if sampai is not None:
+            warn("Akhir periode BOR dipotong ke %s (data Vessel Voyage tercatat sampai jam itu)"
+                 % batas.strftime("%d-%m-%Y %H:%M"))
+        sampai = batas
+    jam_periode = (sampai - mulai).total_seconds() / 3600.0
+    if jam_periode <= 0:
+        warn("Periode BOR kosong")
+        return None
+    tanpa_loa, detail, total = [], [], 0.0
+    for k in ks:
+        if k["status"].startswith("depart"):
+            akhir = k["atd"]
+        elif k["status"] == "working":
+            akhir = batas  # masih sandar saat export: dihitung sampai data terakhir
+        else:
+            continue  # planned / arrival: belum sandar
+        if not akhir:
+            continue
+        a, b = max(k["atb"], mulai), min(akhir, sampai)
+        jam = (b - a).total_seconds() / 3600.0
+        if jam <= 0:
+            continue
+        loa = k["loa_kolom"] or loa_tab.get(norm(k["nama"]))
+        if not loa:
+            loa = loa_def
+            tanpa_loa.append(k["nama"])
+        mj = (loa + jarak) * jam
+        total += mj
+        detail.append(dict(k, loa=loa, mulai_hitung=a, akhir_hitung=b, jam=round(jam, 2), meter_jam=round(mj, 1)))
+    if tanpa_loa:
+        warn("LOA tidak diketahui untuk %s: dipakai %g m (isi \"loa_kapal\" di config)"
+             % (", ".join(sorted(set(tanpa_loa))), loa_def))
+    return {"periode": [mulai, sampai], "bor": round(total / (panjang * jam_periode) * 100, 2),
+            "meter_jam": round(total, 1), "panjang_dermaga_m": panjang, "jam_periode": round(jam_periode, 2),
+            "detail": detail}
 
 
 # ------------------------------------------------------------------ keluaran
@@ -419,7 +552,7 @@ def fmt(x, nd=2):
     return ("%.*f" % (nd, x)).replace(".", ",") if isinstance(x, (int, float)) else "-"
 
 
-def tulis_excel(out, yor, dwell):
+def tulis_excel(out, yor, dwell, bor=None):
     import openpyxl
     from openpyxl.styles import Font, PatternFill, Alignment
     wb = openpyxl.Workbook()
@@ -432,7 +565,7 @@ def tulis_excel(out, yor, dwell):
 
     ws = wb.active
     ws.title = "Ringkasan"
-    ws.append(["RINGKASAN YOR DAN DWELLING TIME"])
+    ws.append(["RINGKASAN YOR, DWELLING TIME, DAN BOR"])
     ws["A1"].font = Font(bold=True, size=14)
     if yor:
         ws.append([])
@@ -448,7 +581,13 @@ def tulis_excel(out, yor, dwell):
         ws.append(["Dwelling Time (Terminal in/out), periode %s s.d. %s" % (
             dwell["periode"][0].strftime("%d-%m-%Y %H:%M"), dwell["periode"][1].strftime("%d-%m-%Y %H:%M"))])
         ws.cell(ws.max_row, 1).font = Font(bold=True)
-        ws.append(["Kelompok", "Box", "TEU", "DT rata-rata (hari)", "Median", "Maks"])
+        f = dwell["form_input"]
+        ws.append(["DT seperti form input (rata-rata bongkar & muat, tidak ditimbang box)", f["nilai"]])
+        ws.cell(ws.max_row, 1).font = ws.cell(ws.max_row, 2).font = Font(bold=True)
+        ws.append(["  Bongkar = rata-rata(full %s, empty %s)" % (fmt(f["bongkar_full"]), fmt(f["bongkar_empty"])),
+                   f["bongkar"]])
+        ws.append(["  Muat = rata-rata(full %s, empty %s)" % (fmt(f["muat_full"]), fmt(f["muat_empty"])), f["muat"]])
+        ws.append(["Kelompok (rata-rata per box)", "Box", "TEU", "DT rata-rata (hari)", "Median", "Maks"])
         ws.append(["TOTAL", dwell["total"]["box"], dwell["total"]["teu"], dwell["total"]["dt_rata2_hari"],
                    dwell["total"]["dt_median_hari"], dwell["total"]["dt_maks_hari"]])
         for k, v in list(dwell["per_kategori"].items()) + list(dwell["per_grup"].items()):
@@ -456,6 +595,13 @@ def tulis_excel(out, yor, dwell):
         ws.append([])
         ws.append(["Stok di lapangan pada akhir periode", dwell["stok_akhir"]["box"], dwell["stok_akhir"]["teu"]])
         ws.append(["Long stay (> %s hari)" % fmt(dwell["batas_long_stay_hari"], 0), len(dwell["long_stay"])])
+    if bor:
+        ws.append([])
+        ws.append(["BOR (Vessel Voyage), %s s.d. %s" % (bor["periode"][0].strftime("%d-%m-%Y %H:%M"),
+                                                      bor["periode"][1].strftime("%d-%m-%Y %H:%M")), bor["bor"]])
+        ws.cell(ws.max_row, 1).font = ws.cell(ws.max_row, 2).font = Font(bold=True)
+        ws.append(["  = %s meter-jam / (%s m x %s jam) x 100%%" % (
+            fmt(bor["meter_jam"], 1), fmt(bor["panjang_dermaga_m"], 0), fmt(bor["jam_periode"], 1))])
     ws.column_dimensions["A"].width = 46
     for c in "BCDEFG":
         ws.column_dimensions[c].width = 16
@@ -471,6 +617,19 @@ def tulis_excel(out, yor, dwell):
             ws.cell(ws.max_row, 2).font = Font(bold=True)
         for c, w in zip("ABCDEF", (30, 14, 14, 14, 10, 10)):
             ws.column_dimensions[c].width = w
+    if bor:
+        ws = wb.create_sheet("BOR")
+        judul(ws, ["Kapal", "Voyage", "Berth", "Status", "LOA (m)", "ATB", "ATD/ETD", "Dihitung dari",
+                   "Dihitung sampai", "Jam", "(LOA+5) x jam"])
+        for d in bor["detail"]:
+            ws.append([d["nama"], d["kode"], d["berth"], d["status"].title(), d["loa"], d["atb"], d["atd"],
+                       d["mulai_hitung"], d["akhir_hitung"], d["jam"], d["meter_jam"]])
+        for c in "ABCDEFGHIJK":
+            ws.column_dimensions[c].width = 17
+        for row in ws.iter_rows(min_row=2):
+            for c in row:
+                if isinstance(c.value, dt.datetime):
+                    c.number_format = "dd-mm-yyyy hh:mm"
     if dwell:
         ws = wb.create_sheet("Detail DT")
         judul(ws, ["No Petikemas", "Ukuran", "TEU", "F/E", "Kategori", "Masuk", "Keluar", "DT (hari)"])
@@ -495,7 +654,7 @@ def tulis_excel(out, yor, dwell):
     wb.save(out)
 
 
-def teks_ringkasan(yor, dwell):
+def teks_ringkasan(yor, dwell, bor=None):
     baris = []
     if yor:
         for s in yor["snapshot"]:
@@ -507,25 +666,30 @@ def teks_ringkasan(yor, dwell):
         if len(yor["snapshot"]) > 1:
             baris.append("YOR rata-rata periode: %s%%" % fmt(yor["yor_rata2"]))
     if dwell and dwell["total"]:
-        t = dwell["total"]
-        baris.append("Dwelling Time %s s.d. %s: %s hari (%d box keluar)" % (
+        t, f = dwell["total"], dwell["form_input"]
+        baris.append("Dwelling Time %s s.d. %s: %s hari (seperti form input: bongkar %s, muat %s)" % (
             dwell["periode"][0].strftime("%d-%m-%Y %H:%M"), dwell["periode"][1].strftime("%d-%m-%Y %H:%M"),
-            fmt(t["dt_rata2_hari"]), t["box"]))
+            fmt(f["nilai"]), fmt(f["bongkar"]), fmt(f["muat"])))
+        baris.append("  rata-rata per box: %s hari (%d box keluar)" % (fmt(t["dt_rata2_hari"]), t["box"]))
         for k, v in dwell["per_grup"].items():
             baris.append("  %-28s %s hari (%d box)" % (k, fmt(v["dt_rata2_hari"]), v["box"]))
         baris.append("Stok akhir periode: %d box / %s TEU; long stay > %s hari: %d box" % (
             dwell["stok_akhir"]["box"], fmt(dwell["stok_akhir"]["teu"], 0), fmt(dwell["batas_long_stay_hari"], 0),
             len(dwell["long_stay"])))
+    if bor:
+        baris.append("BOR %s s.d. %s: %s%% (%d kunjungan kapal)" % (
+            bor["periode"][0].strftime("%d-%m-%Y %H:%M"), bor["periode"][1].strftime("%d-%m-%Y %H:%M"),
+            fmt(bor["bor"]), len(bor["detail"])))
     return "\n".join(baris)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sumber", nargs="+", required=True,
-                    help="file/folder export: Container yard blok summary dan/atau Terminal in/out")
-    ap.add_argument("--mulai", help="awal periode DT 'YYYY-MM-DD HH:MM' (default: keluar paling awal)")
-    ap.add_argument("--sampai", help="akhir periode DT 'YYYY-MM-DD HH:MM' (default: data terakhir)")
-    ap.add_argument("--config", help="JSON: kapasitas_blok, blok_dikecualikan, batas_long_stay_hari, kolom")
+                    help="file/folder export: Container yard blok summary, Terminal in/out, Vessel Voyage")
+    ap.add_argument("--mulai", help="awal periode DT/BOR 'YYYY-MM-DD HH:MM' (default: dari data)")
+    ap.add_argument("--sampai", help="akhir periode DT/BOR 'YYYY-MM-DD HH:MM' (default: data terakhir)")
+    ap.add_argument("--config", help="JSON: kapasitas_blok, blok_dikecualikan, batas_long_stay_hari, loa_kapal, kolom")
     ap.add_argument("--out", help="file .xlsx hasil (default: HASIL_YOR_DT.xlsx di folder kerja)")
     ap.add_argument("--json-ringkasan")
     ap.add_argument("--periksa", action="store_true", help="tampilkan kolom yang terbaca, tanpa menghitung")
@@ -544,11 +708,11 @@ def main():
         else:
             paths.append(p)
 
-    src = {"yor": [], "inout": []}
+    src = {"yor": [], "inout": [], "voyage": []}
     for p in paths:
         hasil = kenali(p, cfg)
         if not hasil:
-            warn("File %s tidak dikenali sebagai Container yard blok summary atau Terminal in/out; "
+            warn("File %s tidak dikenali sebagai Container yard blok summary, Terminal in/out, atau Vessel Voyage; "
                  "jalankan --periksa dan isi \"kolom\" di config" % os.path.basename(p))
         for jenis, sheet, rows, h in hasil:
             src[jenis].append((p, sheet, rows, h))
@@ -580,17 +744,19 @@ def main():
         warn("Container yard blok summary tidak dilampirkan: YOR tidak dihitung")
     if not dwell:
         warn("Terminal in/out tidak dilampirkan: Dwelling Time tidak dihitung")
+    bor = hitung_bor(src["voyage"], cfg, jam(a.mulai), jam(a.sampai)) if src["voyage"] else None
 
     out = a.out or "HASIL_YOR_DT.xlsx"
-    if yor or dwell:
-        tulis_excel(out, yor, dwell)
-    teks = teks_ringkasan(yor, dwell)
+    if yor or dwell or bor:
+        tulis_excel(out, yor, dwell, bor)
+    teks = teks_ringkasan(yor, dwell, bor)
     print(teks)
     ring = {
-        "output": os.path.abspath(out) if (yor or dwell) else None,
+        "output": os.path.abspath(out) if (yor or dwell or bor) else None,
         "yor": yor and {"rata2": yor["yor_rata2"], "snapshot": yor["snapshot"]},
-        "dwelling_time": dwell and {k: dwell[k] for k in ("periode", "total", "per_kategori", "per_grup",
-                                                          "stok_akhir", "batas_long_stay_hari", "kolom")},
+        "dwelling_time": dwell and {k: dwell[k] for k in ("periode", "form_input", "total", "per_kategori",
+                                                          "per_grup", "stok_akhir", "batas_long_stay_hari", "kolom")},
+        "bor": bor and {k: bor[k] for k in ("periode", "bor", "meter_jam", "panjang_dermaga_m", "jam_periode")},
         "long_stay": dwell and [{"no": r["no"], "masuk": r["masuk"], "umur_hari": round(r["umur_hari"], 2),
                                  "kategori": r["kategori"], "fe": r["fe"]} for r in dwell["long_stay"]],
         "teks": teks, "peringatan": PERINGATAN,
