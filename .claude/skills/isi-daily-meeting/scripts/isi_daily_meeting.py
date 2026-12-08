@@ -652,8 +652,9 @@ def main():
     ekspor = [w for w in (waktu_export_pdf(p) for p, _ in src["voyage_pdf"]) if w]
     ekspor += [w for w in (waktu_export_xlsx(p) for p in src["voyage_xlsx"]) if w]
     if voyages and not [v for v in voyages if (v.get("status") or "").lower() in ("planned", "arrival")]:
-        warn("Vessel Voyage tidak memuat kapal berstatus Planned/Arrival: Kapal Sandar (selanjutnya) "
-             "hanya dari kapal yang sandar setelah jam rapat; export Vessel Voyage dengan status Planned")
+        warn("Vessel Voyage tidak memuat kapal berstatus Planned/Arrival: cek kapal Planned langsung di "
+             "TOSNOS (export Vessel Voyage dengan status Planned); Kapal Sandar sementara hanya dari kapal "
+             "yang sandar setelah jam rapat")
     if ekspor and waktu - max(ekspor) > dt.timedelta(hours=6):
         warn("Vessel Voyage diexport %s, %d jam sebelum rapat: status Working/Planned dan ETB/ETD belum "
              "terbaru, jadi kapal during/sandar bisa keliru; export ulang Vessel Voyage menjelang rapat"

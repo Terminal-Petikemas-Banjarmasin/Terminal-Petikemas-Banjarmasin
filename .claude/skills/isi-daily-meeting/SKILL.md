@@ -15,7 +15,7 @@ lengkap makin banyak yang terisi.
 
 | Sumber (TOSNOS/Palapa) | Dipakai untuk |
 |---|---|
-| **Vessel Voyage** (Excel TOSNOS diutamakan, atau PDF; boleh banyak) | Dasar nama berth (kolom Berth) dan pembagian kapal menurut **Calling Status** (aturan pengguna): **Working = Kapal During** (mengisi 3 baris BERTH di atas, lihat di bawah), **Departure dengan ATD dalam 24 jam sebelum rapat = Kapal Sebelumnya**, **Planned dalam 24 jam = Kapal Sandar/selanjutnya** (Arrival = sudah tiba menunggu sandar, ikut dimasukkan; yang ETB-nya sudah lewat tetapi belum sandar tetap masuk selama belum lewat 24 jam). Status di file adalah status saat diexport; untuk rapat sebelum waktu export (uji tanggal lalu) status diturunkan dari ATB/ATD aktual (Departure yang ATB-nya setelah rapat = Planned, dst.). Kolom Bongkar/Muat (Box) di Excel dipakai untuk B/M dan BSH kapal sebelumnya bila Operation Report tidak ada: (bongkar+muat)/jam ATB-ATD = GBP (MERATUS CILEGON 579/21,08 = 27,46, sama dengan Operation Report). "Voyage Canceled" dibuang. Waktu export dibaca dari metadata PDF/Excel (Excel: dcterms:created UTC -> WITA +8); lebih dari 6 jam sebelum rapat -> peringatan. Bila tidak ada satu pun kapal Planned/Arrival -> peringatan (Kapal Sandar hanya dari kapal yang sandar setelah rapat). |
+| **Vessel Voyage** (Excel TOSNOS diutamakan, atau PDF; boleh banyak) | Dasar nama berth (kolom Berth) dan pembagian kapal menurut **Calling Status** (aturan pengguna): **Working = Kapal During** (mengisi 3 baris BERTH di atas, lihat di bawah), **Departure dengan ATD dalam 24 jam sebelum rapat = Kapal Sebelumnya**, **Planned dalam 24 jam = Kapal Sandar/selanjutnya** (Arrival = sudah tiba menunggu sandar, ikut dimasukkan; yang ETB-nya sudah lewat tetapi belum sandar tetap masuk selama belum lewat 24 jam). Status di file adalah status saat diexport; untuk rapat sebelum waktu export (uji tanggal lalu) status diturunkan dari ATB/ATD aktual (Departure yang ATB-nya setelah rapat = Planned, dst.). Kolom Bongkar/Muat (Box) di Excel dipakai untuk B/M dan BSH kapal sebelumnya bila Operation Report tidak ada: (bongkar+muat)/jam ATB-ATD = GBP (MERATUS CILEGON 579/21,08 = 27,46, sama dengan Operation Report). "Voyage Canceled" dibuang. Waktu export dibaca dari metadata PDF/Excel (Excel: dcterms:created UTC -> WITA +8); lebih dari 6 jam sebelum rapat -> peringatan. Kapal Planned dicek langsung di TOSNOS (keputusan pengguna): bila export tidak memuat satu pun kapal Planned/Arrival -> peringatan, minta pengguna export ulang Vessel Voyage dari TOSNOS dengan status Planned. |
 | **Manning & Deployment** (PDF, boleh banyak) | dipilih shift yang memuat jam rapat (atau shift terakhir sebelumnya). Shift yang selesai lebih dari 24 jam sebelum rapat TIDAK dipakai (breakdown hari lain menyesatkan); bagian Manning dibiarkan kosong dengan peringatan. Manning Deployment (group/shift, personel on duty, alat beroperasi, breakdown, cuti/standby), BIMA (Ketidaksiapan Alat yang teknisinya BIMA), Equipment Breakdown, sisa/realisasi B/M kapal during. |
 | **Vessel Operation Report** (.xlsx, satu per kapal, boleh banyak) | **BSH = GBP** TOS (box per jam berthing, keputusan terakhir pengguna), B/M, hambatan terbesar. Dicocokkan ke Vessel Voyage lewat kode voyage TOS (mis. MGON-0002). |
 | config JSON (`config.contoh.json`) | pemimpin rapat, lokasi, isian manual, checkbox dokumen |
@@ -27,26 +27,32 @@ manual lewat config).
 
 ## Langkah
 
-1. Simpan lampiran di scratchpad, jangan di repo (repo publik; `.gitignore` menolak xlsx/pdf).
+`<folder-skill>` = folder tempat SKILL.md ini (di repo: `.claude/skills/isi-daily-meeting`).
+Butuh Python 3.9+ dengan `openpyxl` dan `pypdf` (`pip install -r <folder-skill>/requirements.txt`);
+tidak butuh lxml, pdftotext, atau LibreOffice.
+
+1. Simpan lampiran di folder kerja sementara (jangan commit ke repo publik; `.gitignore` menolak
+   xlsx/pdf). Jalankan script dari folder lain, bukan dari folder lampiran.
 2. Jalankan:
 
    ```bash
-   python3 -I .claude/skills/isi-daily-meeting/scripts/isi_daily_meeting.py \
+   python3 <folder-skill>/scripts/isi_daily_meeting.py \
      --template <FORMAT_DAILY_MEETING_EXCEL.xlsx> \
-     --sumber <vessel_voyage.pdf> <manning*.pdf> <operation_report*.xlsx> \
+     --sumber <vessel_voyage.xlsx|pdf> <manning*.pdf> <operation_report*.xlsx> \
      --waktu "YYYY-MM-DD HH:MM" --out <folder-hasil>/ \
      [--config config.json] [--json-ringkasan ringkasan.json]
    ```
 
    `--sumber` boleh berisi folder. Nama hasil: `DAILY_MEETING_TGL_ddmmyyyy_JAM_HH.MM.xlsx`.
-   Script ini memakai modul dari skill `isi-laporan-kinerja-kapal/scripts` (pembaca PDF,
-   Operation Report, penulis XML), jadi kedua skill harus ada.
+   Modul pendukung (`isi_laporan.py`, `xlsx_xml.py`, `macro_sim.py`) dicari di folder `scripts`
+   yang sama; di repo diambil dari skill `isi-laporan-kinerja-kapal/scripts`.
 3. Baca JSON ringkasan: `teks` (isi tiap baris discussion/conclusions), `berth`, `dokumen`,
    `manning_dipakai`, dan `peringatan`. Sampaikan peringatan ke pengguna, terutama Operation
    Report kapal yang belum dilampirkan dan isian yang tidak punya sumber di TOS.
 4. Tanyakan isian manual yang kosong (HSSE, Yard Planning, Yard Critical, Solusi Yard/
    Operasional/Teknis, Meeting Leader). Jangan mengarang. Jalankan ulang dengan config
    `"isian"` bila pengguna memberikannya.
+5. Kirim file Excel hasil ke pengguna.
 
 ## Yang diisi
 
