@@ -1,0 +1,12 @@
+{
+  "alamat_tosnos": "isi alamat website TOSNOS/Palapa terminal (tanpa password)",
+  "kapasitas_blok": {
+    "contoh_1A": 400
+  },
+  "blok_dikecualikan": [],
+  "batas_long_stay_hari": 3,
+  "kolom": {
+    "yor": {},
+    "inout": {}
+  }
+}
