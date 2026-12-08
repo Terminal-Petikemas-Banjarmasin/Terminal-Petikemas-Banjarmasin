@@ -189,8 +189,8 @@ def detect_sources(paths):
                     txt = pdf_text(p, kind="manning")
             if found == "manning":
                 found_all.setdefault("manning", []).append((p, txt))
-            elif found:
-                found_all[found] = txt
+            elif found:  # boleh banyak PDF Vessel Voyage
+                found_all.setdefault(found, []).append((p, txt))
         else:
             wb = open_source(p)
             for ws in wb.worksheets:
@@ -214,11 +214,51 @@ def detect_sources(paths):
                                                       "worklist": "Vessel Working List"}[found],
                                                      os.path.basename(found_all[found]),
                                                      os.path.basename(p)))
-                found_all[found] = p
+                if found == "voyage_xlsx":
+                    found_all.setdefault(found, []).append(p)
+                else:
+                    found_all[found] = p
         if not found:
             warn("File %s tidak dikenali (bukan Vessel Operation Report / Vessel Working List / "
                  "Vessel Voyage / Manning & Deployment)" % p)
     return found_all
+
+
+def kenali_xlsx(path):
+    """Untuk proses banyak kapal: ('report', kode voyage), ('worklist', kode voyage dari
+    kolom Carrier), ('voyage_xlsx', None), atau (None, None)."""
+    wb = open_source(path)
+    kind = None
+    try:
+        for ws in wb.worksheets:
+            for i, vals in enumerate(rows_of(ws)):
+                if i > 6:
+                    break
+                txt = " ".join(str(v) for v in vals)
+                if "Vessel Operation Report" in txt:
+                    kind = "report"
+                elif "Complete Date" in vals and "PlanType" in vals:
+                    kind = "worklist"
+                elif "opr.voyage" in [re.sub(r"\s+", "", str(v)).lower() for v in vals]:
+                    kind = "voyage_xlsx"
+                if kind:
+                    break
+            if kind:
+                break
+        if kind == "worklist":
+            ws = wb.worksheets[0]
+            it = ws.iter_rows(values_only=True)
+            header = [str(h).strip() if h is not None else "" for h in next(it)]
+            if "Carrier" in header:
+                ci = header.index("Carrier")
+                kode = most_common(str(r[ci]).strip() for r in it if r and len(r) > ci and r[ci])
+                return kind, kode
+            return kind, None
+    finally:
+        wb.close()
+    if kind == "report":
+        return kind, parse_report(path).get("voyage_code")
+    return kind, None
 
 
 def split_opr_voyage(raw):
@@ -707,12 +747,24 @@ def main():
     masters = load_masters(a.template)
     sumber_info = {}
     vi = {}
-    if rep.get("voyage_code"):
-        if "voyage_xlsx" in src:
-            vi = parse_voyage_xlsx(src["voyage_xlsx"], rep["voyage_code"])
-            vi["dari"] = "Excel Vessel Voyage"
-        if not vi.get("voyage_in") and "voyage" in src:
-            vi = dict(parse_voyage_pdf(src["voyage"], rep["voyage_code"]), dari="PDF Vessel Voyage")
+    if rep.get("voyage_code") and (src.get("voyage_xlsx") or src.get("voyage")):
+        # cari di semua file Vessel Voyage; peringatan "tidak ditemukan" hanya sekali
+        n_warn = len(PERINGATAN)
+        for path in src.get("voyage_xlsx", []):
+            vi = dict(parse_voyage_xlsx(path, rep["voyage_code"]),
+                      dari="Excel Vessel Voyage %s" % os.path.basename(path))
+            if vi.get("voyage_in"):
+                break
+        if not vi.get("voyage_in"):
+            for path, txt in src.get("voyage", []):
+                vi = dict(parse_voyage_pdf(txt, rep["voyage_code"]),
+                          dari="PDF Vessel Voyage %s" % os.path.basename(path))
+                if vi.get("voyage_in"):
+                    break
+        del PERINGATAN[n_warn:]
+        if not vi.get("voyage_in"):
+            warn("Kode voyage %s tidak ditemukan di %d file Vessel Voyage" % (
+                rep["voyage_code"], len(src.get("voyage_xlsx", [])) + len(src.get("voyage", []))))
     if vi.get("ata") and not cfg.get("ata"):
         cfg["ata"] = vi["ata"].strftime("%Y-%m-%d %H:%M")
         sumber_info["ata_dari"] = vi["dari"]

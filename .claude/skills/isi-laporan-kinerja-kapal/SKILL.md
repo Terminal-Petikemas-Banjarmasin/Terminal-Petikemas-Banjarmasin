@@ -32,6 +32,7 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
 
    Kalau `--out` berupa folder, nama file dibuat otomatis:
    `dd-mm-yy_Laporan_Kinerja_Kapal_<NAMA_KAPAL>_Voyage_<voyage in>_.xlsm` (tanggal dari ATD), mis. `01-12-26_Laporan_Kinerja_Kapal_MERATUS_CILEGON_Voyage_BJ596S_.xlsm`.
+   **Banyak kapal sekaligus**: pakai `scripts/proses_banyak.py --template <template.xlsm> --sumber <file/folder...> --out <folder-hasil>/ [--json-ringkasan semua.json]`. Operation Report dan Working List dipasangkan lewat kode voyage TOS (judul Operation Report vs kolom `Carrier` Working List); Vessel Voyage dan Manning dipakai bersama. Tiap kapal dijalankan terpisah; kapal yang pasangannya tidak lengkap dilaporkan GAGAL tanpa menghentikan yang lain.
 3. Baca JSON ringkasan yang dicetak script, terutama `peringatan`. Laporkan ke pengguna:
    - angka utama: B/M, TEUs, crane beserta jam kerjanya, jumlah baris NOT/IDLE;
    - setiap peringatan beserta artinya;

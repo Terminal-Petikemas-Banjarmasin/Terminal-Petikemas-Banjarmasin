@@ -19,22 +19,29 @@ A. PEMASANGAN (SEKALI SAJA)
    Semua komponen ini pure Python, jadi tidak diblokir Smart App Control Windows.
 
 
-B. SETIAP KALI MEMBUAT LAPORAN (SATU KAPAL)
--------------------------------------------
+B. SETIAP KALI MEMBUAT LAPORAN (SATU ATAU BANYAK KAPAL)
+------------------------------------------------------
 1. Kosongkan folder "masukan" dari file kapal sebelumnya.
 2. Taruh file-file ini di folder "masukan":
    - Template kosong  dd-mm-yy_Laporan_Kinerja_Kapal_....xlsm   (wajib, hanya satu .xlsm)
-   - Vessel Operation Report  (.xlsx dari TOS)                  (wajib)
-   - Vessel Working List      (.xlsx dari TOS)                  (wajib)
-   - Vessel Voyage            (PDF atau Excel)  -> voyage & ATA
+   - Vessel Operation Report  (.xlsx dari TOS)    (wajib, satu per kapal)
+   - Vessel Working List      (.xlsx dari TOS)    (wajib, satu per kapal)
+   - Vessel Voyage            (PDF atau Excel, boleh banyak)  -> voyage & ATA
    - Manning & Deployment     (PDF, boleh BANYAK file) -> alat lapangan
      Masukkan semua PDF Manning selama kapal sandar (semua shift). Program memakai
      shift yang memuat kapal dan berada di antara ATB-ATD, lalu menggabungkan alatnya.
+   BANYAK KAPAL SEKALIGUS: masukkan saja Operation Report dan Working List semua
+   kapal. Program memasangkannya sendiri lewat kode voyage TOS (mis. MGON-0002).
+   Boleh dicampur dalam satu folder, atau dibuat subfolder per kapal di dalam
+   "masukan". Vessel Voyage dan Manning dipakai bersama oleh semua kapal.
    Nama file bebas; program mengenali jenis file dari isinya.
 3. Klik dua kali isi_laporan.bat.
-4. Folder "hasil" terbuka otomatis. Isinya:
+4. Folder "hasil" terbuka otomatis. Isinya, untuk setiap kapal:
    - dd-mm-yy_Laporan_Kinerja_Kapal_<KAPAL>_Voyage_<VOY>_.xlsm   (laporan jadi)
    - ..._ringkasan.txt   (ringkasan dan daftar PERINGATAN yang perlu dicek)
+   Di akhir jendela hitam ada REKAP: kapal mana yang OK dan mana yang GAGAL.
+   Kapal yang gagal (mis. Working List-nya lupa dimasukkan) tidak menghentikan
+   kapal lain.
 5. Buka file .xlsm di Excel. Sheet Performance_Crane sudah terisi, jadi Anda
    TIDAK perlu mengklik tombol MULAI dan tidak perlu mengaktifkan macro.
 
@@ -53,8 +60,9 @@ D. JIKA ADA MASALAH
   to PATH" dicentang. Tutup lalu buka lagi isi_laporan.bat.
 - "Template .xlsm tidak ada / lebih dari satu": di folder "masukan" harus ada
   tepat satu file .xlsm, yaitu template kosong.
-- "Ada lebih dari satu Vessel Operation Report / Working List": folder "masukan"
-  masih berisi file kapal sebelumnya. Hapus atau pindahkan.
+- "GAGAL ... Working List ... tidak ada": pasangan file kapal itu belum lengkap.
+- Jika ada 2 Operation Report untuk kode voyage yang sama, dipakai yang terbaru
+  dan dicatat di PERINGATAN.
 - Jika ingin menjalankan macro sendiri di file hasil dan muncul "Cannot run the
   macro": klik kanan file -> Properties -> centang Unblock -> OK.
 
