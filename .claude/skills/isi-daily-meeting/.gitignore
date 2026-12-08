@@ -3,3 +3,5 @@
 *.xlsm
 *.pdf
 config.json
+__pycache__/
+*.pyc
