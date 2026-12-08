@@ -651,14 +651,46 @@ def main():
     else:
         warn("Meeting leader (C6) belum diisi; isi \"pemimpin_rapat\" di config atau manual")
 
-    # BERTH n: kapal Working di berth itu
+    # Baris BERTH (C8:C10) = slot kapal yang sandar saat rapat, BUKAN berth tetap 1/3/4.
+    # Label format hanya contoh: data TOS Nov-Des 2026 tidak pernah lebih dari 3 kapal sandar
+    # bersamaan, dengan kode berth apa saja (B1-B4, kadang dua kapal sama-sama di B3).
+    # Kapal diurutkan menurut berth lalu ATB dan labelnya ditulis ulang sesuai berth sebenarnya;
+    # slot sisa diisi berth yang kosong (diutamakan label asli format) dengan "-".
     rep_by_code = {r["voyage_code"]: r for r in reports}
     berth_rows = [r for r in range(8, 12) if isinstance(vals.get("C%d" % r), str)
-                  and re.match(r"\s*BERTH\s*\d+", vals["C%d" % r], re.I)]
-    berth_isi = {}
-    for r in berth_rows:
-        n = berth_no(vals["C%d" % r])
-        kap = [v for v in grup["during"] if berth_no(v.get("berth")) == n]
+                  and re.match(r"\s*BERTH\b", vals["C%d" % r], re.I)]
+    kapal_sandar = sorted(grup["during"], key=lambda v: (berth_no(v.get("berth")) or 99,
+                                                         v["atb"] or dt.datetime.min))
+    slot = [[v] for v in kapal_sandar]
+    if len(slot) > len(berth_rows) and berth_rows:
+        lebih = slot[len(berth_rows) - 1:]
+        slot = slot[:len(berth_rows) - 1] + [[v for s_ in lebih for v in s_]]
+        warn("Ada %d kapal sandar saat rapat, format hanya punya %d baris BERTH: baris terakhir berisi %s"
+             % (len(kapal_sandar), len(berth_rows), " / ".join(label_kapal(v) for v in slot[-1])))
+    terpakai = {berth_no(v.get("berth")) for v in kapal_sandar}
+    asli = [berth_no(vals["C%d" % r]) for r in berth_rows]
+    kosong = [n for n in asli if n and n not in terpakai] + [n for n in (1, 2, 3, 4) if n not in terpakai
+                                                              and n not in asli]
+    while len(slot) < len(berth_rows):
+        slot.append([] if not kosong else [{"_kosong": kosong.pop(0)}])
+    slot.sort(key=lambda s_: (berth_no(s_[0].get("berth")) if s_ and "_kosong" not in s_[0]
+                              else (s_[0]["_kosong"] if s_ else 99)) or 99)
+
+    berth_isi = []
+    for r, kap in zip(berth_rows, slot):
+        if kap and "_kosong" in kap[0]:
+            setv("C%d" % r, "BERTH %d" % kap[0]["_kosong"])
+            setv("D%d" % r, "-")
+            setv("E%d" % r, "BSH WORKING  -")
+            berth_isi.append({"label": "BERTH %d" % kap[0]["_kosong"], "kapal": [], "bsh": []})
+            continue
+        nos = []
+        for v in kap:
+            n = berth_no(v.get("berth"))
+            if n not in nos:
+                nos.append(n)
+        label = "BERTH " + (" / ".join(str(n) for n in nos if n) or "-")
+        setv("C%d" % r, label)
         setv("D%d" % r, " / ".join(label_kapal(v) for v in kap) if kap else "-")
         nilai_bsh = []
         for v in kap:
@@ -666,13 +698,9 @@ def main():
             if bsh(rp, cfg):
                 nilai_bsh.append(fmt_num(bsh(rp, cfg)))
             else:
-                warn("BSH WORKING Berth %s (%s): Operation Report kapal ini belum dilampirkan" % (n, label_kapal(v)))
+                warn("BSH WORKING %s (%s): Operation Report kapal ini belum dilampirkan" % (label, label_kapal(v)))
         setv("E%d" % r, "BSH WORKING  %s" % (" / ".join(nilai_bsh) if nilai_bsh else "-"))
-        berth_isi[n] = [label_kapal(v) for v in kap]
-    lain = [v for v in grup["during"] if berth_no(v.get("berth")) not in berth_isi]
-    for v in lain:
-        warn("Kapal during %s di berth %s, tetapi format hanya punya baris BERTH %s" % (
-            label_kapal(v), v.get("berth") or "?", ", ".join(str(b) for b in berth_isi)))
+        berth_isi.append({"label": label, "kapal": [label_kapal(v) for v in kap], "bsh": nilai_bsh})
 
     # checkbox dokumen (kolom F): otomatis dicentang bila dokumennya dilampirkan
     dok_auto = {"Berth Allocation Map": bool(voyages), "Manning & Deployment": bool(manning),

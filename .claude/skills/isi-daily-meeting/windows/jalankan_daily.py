@@ -104,8 +104,8 @@ def main():
 
     lines = ["Rapat        : %s (sheet %s)" % (d["waktu_rapat"], d["sheet"]),
              "Manning      : %s" % (d.get("manning_dipakai") or "-")]
-    for b, kap in sorted(d.get("berth", {}).items(), key=lambda x: int(x[0])):
-        lines.append("BERTH %-7s: %s" % (b, " / ".join(kap) or "-"))
+    for b in d.get("berth", []):
+        lines.append("%-13s: %s" % (b["label"], " / ".join(b["kapal"]) or "-"))
     lines.append("Dokumen dicentang: " + ", ".join(k for k, v in d.get("dokumen", {}).items() if v))
     lines.append("")
     for k, v in d["teks"].items():
