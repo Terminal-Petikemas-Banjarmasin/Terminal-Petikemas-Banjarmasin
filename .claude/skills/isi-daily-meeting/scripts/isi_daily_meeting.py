@@ -600,9 +600,9 @@ def cari_label(ws_values, label, mulai=0):
     return min(cocok) if cocok else None
 
 
-def tinggi_baris(teks, lebar=95, per_baris=13.5, minimum=30):
+def tinggi_baris(teks, lebar=95, per_baris=16, minimum=30):  # font 12 pt: ±16 pt per baris
     n = sum(max(1, math.ceil(len(p) / float(lebar))) for p in teks.split("\n"))
-    return max(minimum, round(n * per_baris + 6, 1))
+    return max(minimum, round(n * per_baris + 8, 1))
 
 
 def main():
