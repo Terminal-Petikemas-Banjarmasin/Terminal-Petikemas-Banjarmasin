@@ -30,6 +30,27 @@
     var perVessel = dec.length ? (truckAll + contAll) / dec.length : null;
     var purePerVessel = dec.length ? (truckPure + contPure) / dec.length : null;
 
+    // Kartu live YOR & dwelling (TOS, diperbarui tiap 2 jam).
+    var ly = kpi.liveYor || {}, ld = kpi.liveDwelling || {}, lc = ld.categories || {};
+    if (ly.densityPct != null) {
+      set('live-yor-nilai', fmt(ly.densityPct, 2) + '%');
+      set('live-yor-meta', fmt(ly.teu) + ' dari ' + fmt(ly.capacityTeu) + ' TEU terisi · ' + fmt(ly.box) +
+        ' box · tersedia ' + fmt(ly.availableTeu) + ' TEU · blok terpadat ' + ly.densestBlock.name + ' ' +
+        fmt(ly.densestBlock.densityPct, 2) + '% (' + fmt(ly.densestBlock.teu) + '/' + fmt(ly.densestBlock.capacityTeu) +
+        ' TEU). Density resmi TOS termasuk BF3 (700 TEU kosong); tanpa BF3 55,37%.');
+    }
+    if (ld.totalDays != null) {
+      set('live-dwelling-nilai', fmt(ld.totalDays, 2) + ' hari');
+      set('live-dwelling-meta', 'Rata-rata ' + fmt(ld.containers) + ' container selesai keluar yard · Bongkar Full ' +
+        fmt(lc.bongkarFullDays, 2) + ' hari · Bongkar Empty ' + fmt(lc.bongkarEmptyDays, 2) +
+        ' hari · Muat Full ' + fmt(lc.muatFullDays, 2) + ' hari · Muat Empty ' + fmt(lc.muatEmptyDays, 2) + ' hari.');
+    }
+    if (ly.asOfWita) {
+      var p = ly.asOfWita.split(' ');
+      set('live-yor-dwelling-asof', 'Snapshot TOS ' + p[0] + ' pukul ' + p[1].replace(':', '.') +
+        ' WITA · diperbarui tiap 2 jam bersama run laporan kapal. Angka November dari form input di bawah tetap sebagai pembanding, tidak diganti.');
+    }
+
     // Kartu 1: antrean labuh (real-time belum tersinkron; jangan dikarang).
     var live = kpi.liveBerthStatus || {};
     if (live.vesselsWaitingAnchorage == null) {
