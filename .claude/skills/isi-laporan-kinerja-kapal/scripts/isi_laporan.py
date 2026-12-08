@@ -35,6 +35,18 @@ import macro_sim  # noqa: E402
 
 PERINGATAN = []
 
+# Kode operator (kolom OPR di Vessel Working List) -> nama di sheet "Master agen".
+# Bisa ditambah/ditimpa lewat "operator_ke_agen" di config.json.
+OPERATOR_KE_AGEN = {
+    "MRT": "MERATUS LINE, PT",
+    "SPL": "SALAM PACIFIC INDONESIA LINES, PT",
+    "TNT": "TANTO INTIM LINE, PT",
+    "ICL": "INDO CONTAINER LINES, PT",
+    "PAN": "PELAYARAN NUSANTARA PANURJWAN, PT",
+    "CTP": "CARAKA TIRTA PERKASA, PT",
+    "TMS": "TEMAS SHIPPING, PT",
+}
+
 
 def warn(msg):
     PERINGATAN.append(msg)
@@ -85,13 +97,81 @@ def open_source(path):
     return openpyxl.load_workbook(path, data_only=True)
 
 
-def pdf_text(path):
+def pdftotext_layout(path):
+    """pdftotext -layout (poppler). None jika program tidak ada (mis. di Windows)."""
     import subprocess
     try:
         return subprocess.run(["pdftotext", "-layout", path, "-"], check=True,
                               capture_output=True, text=True).stdout
-    except (OSError, subprocess.CalledProcessError) as e:
-        warn("PDF %s tidak bisa dibaca (perlu pdftotext/poppler-utils): %s" % (path, e))
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def pypdf_layout(path):
+    """Pengganti pdftotext tanpa program luar. Diuji: Vessel Voyage identik (100 kapal)."""
+    import pypdf
+    return "\n".join(pg.extract_text(extraction_mode="layout") or "" for pg in pypdf.PdfReader(path).pages)
+
+
+def chars_layout(path, colw=2.0, rowtol=1.6):
+    """Susun ulang teks dari posisi tiap operasi teks (internal layout pypdf). PDF Manning
+    menaruh tiap huruf terpisah sehingga layout bawaan pypdf menggeser kolom; cara ini diuji
+    identik dengan pdftotext untuk semua berth di contoh Manning (pypdf 6.17 dan 7.2).
+    Hanya memakai pustaka pure Python, sehingga lolos Smart App Control Windows."""
+    import pypdf
+    from pypdf.generic import ContentStream
+    from pypdf._text_extraction._layout_mode import _fixed_width_page as F
+    from pypdf._text_extraction._layout_mode._text_state_manager import TextStateManager
+    out = []
+    for pg in pypdf.PdfReader(path).pages:
+        fonts = pg._layout_mode_fonts()
+        contents = pg.get("/Contents")
+        if contents is None:
+            out.append(""); continue
+        ops = iter(ContentStream(contents.get_object(), pg.pdf, "bytes").operations)
+        mgr, tjs = TextStateManager(), []
+        for operands, op in ops:
+            if op in (b"BT", b"q"):
+                tjs += F.recurse_to_target_op(ops, mgr, b"ET" if op == b"BT" else b"Q", fonts, True)[1]
+            elif op == b"Tf":
+                if hasattr(F, "set_font_operation"): F.set_font_operation(mgr, fonts, operands)
+                else: mgr.set_font(F.resolve_font(fonts, operands[0]), operands[1])
+            else:
+                mgr.set_state_param(op, operands)
+        runs = sorted(((-t.ty * (-1 if t.flip_vertical else 1), t.tx, t.displaced_tx, t.text)
+                       for t in tjs if t.text and not t.rotated), key=lambda r: (r[0], r[1]))
+        rows = []
+        for r in runs:
+            if rows and abs(r[0] - rows[-1][0]) <= rowtol: rows[-1][1].append(r)
+            else: rows.append([r[0], [r]])
+        for _, rs in rows:
+            rs.sort(key=lambda r: r[1]); line, prev = "", None
+            for _, x0, x1, txt in rs:
+                txt = txt.replace("\n", " ")
+                if prev is not None and x0 - prev <= 1.0: line += txt
+                else:
+                    pos = int(round(x0 / colw))
+                    line += " " * max(pos - len(line), 2 if prev is not None else 0) + txt
+                prev = x1
+            out.append(line.rstrip())
+        out.append("")
+    return "\n".join(out)
+
+
+def pdf_text(path, kind=None):
+    txt = pdftotext_layout(path)
+    if txt is not None:
+        return txt
+    try:
+        if kind == "manning":
+            try:
+                return chars_layout(path)
+            except Exception as e:  # noqa: BLE001  (internal pypdf berubah)
+                warn("Pembacaan presisi PDF Manning gagal (%s); memakai layout pypdf biasa, "
+                     "cek jumlah RTG." % e)
+        return pypdf_layout(path)
+    except Exception as e:  # noqa: BLE001
+        warn("PDF %s tidak bisa dibaca (pasang: pip install pypdf): %s" % (path, e))
         return ""
 
 
@@ -103,10 +183,14 @@ def detect_sources(paths):
             txt = pdf_text(p)
             if "VESSEL VOYAGE" in txt:
                 found = "voyage"
-            elif "MANNING & DEPLOYMENT" in txt.upper():
+            elif "MANNING" in txt.upper() and "DEPLOYMENT" in txt.upper():
                 found = "manning"
-            if found:
-                found_all[found] = txt
+                if pdftotext_layout(p) is None:
+                    txt = pdf_text(p, kind="manning")
+            if found == "manning":
+                found_all.setdefault("manning", []).append((p, txt))
+            elif found:  # boleh banyak PDF Vessel Voyage
+                found_all.setdefault(found, []).append((p, txt))
         else:
             wb = open_source(p)
             for ws in wb.worksheets:
@@ -124,11 +208,57 @@ def detect_sources(paths):
                     break
             wb.close()
             if found:
-                found_all[found] = p
+                if found in found_all and found in ("report", "worklist"):
+                    raise SystemExit("Ada lebih dari satu %s di sumber (%s dan %s). Proses satu kapal "
+                                     "per kali." % ({"report": "Vessel Operation Report",
+                                                      "worklist": "Vessel Working List"}[found],
+                                                     os.path.basename(found_all[found]),
+                                                     os.path.basename(p)))
+                if found == "voyage_xlsx":
+                    found_all.setdefault(found, []).append(p)
+                else:
+                    found_all[found] = p
         if not found:
             warn("File %s tidak dikenali (bukan Vessel Operation Report / Vessel Working List / "
                  "Vessel Voyage / Manning & Deployment)" % p)
     return found_all
+
+
+def kenali_xlsx(path):
+    """Untuk proses banyak kapal: ('report', kode voyage), ('worklist', kode voyage dari
+    kolom Carrier), ('voyage_xlsx', None), atau (None, None)."""
+    wb = open_source(path)
+    kind = None
+    try:
+        for ws in wb.worksheets:
+            for i, vals in enumerate(rows_of(ws)):
+                if i > 6:
+                    break
+                txt = " ".join(str(v) for v in vals)
+                if "Vessel Operation Report" in txt:
+                    kind = "report"
+                elif "Complete Date" in vals and "PlanType" in vals:
+                    kind = "worklist"
+                elif "opr.voyage" in [re.sub(r"\s+", "", str(v)).lower() for v in vals]:
+                    kind = "voyage_xlsx"
+                if kind:
+                    break
+            if kind:
+                break
+        if kind == "worklist":
+            ws = wb.worksheets[0]
+            it = ws.iter_rows(values_only=True)
+            header = [str(h).strip() if h is not None else "" for h in next(it)]
+            if "Carrier" in header:
+                ci = header.index("Carrier")
+                kode = most_common(str(r[ci]).strip() for r in it if r and len(r) > ci and r[ci])
+                return kind, kode
+            return kind, None
+    finally:
+        wb.close()
+    if kind == "report":
+        return kind, parse_report(path).get("voyage_code")
+    return kind, None
 
 
 def split_opr_voyage(raw):
@@ -235,8 +365,26 @@ def parse_voyage_xlsx(path, voyage_code):
     return {}
 
 
-def parse_manning_pdf(txt, vessel_name):
-    """Ambil blok BERTH yang memuat kapal, lalu daftar alat lapangan seperti format contoh."""
+BULAN_ID = {"JANUARI": 1, "FEBRUARI": 2, "MARET": 3, "APRIL": 4, "MEI": 5, "JUNI": 6, "JULI": 7,
+            "AGUSTUS": 8, "SEPTEMBER": 9, "OKTOBER": 10, "NOVEMBER": 11, "DESEMBER": 12}
+
+
+def parse_shift(text):
+    """'SELASA, 01 DESEMBER 2026 JAM 08:00 - 16:00' -> (mulai, selesai) atau (None, None)."""
+    m = re.search(r"(\d{1,2})\s+([A-Z]+)\s+(\d{4})\s+JAM\s+(\d{1,2})[:.](\d{2})\s*-\s*(\d{1,2})[:.](\d{2})",
+                  (text or "").upper())
+    if not m or m.group(2) not in BULAN_ID:
+        return None, None
+    d = dt.datetime(int(m.group(3)), BULAN_ID[m.group(2)], int(m.group(1)))
+    mulai = d + dt.timedelta(hours=int(m.group(4)), minutes=int(m.group(5)))
+    selesai = d + dt.timedelta(hours=int(m.group(6)), minutes=int(m.group(7)))
+    if selesai <= mulai:
+        selesai += dt.timedelta(days=1)
+    return mulai, selesai
+
+
+def extract_manning(txt, vessel_name):
+    """Blok BERTH yang memuat kapal di satu PDF Manning -> data mentah alat, atau None."""
     lines = txt.splitlines()
     starts = [i for i, l in enumerate(lines) if re.search(r"\bBERTH \d+\b", l)
               and "ALLOCATION" not in l]
@@ -246,46 +394,98 @@ def parse_manning_pdf(txt, vessel_name):
         block = lines[st:en]
         if not any(vessel_name.upper() in l.upper() and "VESSEL NAME" in l.upper() for l in block):
             continue
-        berth = re.search(r"BERTH (\d+)", lines[st]).group(1)
         shift = next((l.strip() for l in lines[:6] if "JAM" in l.upper()), "")
         units = collections.OrderedDict()
         for l in block:
             for m in re.finditer(r"\b(E-RTG|RTG|RMGC|RS|SL)\s+(\d+)\s{2,}(\S[^\n]*?)(?=\s{2,}|$)", l):
                 units[(m.group(1), m.group(2))] = m.group(3).strip().upper()
-        hts = re.findall(r"\d+\.\s*HT\s*(\d+)", "\n".join(block))
+        mulai, selesai = parse_shift(shift)
+        return {"berth": re.search(r"BERTH (\d+)", lines[st]).group(1), "shift": shift,
+                "mulai": mulai, "selesai": selesai, "units": units,
+                "hts": re.findall(r"\d+\.\s*HT\s*(\d+)", "\n".join(block))}
+    return None
 
-        def ok(kind):
-            return sorted([n for (k2, n), op in units.items() if k2 == kind and op != "BREAKDOWN"],
-                          key=int)
 
-        def bd(kind):
-            return sorted([n for (k2, n), op in units.items() if k2 == kind and op == "BREAKDOWN"],
-                          key=int)
+def combine_manning(parts, vessel_name):
+    """Gabungkan alat lapangan dari beberapa shift: alat yang beroperasi di shift mana pun
+    dihitung; breakdown hanya jika tidak pernah beroperasi di shift yang dipakai."""
+    ops, bds, hts, berths = collections.OrderedDict(), collections.OrderedDict(), [], []
+    for p in parts:
+        for key, op in p["units"].items():
+            (bds if op == "BREAKDOWN" else ops)[key] = True
+        hts += [h for h in p["hts"] if h not in hts]
+        if p["berth"] not in berths:
+            berths.append(p["berth"])
 
-        alat = []
-        rtg, rtg_bd = ok("RTG"), bd("RTG")
-        if rtg or rtg_bd:
-            ket = "RTG " + ",".join(rtg)
-            if rtg_bd:
-                ket += " (RTG %s breakdown)" % (" & ".join(", ".join(rtg_bd).rsplit(", ", 1)))
-            alat.append({"jenis": "RTG", "jumlah": len(rtg), "keterangan": ket})
-        if hts:
-            alat.append({"jenis": "HEADTRUCK", "jumlah": len(hts),
-                         "keterangan": "HT %s (Berth %s - %s)" % (", ".join(hts), berth, vessel_name)})
-        sl = ok("SL")
-        if sl:
-            alat.append({"jenis": "SIDELOADER", "jumlah": len(sl),
-                         "keterangan": ", ".join("SL " + n for n in sl)})
-        rs = ok("RS")
-        if rs:
-            alat.append({"jenis": "RS", "jumlah": len(rs), "keterangan": ", ".join("RS " + n for n in rs)})
-        ertg = ok("E-RTG")
-        if ertg:
-            alat.append({"jenis": "E-RTG", "jumlah": len(ertg),
-                         "keterangan": "E-RTG " + ", ".join(ertg)})
-        return {"alat_lapangan": alat, "berth": berth, "shift": shift}
-    warn("Kapal %s tidak ditemukan di PDF Manning & Deployment" % vessel_name)
-    return {}
+    def ok(kind):
+        return sorted({n for (k2, n) in ops if k2 == kind}, key=int)
+
+    def bd(kind):
+        return sorted({n for (k2, n) in bds if k2 == kind and (k2, n) not in ops}, key=int)
+
+    alat = []
+    rtg, rtg_bd = ok("RTG"), bd("RTG")
+    if rtg or rtg_bd:
+        ket = "RTG " + ",".join(rtg)
+        if rtg_bd:
+            ket += " (RTG %s breakdown)" % (" & ".join(", ".join(rtg_bd).rsplit(", ", 1)))
+        alat.append({"jenis": "RTG", "jumlah": len(rtg), "keterangan": ket})
+    berth = " & ".join(berths)
+    if hts:
+        alat.append({"jenis": "HEADTRUCK", "jumlah": len(hts),
+                     "keterangan": "HT %s (Berth %s - %s)" % (", ".join(hts), berth, vessel_name)})
+    sl = ok("SL")
+    if sl:
+        alat.append({"jenis": "SIDELOADER", "jumlah": len(sl),
+                     "keterangan": ", ".join("SL " + n for n in sl)})
+    rs = ok("RS")
+    if rs:
+        alat.append({"jenis": "RS", "jumlah": len(rs), "keterangan": ", ".join("RS " + n for n in rs)})
+    ertg = ok("E-RTG")
+    if ertg:
+        alat.append({"jenis": "E-RTG", "jumlah": len(ertg),
+                     "keterangan": "E-RTG " + ", ".join(ertg)})
+    return {"alat_lapangan": alat, "berth": berth,
+            "shift": "; ".join(dict.fromkeys(p["shift"] for p in parts if p["shift"]))}
+
+
+def pilih_manning(manning_files, vessel_name, atb=None, atd=None):
+    """Dari banyak PDF Manning, ambil shift yang memuat kapal dan beririsan dengan ATB-ATD,
+    lalu gabungkan alat lapangannya. manning_files: [(nama_file, teks), ...]."""
+    found = []
+    for path, txt in manning_files:
+        p = extract_manning(txt, vessel_name)
+        if p:
+            p["file"] = os.path.basename(path)
+            found.append(p)
+    if not found:
+        warn("Kapal %s tidak ditemukan di %d PDF Manning & Deployment" % (vessel_name, len(manning_files)))
+        return {}
+    dipakai = found
+    if atb and atd:
+        dalam = [p for p in found if p["mulai"] is None
+                 or (p["mulai"] < atd and p["selesai"] > atb)]
+        luar = [p for p in found if p not in dalam]
+        if dalam:
+            dipakai = dalam
+            for p in luar:
+                warn("Manning %s (%s) di luar periode ATB-ATD kapal, tidak dipakai" % (p["file"], p["shift"]))
+        else:
+            warn("Tidak ada shift Manning yang beririsan dengan ATB-ATD; semua %d PDF yang memuat "
+                 "kapal dipakai" % len(found))
+    dipakai.sort(key=lambda p: p["mulai"] or dt.datetime.max)
+    out = combine_manning(dipakai, vessel_name)
+    out["file"] = [p["file"] for p in dipakai]
+    return out
+
+
+def parse_manning_pdf(txt, vessel_name):
+    """Satu PDF Manning (dipakai untuk uji/kompatibilitas)."""
+    p = extract_manning(txt, vessel_name)
+    if not p:
+        warn("Kapal %s tidak ditemukan di PDF Manning & Deployment" % vessel_name)
+        return {}
+    return combine_manning([p], vessel_name)
 
 
 DEDUCTIONS = {"IDLE TIME": "IDLE", "NOT DURING": "NOT2", "NOT PRE": "NOT1", "NOT POST": "NOT3"}
@@ -547,12 +747,24 @@ def main():
     masters = load_masters(a.template)
     sumber_info = {}
     vi = {}
-    if rep.get("voyage_code"):
-        if "voyage_xlsx" in src:
-            vi = parse_voyage_xlsx(src["voyage_xlsx"], rep["voyage_code"])
-            vi["dari"] = "Excel Vessel Voyage"
-        if not vi.get("voyage_in") and "voyage" in src:
-            vi = dict(parse_voyage_pdf(src["voyage"], rep["voyage_code"]), dari="PDF Vessel Voyage")
+    if rep.get("voyage_code") and (src.get("voyage_xlsx") or src.get("voyage")):
+        # cari di semua file Vessel Voyage; peringatan "tidak ditemukan" hanya sekali
+        n_warn = len(PERINGATAN)
+        for path in src.get("voyage_xlsx", []):
+            vi = dict(parse_voyage_xlsx(path, rep["voyage_code"]),
+                      dari="Excel Vessel Voyage %s" % os.path.basename(path))
+            if vi.get("voyage_in"):
+                break
+        if not vi.get("voyage_in"):
+            for path, txt in src.get("voyage", []):
+                vi = dict(parse_voyage_pdf(txt, rep["voyage_code"]),
+                          dari="PDF Vessel Voyage %s" % os.path.basename(path))
+                if vi.get("voyage_in"):
+                    break
+        del PERINGATAN[n_warn:]
+        if not vi.get("voyage_in"):
+            warn("Kode voyage %s tidak ditemukan di %d file Vessel Voyage" % (
+                rep["voyage_code"], len(src.get("voyage_xlsx", [])) + len(src.get("voyage", []))))
     if vi.get("ata") and not cfg.get("ata"):
         cfg["ata"] = vi["ata"].strftime("%Y-%m-%d %H:%M")
         sumber_info["ata_dari"] = vi["dari"]
@@ -562,11 +774,11 @@ def main():
             cfg["voyage"] = vi["voyage_in"]
             cfg.setdefault("voyage_out", vi.get("voyage_out") or vi["voyage_in"])
     if "manning" in src:
-        mi = parse_manning_pdf(src["manning"], rep["name"])
+        mi = pilih_manning(src["manning"], rep["name"], rep.get("Berthing"), rep.get("Departure"))
         if mi.get("alat_lapangan") and not cfg.get("alat_lapangan"):
             cfg["alat_lapangan"] = mi["alat_lapangan"]
-            sumber_info["alat_lapangan_dari"] = "Manning & Deployment Berth %s, %s" % (
-                mi["berth"], mi["shift"])
+            sumber_info["alat_lapangan_dari"] = "Manning & Deployment Berth %s, %d file (%s): %s" % (
+                mi["berth"], len(mi["file"]), ", ".join(mi["file"]), mi["shift"])
 
     atb, atd = rep["Berthing"], rep["Departure"]
     commence, complete = rep["Work Start"], rep["Work End"]
@@ -669,7 +881,9 @@ def main():
     shipping = cfg.get("shipping_line")
     if not shipping:
         opr = most_common(m["opr"] for m in moves)
-        shipping = cfg.get("operator_ke_agen", {}).get(opr) if opr else None
+        peta = dict(OPERATOR_KE_AGEN, **{str(k).upper(): v for k, v in
+                                          (cfg.get("operator_ke_agen") or {}).items()})
+        shipping = peta.get(str(opr).strip().upper()) if opr else None
         if not shipping:
             first = name.split()[0].upper()
             cands = [g for g in masters["agen"] if g.upper().split()[0] == first]

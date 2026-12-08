@@ -1,0 +1,92 @@
+ISI LAPORAN KINERJA KAPAL - TANPA AI
+====================================
+
+Program ini mengisi template Laporan Kinerja Kapal (.xlsm) secara otomatis dari
+export TOS dan PDF, langsung di laptop Anda. Tidak memakai AI dan tidak mengirim data
+ke internet. Internet hanya dibutuhkan sekali, saat pemasangan pertama.
+
+
+A. PEMASANGAN (SEKALI SAJA)
+---------------------------
+1. Buka https://www.python.org/downloads/ lalu klik "Download Python".
+2. Jalankan file installer yang terunduh.
+   PENTING: di layar pertama, centang "Add python.exe to PATH",
+   lalu klik "Install Now".
+3. Ekstrak folder ini (LaporanKinerjaKapal) ke tempat tetap, misalnya
+   Dokumen\LaporanKinerjaKapal.
+4. Klik dua kali isi_laporan.bat. Saat pertama kali, program memasang komponen
+   tambahan (openpyxl dan pypdf) secara otomatis. Tunggu sampai selesai.
+   Semua komponen ini pure Python, jadi tidak diblokir Smart App Control Windows.
+
+
+B. SETIAP KALI MEMBUAT LAPORAN (SATU ATAU BANYAK KAPAL)
+------------------------------------------------------
+1. Kosongkan folder "masukan" dari file kapal sebelumnya.
+2. Taruh file-file ini di folder "masukan":
+   - Template kosong  dd-mm-yy_Laporan_Kinerja_Kapal_....xlsm   (wajib, hanya satu .xlsm)
+   - Vessel Operation Report  (.xlsx dari TOS)    (wajib, satu per kapal)
+   - Vessel Working List      (.xlsx dari TOS)    (wajib, satu per kapal)
+   - Vessel Voyage            (PDF atau Excel, boleh banyak)  -> voyage & ATA
+   - Manning & Deployment     (PDF, boleh BANYAK file) -> alat lapangan
+     Masukkan semua PDF Manning selama kapal sandar (semua shift). Program memakai
+     shift yang memuat kapal dan berada di antara ATB-ATD, lalu menggabungkan alatnya.
+   BANYAK KAPAL SEKALIGUS: masukkan saja Operation Report dan Working List semua
+   kapal. Program memasangkannya sendiri lewat kode voyage TOS (mis. MGON-0002).
+   Boleh dicampur dalam satu folder, atau dibuat subfolder per kapal di dalam
+   "masukan". Vessel Voyage dan Manning dipakai bersama oleh semua kapal.
+   Nama file bebas; program mengenali jenis file dari isinya.
+3. Klik dua kali isi_laporan.bat.
+4. Folder "hasil" terbuka otomatis. Isinya, untuk setiap kapal:
+   - dd-mm-yy_Laporan_Kinerja_Kapal_<KAPAL>_Voyage_<VOY>_.xlsm   (laporan jadi)
+   - ..._ringkasan.txt   (ringkasan dan daftar PERINGATAN yang perlu dicek)
+   Di akhir jendela hitam ada REKAP: kapal mana yang OK dan mana yang GAGAL.
+   Kapal yang gagal (mis. Working List-nya lupa dimasukkan) tidak menghentikan
+   kapal lain.
+5. Buka file .xlsm di Excel. Sheet Performance_Crane sudah terisi, jadi Anda
+   TIDAK perlu mengklik tombol MULAI dan tidak perlu mengaktifkan macro.
+
+
+C. YANG PERLU DICEK SETIAP KALI
+-------------------------------
+- Baca bagian PERINGATAN di jendela hitam atau di file _ringkasan.txt.
+- Voyage dan ATA terisi (butuh Vessel Voyage).
+- Shipping line terisi. Jika kosong, isi D4 manual atau atur config.json (lihat E).
+- Alat lapangan sesuai berth kapal (butuh Manning & Deployment).
+
+
+D. JIKA ADA MASALAH
+-------------------
+- "Python belum terpasang": ulangi langkah A.1-A.2 dan pastikan "Add python.exe
+  to PATH" dicentang. Tutup lalu buka lagi isi_laporan.bat.
+- "Template .xlsm tidak ada / lebih dari satu": di folder "masukan" harus ada
+  tepat satu file .xlsm, yaitu template kosong.
+- "GAGAL ... Working List ... tidak ada": pasangan file kapal itu belum lengkap.
+- Jika ada 2 Operation Report untuk kode voyage yang sama, dipakai yang terbaru
+  dan dicatat di PERINGATAN.
+- Jika ingin menjalankan macro sendiri di file hasil dan muncul "Cannot run the
+  macro": klik kanan file -> Properties -> centang Unblock -> OK.
+
+
+E. PENGATURAN TAMBAHAN (OPSIONAL)
+---------------------------------
+Salin program\config.contoh.json menjadi program\config.json lalu ubah isinya,
+misalnya nama shipping line per kode operator ("operator_ke_agen").
+Hapus baris yang tidak dipakai. Isian di config.json mengalahkan data dari file.
+
+
+F. DAILY MEETING (NOTULEN RAPAT HARIAN)
+---------------------------------------
+1. Kosongkan folder "masukan_daily" dari file hari sebelumnya.
+2. Taruh di folder "masukan_daily":
+   - Format FORMAT_DAILY_MEETING_EXCEL.xlsx kosong          (wajib, satu file)
+   - Vessel Voyage (PDF atau Excel)       -> kapal per berth, sebelumnya, during, sandar
+   - Manning & Deployment (PDF, boleh banyak; program memilih shift jam rapat)
+                                          -> Manning Deployment, BIMA, Equipment Breakdown
+   - Vessel Operation Report (.xlsx) kapal sebelumnya dan yang sedang sandar
+                                          -> BSH, B/M, Kendala Utama
+3. Klik dua kali daily_meeting.bat, lalu ketik tanggal & jam rapat
+   (contoh 08-12-2026 10:00) atau tekan Enter untuk hari ini jam 10.00.
+4. Hasil: hasil\DAILY_MEETING_TGL_ddmmyyyy_JAM_HH.MM.xlsx dan _ringkasan.txt.
+5. HSSE, Yard Planning, Yard Critical, dan Solusi belum ada sumbernya di TOS:
+   isi manual di Excel, atau salin program\config_daily.contoh.json menjadi
+   program\config_daily.json dan isi bagian "isian" serta "pemimpin_rapat".

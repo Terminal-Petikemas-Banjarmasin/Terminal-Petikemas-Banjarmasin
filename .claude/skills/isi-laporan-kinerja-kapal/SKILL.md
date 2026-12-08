@@ -12,7 +12,7 @@ Skill ini mengisi template `.xlsm` dengan data dari dua export TOS:
 | **Vessel Operation Report** | sheet `Page 1`, judul "Vessel Operation Report" | nama kapal dan kode voyage, Berthing, Work Start/End, Departure, Crane Productivity, QC Stoppage, Vessel Stoppage |
 | **Vessel Working List** | kolom `PlanType`, `ISO`, `Act. QC`, `Complete Date` | satu baris per container (DS = bongkar, LD = muat) |
 | **Vessel Voyage** (PDF atau export Excel) | teks "VESSEL VOYAGE" / kolom `OPR. Voyage` | baris kode voyage TOS (mis. `MGON-0002`): **voyage** dari kolom OPR. Voyage, **ATA** dari kolom ATA(ETA) |
-| **Manning & Deployment** (PDF, opsional) | teks "MANNING & DEPLOYMENT" | alat lapangan dari blok BERTH yang memuat kapal: RTG (beserta yang breakdown), HT, SL, RS, E-RTG |
+| **Manning & Deployment** (PDF, opsional, **boleh banyak file**) | teks "MANNING & DEPLOYMENT" | alat lapangan dari blok BERTH yang memuat kapal: RTG (beserta yang breakdown), HT, SL, RS, E-RTG. Dari banyak PDF (per shift), dipakai shift yang memuat kapal dan beririsan dengan ATB-ATD (`pilih_manning`); alatnya digabung: alat yang beroperasi di shift mana pun dihitung, breakdown hanya jika tidak pernah beroperasi, HT digabung urut kemunculan. Shift di luar ATB-ATD dilewati dengan peringatan. |
 
 Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
 
@@ -32,6 +32,7 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
 
    Kalau `--out` berupa folder, nama file dibuat otomatis:
    `dd-mm-yy_Laporan_Kinerja_Kapal_<NAMA_KAPAL>_Voyage_<voyage in>_.xlsm` (tanggal dari ATD), mis. `01-12-26_Laporan_Kinerja_Kapal_MERATUS_CILEGON_Voyage_BJ596S_.xlsm`.
+   **Banyak kapal sekaligus**: pakai `scripts/proses_banyak.py --template <template.xlsm> --sumber <file/folder...> --out <folder-hasil>/ [--json-ringkasan semua.json]`. Operation Report dan Working List dipasangkan lewat kode voyage TOS (judul Operation Report vs kolom `Carrier` Working List); Vessel Voyage dan Manning dipakai bersama. Tiap kapal dijalankan terpisah; kapal yang pasangannya tidak lengkap dilaporkan GAGAL tanpa menghentikan yang lain.
 3. Baca JSON ringkasan yang dicetak script, terutama `peringatan`. Laporkan ke pengguna:
    - angka utama: B/M, TEUs, crane beserta jam kerjanya, jumlah baris NOT/IDLE;
    - setiap peringatan beserta artinya;
@@ -42,7 +43,19 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
 ## Yang diisi script
 
 **Input Data**
-- D3 nama kapal; D4 shipping line (dari `operator_ke_agen`, atau nama agen di *Master agen* yang kata pertamanya sama dengan nama kapal, misalnya MERATUS jadi `MERATUS LINE, PT`).
+- D3 nama kapal; D4 shipping line dari kode OPR terbanyak di Working List, lewat tabel bawaan `OPERATOR_KE_AGEN` di `isi_laporan.py` (bisa ditambah/ditimpa `operator_ke_agen` di config):
+
+  | OPR | Shipping line (Master agen) |
+  |---|---|
+  | MRT | MERATUS LINE, PT |
+  | SPL | SALAM PACIFIC INDONESIA LINES, PT |
+  | TNT | TANTO INTIM LINE, PT |
+  | ICL | INDO CONTAINER LINES, PT |
+  | PAN | PELAYARAN NUSANTARA PANURJWAN, PT |
+  | CTP | CARAKA TIRTA PERKASA, PT |
+  | TMS | TEMAS SHIPPING, PT |
+
+  Kode lain: nama agen di *Master agen* yang kata pertamanya sama dengan nama kapal; jika tidak ada, peringatan dan D4 diisi manual.
 - D5/D6 voyage in/out dari kolom **OPR. Voyage** di Vessel Voyage (bukan kode TOS `MGON-0002`). Formatnya "voyage in / voyage out". Untuk kode berhuruf, akhiran /tahun dibuang: `BJ596S/2026 / BJ596S/2026` jadi `BJ596S` (dikonfirmasi pengguna). Voyage angka dipertahankan apa adanya: `18/2026` tetap `18/2026`, `07/26 / 08/26` jadi in `07/26` dan out `08/26`. Di PDF teks kolom ini sering terpotong ke beberapa baris; script menyambungnya kembali. Jika Vessel Voyage tidak dilampirkan, D5/D6 dikosongkan dan muncul peringatan.
 - H4 POD dan H5 POL: pelabuhan tujuan dan asal muatan LD, diubah ke nama lewat sheet PORTCODE. Mengikuti contoh: H5 = BANJARMASIN.
 - D9 Domestik jika semua kode pelabuhan diawali `ID`, selain itu International. D11 tipe palka dari *Master Kapal* jika ada; jika tidak, nilai bawaan template dipertahankan.
@@ -66,7 +79,7 @@ Script mengenali kedua file dari isinya, jadi urutan dan nama file bebas.
 | Data | Cara mengisi |
 |---|---|
 | ATA | PDF Vessel Voyage, atau `--ata` / `"ata"` di config (yang manual diutamakan). Jika tidak ada, E12 dibiarkan kosong dan muncul peringatan. |
-| Alat lapangan (RTG/HT/SL/RS/E-RTG) | PDF Manning & Deployment, atau `"alat_lapangan"` di config, lihat `config.contoh.json`. Manning berlaku per shift: sebutkan ke pengguna shift mana yang terbaca (`sumber_tambahan` di ringkasan). |
+| Alat lapangan (RTG/HT/SL/RS/E-RTG) | PDF Manning & Deployment, atau `"alat_lapangan"` di config, lihat `config.contoh.json`. Manning berlaku per shift: minta semua PDF Manning selama kapal sandar, lalu sebutkan file dan shift yang dipakai (`sumber_tambahan.alat_lapangan_dari` di ringkasan). |
 | Jumlah ponton | `"jumlah_ponton"` |
 | Shipping line yang tidak bisa ditebak | `--shipping-line` atau `"operator_ke_agen"` |
 | Voyage (jika Vessel Voyage tidak ada) | `--voyage` / `"voyage"` dan `"voyage_out"` di config |
@@ -87,7 +100,9 @@ Tanyakan data ini ke pengguna jika belum diberikan. Jangan mengarang nilainya.
 
 - File ditulis langsung ke XML di dalam paket (`scripts/xlsx_xml.py`). Jangan menyimpan template dengan openpyxl, karena openpyxl membuang validasi data x14, conditional formatting x14, dan gambar WMF.
 - `calcChain.xml` dihapus dan `fullCalcOnLoad` diaktifkan, sehingga Excel menghitung ulang semua rumus saat file dibuka.
-- PDF dibaca dengan `pdftotext -layout` (paket poppler-utils).
+- PDF dibaca dengan `pdftotext -layout` (paket poppler-utils). Jika pdftotext tidak ada (mis. di Windows), Vessel Voyage dibaca dengan `pypdf` (mode layout) dan Manning & Deployment dari posisi tiap operasi teks pypdf (`chars_layout`); hasil laporannya identik.
+- Script hanya butuh `openpyxl` dan `pypdf` (pure Python). `xlsx_xml.py` memakai `xml.etree` bawaan Python, bukan lxml, karena Smart App Control / Application Control di Windows memblokir DLL lxml, Pillow, dan cryptography ("An Application Control policy has blocked this file"). Deklarasi namespace asli disalin ulang ke elemen root agar `mc:Ignorable` tetap valid.
+- Paket Windows tanpa AI ada di `windows/`: `isi_laporan.bat` (klik dua kali), `jalankan.py`, dan `BACA-SAYA.txt`. Susunan foldernya: `isi_laporan.bat`, `BACA-SAYA.txt`, `masukan/`, `hasil/`, `program/` (berisi ketiga script di `scripts/`, `jalankan.py`, dan `config.contoh.json`).
 - Kalau pengguna tetap ingin menjalankan macro sendiri dan muncul "Cannot run the macro … Oval2_Click": file dari internet diblokir Windows. Solusinya: klik kanan file → Properties → centang **Unblock**, atau simpan di folder *Trusted Location*.
 - AU32 Performance_Crane `#DIV/0!` saat tidak ada Close Hatch (rumus template `AU23/L23`).
 - Cek hasil tanpa Excel: konversi dengan LibreOffice dalam mode recalc "always", lalu baca nilainya. Error `#N/A` di BE48:BG49, `#VALUE!` di AU202:AU203, dan Performance_Crane AX27:AX30 sudah ada di template aslinya.
