@@ -1,0 +1,82 @@
+---
+name: isi-daily-meeting
+description: Isi otomatis notulen Excel "DAILY MEETING Terminal Petikemas Banjarmasin" (FORMAT_DAILY_MEETING_EXCEL.xlsx) dari export TOS/TOSNOS - PDF/Excel Vessel Voyage, PDF Manning & Deployment, dan Vessel Operation Report. Pakai skill ini saat pengguna melampirkan format daily meeting, atau minta notulen/daily meeting/rapat harian operasional diisi, dibuat, atau di-generate.
+---
+
+# Isi Daily Meeting
+
+Format daily meeting berisi satu sheet bernama `TGL ddmmyyyy JAM HH.MM`: tanggal/jam, kapal per
+berth + BSH WORKING, daftar peserta dan dokumen (checkbox), lalu DISCUSSION dan CONCLUSIONS.
+
+## Sumber data
+
+Jenis file dikenali dari isinya; urutan dan nama file bebas. Semua opsional, tetapi makin
+lengkap makin banyak yang terisi.
+
+| Sumber (TOSNOS/Palapa) | Dipakai untuk |
+|---|---|
+| **Vessel Voyage** (PDF atau Excel, boleh banyak) | BERTH 1/3/4 (kolom Berth B1/B3/B4, bukan nomor berth di Manning), Kapal Sebelumnya (ATD 24 jam terakhir), Kapal During (sandar saat rapat), Kapal Sandar (ETB 24 jam ke depan). Kapal berstatus "Voyage Canceled" dibuang. |
+| **Manning & Deployment** (PDF, boleh banyak) | dipilih shift yang memuat jam rapat (atau shift terakhir sebelumnya). Manning Deployment (group/shift, personel on duty, alat beroperasi, breakdown, cuti/standby), BIMA (Ketidaksiapan Alat yang teknisinya BIMA), Equipment Breakdown, sisa/realisasi B/M kapal during. |
+| **Vessel Operation Report** (.xlsx, satu per kapal, boleh banyak) | BSH = GBP TOS (box per jam berthing), NBP, B/M, hambatan terbesar. Dicocokkan ke Vessel Voyage lewat kode voyage TOS (mis. MGON-0002). |
+| config JSON (`config.contoh.json`) | pemimpin rapat, lokasi, isian manual, checkbox dokumen |
+
+Pemetaan ke daftar Reporting TOSNOS (List Reporting Terminal Petikemas): BCH/BSH/ET-BT dan
+Summary per Kapal → Vessel periodic report / Vessel productivity list; IDLE/NOT → QCC STOPPAGE
+(sudah ada di Vessel Operation Report); YOR → Container yard blok summary (belum didukung, isi
+manual lewat config).
+
+## Langkah
+
+1. Simpan lampiran di scratchpad, jangan di repo (repo publik; `.gitignore` menolak xlsx/pdf).
+2. Jalankan:
+
+   ```bash
+   python3 -I .claude/skills/isi-daily-meeting/scripts/isi_daily_meeting.py \
+     --template <FORMAT_DAILY_MEETING_EXCEL.xlsx> \
+     --sumber <vessel_voyage.pdf> <manning*.pdf> <operation_report*.xlsx> \
+     --waktu "YYYY-MM-DD HH:MM" --out <folder-hasil>/ \
+     [--config config.json] [--json-ringkasan ringkasan.json]
+   ```
+
+   `--sumber` boleh berisi folder. Nama hasil: `DAILY_MEETING_TGL_ddmmyyyy_JAM_HH.MM.xlsx`.
+   Script ini memakai modul dari skill `isi-laporan-kinerja-kapal/scripts` (pembaca PDF,
+   Operation Report, penulis XML), jadi kedua skill harus ada.
+3. Baca JSON ringkasan: `teks` (isi tiap baris discussion/conclusions), `berth`, `dokumen`,
+   `manning_dipakai`, dan `peringatan`. Sampaikan peringatan ke pengguna, terutama Operation
+   Report kapal yang belum dilampirkan dan isian yang tidak punya sumber di TOS.
+4. Tanyakan isian manual yang kosong (HSSE, Yard Planning, Yard Critical, Solusi Yard/
+   Operasional/Teknis, Meeting Leader). Jangan mengarang. Jalankan ulang dengan config
+   `"isian"` bila pengguna memberikannya.
+
+## Yang diisi
+
+- Nama sheet `TGL ddmmyyyy JAM HH.MM` (print area ikut diganti), C4 `dd-mm-yyyy/HH.MM`, C5 lokasi
+  (config), C6 pemimpin rapat (config).
+- Baris BERTH n (C8:C10): D = kapal during di berth Bn (`NAMA V.voyage`), E = `BSH WORKING  x`
+  (GBP Operation Report kapal itu; `-` jika belum ada).
+- Checkbox dokumen F13:F23 (checkbox sel Excel, nilai TRUE/FALSE): otomatis TRUE untuk Berth
+  Allocation Map (ada Vessel Voyage), Manning & Deployment, Kesiapan Alat, Kesiapan Alat PT BIMA
+  (ada Manning), Notulen. Lainnya lewat `"dokumen"` di config.
+- DISCUSSION dan CONCLUSIONS: teks ditulis di sel label yang sama (`HSSE: ...`), tinggi baris
+  disesuaikan panjang teks. Label dicari di bawah judul DISCUSSION/CONCLUSIONS, jadi label
+  peserta yang namanya sama (Yard Planning) tidak tertimpa.
+- Kendala Utama: alasan IDLE terbesar (jam crane) dari Operation Report kapal sebelumnya dan
+  during, beserta remark. Rest/NOT tidak dihitung sebagai kendala.
+- `"isian"` di config menimpa teks otomatis; `{"tambah": "..."}` menambahkan di belakangnya.
+
+## Belum pasti (konfirmasi ke pengguna)
+
+- Definisi **BSH WORKING**: sementara memakai GBP TOS (box ÷ jam berthing). Bisa jadi yang
+  dimaksud NBP (box ÷ jam kerja) atau BSH berjalan dari Vessel productivity list.
+- Belum ada contoh notulen yang sudah terisi; gaya kalimat discussion masih dugaan.
+- Sumber YOR (Container yard blok summary) dan HSSE belum ada contoh export-nya.
+- Kapan checkbox dokumen dicentang.
+
+## Catatan teknis
+
+- Ditulis langsung ke XML (`xlsx_xml.py`) tanpa lxml, sehingga checkbox sel Excel
+  (`featurePropertyBag`), logo, dan format tetap utuh.
+- PDF tanpa pdftotext (Windows): Vessel Voyage dengan pypdf layout, Manning dengan
+  `chars_layout`; kedua hasil sudah diuji sama dengan pdftotext (100 kapal Vessel Voyage dan
+  seluruh isi Manning contoh). Status Vessel Voyage yang terpecah dua baris ("Voyage /
+  Canceled") dirakit ulang.

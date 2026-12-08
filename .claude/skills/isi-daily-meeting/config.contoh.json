@@ -1,0 +1,20 @@
+{
+  "jam_rapat": "10:00",
+  "lokasi": "RUANG RAPAT LT II PnC",
+  "pemimpin_rapat": "ASMAN OPERASI",
+  "jam_ke_belakang": 24,
+  "jam_ke_depan": 24,
+  "dokumen": {
+    "Discharge & Loading Plan": true,
+    "Yard PA, YOR / Blok": true
+  },
+  "isian": {
+    "HSSE": "Nihil kecelakaan kerja",
+    "Yard Planning": "YOR ...%, blok kritis ...",
+    "Yard Critical": null,
+    "Solusi Yard": null,
+    "Solusi Operasional": null,
+    "Solusi Teknis": null,
+    "Kendala Utama": {"tambah": "contoh: teks tambahan di belakang hasil otomatis"}
+  }
+}

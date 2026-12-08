@@ -200,6 +200,32 @@ class Workbook:
                 z.writestr(zi, data)
 
 
+    def rename_sheet(self, old, new):
+        """Ganti nama sheet, termasuk rujukan di defined names dan docProps/app.xml."""
+        if len(new) > 31 or re.search(r"[\\/?*\[\]:]", new):
+            raise ValueError("Nama sheet tidak valid untuk Excel: %r" % new)
+        wb = self._tree("xl/workbook.xml")
+        for sh in wb.iter("{%s}sheet" % NS):
+            if sh.get("name") == old:
+                sh.set("name", new)
+                break
+        else:
+            raise KeyError("Sheet %r tidak ada" % old)
+        q_old, q_new = "'%s'!" % old.replace("'", "''"), "'%s'!" % new.replace("'", "''")
+        for dn in wb.iter("{%s}definedName" % NS):
+            if dn.text:
+                dn.text = dn.text.replace(q_old, q_new).replace(old + "!", q_new)
+        self._dirty.add("xl/workbook.xml")
+        self._sheet_paths[new] = self._sheet_paths.pop(old)
+        app = "docProps/app.xml"
+        if app in self._data:
+            root = self._tree(app)
+            for el in root.iter():
+                if el.text and old in el.text:
+                    el.text = el.text.replace(old, new)
+            self._dirty.add(app)
+
+
 class Sheet:
     def __init__(self, wb, part):
         self.wb = wb
@@ -275,6 +301,9 @@ class Sheet:
 
         if value is None:
             pass
+        elif isinstance(value, bool):  # juga untuk checkbox sel Excel
+            c.set("t", "b")
+            etree.SubElement(c, "{%s}v" % NS).text = "1" if value else "0"
         elif isinstance(value, str) and value.startswith("="):
             fe = etree.SubElement(c, "{%s}f" % NS)
             fe.text = value[1:]
@@ -288,4 +317,11 @@ class Sheet:
             t = etree.SubElement(is_, "{%s}t" % NS)
             t.text = str(value)
             t.set(XML_SPACE, "preserve")
+        self.wb._dirty.add(self.part)
+
+    def set_row_height(self, n, height):
+        """Atur tinggi baris (point)."""
+        row = self._row(n)
+        row.set("ht", ("%g" % height))
+        row.set("customHeight", "1")
         self.wb._dirty.add(self.part)
