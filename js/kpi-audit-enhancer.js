@@ -41,6 +41,7 @@
         fmt(ly.teu / (ly.capacityTeu - 700) * 100, 2) + '%.');
     }
     if (ld.totalDays != null) {
+      if (ld.period) set('live-dwelling-label', 'Dwelling Time · ' + ld.period);
       set('live-dwelling-nilai', fmt(ld.totalDays, 2) + ' hari');
       set('live-dwelling-meta', 'Rata-rata ' + fmt(ld.containers) + ' container selesai keluar yard · Bongkar Full ' +
         fmt(lc.bongkarFullDays, 2) + ' hari · Bongkar Empty ' + fmt(lc.bongkarEmptyDays, 2) +
