@@ -46,9 +46,9 @@
       "ptLegi": null
     }
   },
-  "lastSyncIso": "2026-12-08T20:10:36.000Z",
+  "lastSyncIso": "2026-12-09T04:04:10.000Z",
   "liveBerthStatus": {
-    "asOfIso": "2026-12-08T20:10:36.000Z",
+    "asOfIso": "2026-12-09T04:04:10.000Z",
     "escalationTriggerAnchorage": 4,
     "vesselsBerthed": 3,
     "vesselsBerthedNote": "Nilai snapshot dari pengguna; kapal yang sedang sandar belum ada di rekap kapal selesai, jadi tidak dapat diverifikasi dari data.json.",
@@ -57,38 +57,38 @@
     "vesselsWaitingOver72hNote": "Kapal Desember sementara (18 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json."
   },
   "liveDwelling": {
-    "asOfWita": "2026-12-09 10:11",
+    "asOfWita": "2026-12-09 11:58",
     "categories": {
       "bongkarEmptyDays": 2.22,
       "bongkarEmptyN": 49,
-      "bongkarFullDays": 3.61,
-      "bongkarFullN": 6477,
+      "bongkarFullDays": 3.62,
+      "bongkarFullN": 6565,
       "muatEmptyDays": 2.93,
-      "muatEmptyN": 4457,
+      "muatEmptyN": 4485,
       "muatFullDays": 3.06,
       "muatFullN": 1768
     },
-    "containers": 12751,
+    "containers": 12867,
     "note": "Angka November form input tetap pembanding, tidak diganti.",
     "period": "1–9 Desember 2026",
     "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-    "totalDays": 3.29
+    "totalDays": 3.3
   },
   "liveYor": {
-    "asOfWita": "2026-12-09 10:09",
-    "availableTeu": 5983,
-    "box": 5005,
+    "asOfWita": "2026-12-09 11:57",
+    "availableTeu": 5923,
+    "box": 5057,
     "capacityTeu": 11907,
     "densestBlock": {
       "capacityTeu": 450,
-      "densityPct": 91.33,
+      "densityPct": 89.11,
       "name": "2F",
-      "teu": 411
+      "teu": 401
     },
-    "densityPct": 49.75,
-    "note": "Tanpa BF3 (700 TEU kosong): 52,86%.",
+    "densityPct": 50.26,
+    "note": "Tanpa BF3 (700 TEU kosong): 53,40%.",
     "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-    "teu": 5924
+    "teu": 5984
   },
   "methodology": {
     "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
@@ -101,15 +101,15 @@
     "approachTimeAt": null,
     "notBreakdown": {
       "documentsAndOther": null,
-      "hatchCoverAndLashing": 22.12,
+      "hatchCoverAndLashing": 22.62,
       "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 0,52 + Close Hatch 1,52 + Lashing/Unlashing Internal 16,00 dari data.json c[].",
       "shiftChange": null,
       "weatherRain": 0.02,
       "weatherRainNote": "Jam crane total Desember: Bad Weather 0,02 dari data.json c[]."
     },
-    "period": "Desember 2026 (sementara, 24 kapal)",
+    "period": "Desember 2026 (sementara, 25 kapal)",
     "postponeTimePt": null,
-    "waitingTimeBerth": 58.6,
+    "waitingTimeBerth": 57.2,
     "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (49,04 jam).",
     "waitingTimeTideChannel": null
   }
