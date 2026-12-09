@@ -46,9 +46,9 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-09T04:04:10.000Z",
+ "lastSyncIso": "2026-12-09T20:01:14.000Z",
  "liveBerthStatus": {
-  "asOfIso": "2026-12-09T04:04:10.000Z",
+  "asOfIso": "2026-12-09T20:01:14.000Z",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 3,
   "vesselsBerthedNote": "Nilai snapshot dari pengguna; kapal yang sedang sandar belum ada di rekap kapal selesai, jadi tidak dapat diverifikasi dari data.json.",
@@ -57,33 +57,33 @@
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (18 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json."
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-10 01:57",
+  "asOfWita": "2026-12-10 03:56",
   "categories": {
    "bongkarEmptyDays": 2.25,
    "bongkarEmptyN": 56,
-   "bongkarFullDays": 3.66,
-   "bongkarFullN": 7240,
+   "bongkarFullDays": 3.65,
+   "bongkarFullN": 7256,
    "muatEmptyDays": 2.96,
-   "muatEmptyN": 4567,
-   "muatFullDays": 3.01,
-   "muatFullN": 1864
+   "muatEmptyN": 4631,
+   "muatFullDays": 3.0,
+   "muatFullN": 1874
   },
-  "containers": 13727,
+  "containers": 13817,
   "note": "Angka November form input tetap pembanding, tidak diganti.",
   "period": "1–10 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
   "totalDays": 3.33
  },
  "liveYor": {
-  "asOfWita": "2026-12-10 01:55",
+  "asOfWita": "2026-12-10 03:54",
   "availableTeu": 5588,
-  "box": 5336,
+  "box": 5370,
   "capacityTeu": 11907,
   "densestBlock": {
-   "capacityTeu": 432,
-   "densityPct": 80.56,
-   "name": "2E",
-   "teu": 348
+   "capacityTeu": 538,
+   "densityPct": 83.83,
+   "name": "3B",
+   "teu": 451
   },
   "densityPct": 53.07,
   "note": "Tanpa BF3 (700 TEU kosong): 56,38%.",
@@ -101,15 +101,15 @@
   "approachTimeAt": null,
   "notBreakdown": {
    "documentsAndOther": null,
-   "hatchCoverAndLashing": 22.62,
+   "hatchCoverAndLashing": 23.74,
    "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 0,52 + Close Hatch 1,52 + Lashing/Unlashing Internal 16,00 dari data.json c[].",
    "shiftChange": null,
    "weatherRain": 0.02,
    "weatherRainNote": "Jam crane total Desember: Bad Weather 0,02 dari data.json c[]."
   },
-  "period": "Desember 2026 (sementara, 25 kapal)",
+  "period": "Desember 2026 (sementara, 26 kapal)",
   "postponeTimePt": null,
-  "waitingTimeBerth": 57.2,
+  "waitingTimeBerth": 55.4,
   "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (49,04 jam).",
   "waitingTimeTideChannel": null
  }
