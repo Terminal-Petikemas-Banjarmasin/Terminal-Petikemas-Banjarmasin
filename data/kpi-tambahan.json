@@ -54,7 +54,7 @@
   "vesselsBerthedNote": "Nilai snapshot dari pengguna; kapal yang sedang sandar belum ada di rekap kapal selesai, jadi tidak dapat diverifikasi dari data.json.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 8,
-  "vesselsWaitingOver72hNote": "Kapal Desember sementara (18 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json."
+  "vesselsWaitingOver72hNote": "Kapal Desember sementara (27 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json."
  },
  "liveDwelling": {
   "asOfWita": "2026-12-10 11:58",
@@ -110,7 +110,7 @@
   "period": "Desember 2026 (sementara, 27 kapal)",
   "postponeTimePt": null,
   "waitingTimeBerth": 56.6,
-  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (49,04 jam).",
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (56,6 jam).",
   "waitingTimeTideChannel": null
  }
 }
