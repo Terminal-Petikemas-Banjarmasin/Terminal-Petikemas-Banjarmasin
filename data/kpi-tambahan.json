@@ -57,27 +57,27 @@
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (18 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json."
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-10 05:55",
+  "asOfWita": "2026-12-10 07:56",
   "categories": {
    "bongkarEmptyDays": 2.25,
    "bongkarEmptyN": 56,
    "bongkarFullDays": 3.66,
-   "bongkarFullN": 7263,
+   "bongkarFullN": 7264,
    "muatEmptyDays": 3.0,
-   "muatEmptyN": 4706,
-   "muatFullDays": 3.01,
-   "muatFullN": 1876
+   "muatEmptyN": 4724,
+   "muatFullDays": 3.07,
+   "muatFullN": 1906
   },
-  "containers": 13901,
+  "containers": 13950,
   "note": "Angka November form input tetap pembanding, tidak diganti.",
   "period": "1–10 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-  "totalDays": 3.34
+  "totalDays": 3.35
  },
  "liveYor": {
-  "asOfWita": "2026-12-10 05:54",
-  "availableTeu": 5694,
-  "box": 5312,
+  "asOfWita": "2026-12-10 07:54",
+  "availableTeu": 5748,
+  "box": 5271,
   "capacityTeu": 11907,
   "densestBlock": {
    "capacityTeu": 538,
@@ -85,10 +85,10 @@
    "name": "3B",
    "teu": 451
   },
-  "densityPct": 52.18,
-  "note": "Tanpa BF3 (700 TEU kosong): 55,44%.",
+  "densityPct": 51.73,
+  "note": "Tanpa BF3 (700 TEU kosong): 54,96%.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6213
+  "teu": 6159
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
