@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ringkasan Direksi — Terminal Petikemas Banjarmasin</title>
+<meta name="description" content="Satu layar untuk manajemen: kondisi, masalah utama, keputusan yang disarankan, dan target berikutnya Terminal Petikemas Banjarmasin.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='white'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='white'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f6f7;--panel:#fff;--fg:#14212b;--muted:#586875;--line:#dce3e8;--c1:#0f766e;--warn:#b45309;--bad:#b42318;--ok:#15803d;--chip:#e7f1f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0e151a;--panel:#16212a;--fg:#e8eef2;--muted:#9db0bd;--line:#26363f;--c1:#2dd4bf;--warn:#fbbf24;--bad:#f87171;--ok:#4ade80;--chip:#12312e}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:clamp(22px,4vw,32px);margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.verdict{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--warn);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.verdict b{font-size:clamp(17px,2.6vw,21px)}
+.verdict p{margin:6px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card .label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.card .num{font-size:clamp(24px,4vw,34px);font-weight:700;letter-spacing:-.02em;margin:2px 0}
+.card .note{font-size:13px;color:var(--muted)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+section h2{font-size:16px;margin:0 0 8px}
+section p,section li{font-size:15px}
+section ul{margin:0;padding-left:20px}section li{margin:6px 0}
+.decide{border-left:6px solid var(--c1)}
+.risk{border-left:6px solid var(--bad)}
+.target{margin-top:10px;border-left:6px solid var(--ok)}
+footer{color:var(--muted);font-size:13px;margin-top:16px}
+a{color:var(--c1);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Ringkasan Direksi</h1>
+<p class="sub">Terminal Petikemas Banjarmasin · data kapal selesai s.d. 10 Desember 2026 · Desember masih sementara</p>
+
+<div class="verdict">
+<b>Target tahun ini masih bisa dicapai, tetapi antrean kapal adalah risiko utamanya.</b>
+<p>Laju muatan Desember cukup untuk mengejar sisa target. Yang menentukan bukan jumlah muatan, melainkan apakah kapal selesai tepat waktu sebelum akhir tahun.</p>
+</div>
+
+<div class="grid">
+<div class="card"><div class="label">Desember sementara</div><div class="num">27 kapal</div><div class="note">13.558 box · 16.060 TEU</div></div>
+<div class="card"><div class="label">Kumulatif 2026</div><div class="num">562.051 TEU</div><div class="note">966 kunjungan kapal · 471.812 box</div></div>
+<div class="card"><div class="label">Sisa target RKAP</div><div class="num">27.914 TEU</div><div class="note">Perlu 1.329 TEU/hari selama 21 hari. Laju Desember 1.606 TEU/hari <span class="ok"><b>cukup</b></span>.</div></div>
+<div class="card"><div class="label">Kapal menunggu lama</div><div class="num bad">8 kapal</div><div class="note">Menunggu sandar lebih dari 72 jam. Rata-rata menunggu 56,6 jam.</div></div>
+<div class="card"><div class="label">Lapangan penumpukan</div><div class="num warn">50,4%</div><div class="note">Secara total aman, tetapi Blok 3B sudah 81,4% penuh.</div></div>
+<div class="card"><div class="label">Waktu kontainer di lapangan</div><div class="num warn">3,35 hari</div><div class="note">Rata-rata 1–10 Desember, di atas patokan 3 hari.</div></div>
+</div>
+
+<div class="cols">
+<section>
+<h2>Masalah utama</h2>
+<ul>
+<li><b>Kapal menunggu terlalu lama sebelum sandar.</b> Produktivitas sandar Desember 24,4 box/jam, lebih rendah dari awal tahun.</li>
+<li><b>Penyebab terbesar ada di dalam kendali terminal:</b> menunggu truk dan kontainer, ditambah istirahat/ibadah/libur.</li>
+<li><b>Satu blok lapangan hampir penuh</b> walaupun lapangan secara total masih separuh kosong. Arus truk dan penempatan kontainer tidak merata.</li>
+</ul>
+</section>
+
+<section>
+<h2>Dampaknya</h2>
+<ul>
+<li>Kapal lebih lama di pelabuhan, biaya pelayaran naik, jadwal pelayaran berikutnya terganggu.</li>
+<li>Muatan akhir tahun bisa tertunda melewati 31 Desember walaupun permintaannya ada.</li>
+<li>Bila antrean dibiarkan, pertumbuhan muatan berikutnya berubah menjadi antrean, bukan pendapatan.</li>
+</ul>
+</section>
+
+<section class="decide">
+<h2>Keputusan yang disarankan</h2>
+<ul>
+<li><b>Prioritaskan penyelesaian kapal yang sudah menunggu lama</b> dan kapal yang menentukan target akhir tahun.</li>
+<li><b>Tambah kelancaran truk dan alat lapangan pada jam kapal bekerja</b>, supaya crane tidak berhenti menunggu.</li>
+<li><b>Atur ulang penempatan kontainer</b> agar Blok 3B tidak makin penuh dan arus keluar lebih cepat.</li>
+<li><b>Pantau harian sampai 31 Desember:</b> kapal menunggu, kapal selesai, dan TEU tercapai.</li>
+</ul>
+</section>
+
+<section class="risk">
+<h2>Risiko bila ditunda</h2>
+<ul>
+<li>Antrean membesar dan kapal tidak selesai sebelum akhir tahun, target RKAP meleset.</li>
+<li>Pelanggan pelayaran mengurangi kunjungan atau memindahkan muatan.</li>
+<li>Biaya lembur dan penanganan darurat naik lebih besar daripada biaya pencegahan sekarang.</li>
+</ul>
+</section>
+</div>
+
+<section class="target">
+<h2>Target berikutnya</h2>
+<p><b>Sampai 31 Desember:</b> selesaikan sisa 27.914 TEU, turunkan rata-rata menunggu kapal menuju maksimal 24 jam, dan jaga tidak ada blok lapangan yang terus di atas 80%. Sesudah itu, jadikan kelancaran truk dan penempatan kontainer sebagai perbaikan tetap 2027.</p>
+</section>
+
+<footer>
+Angka dari rekap Laporan Kinerja Kapal dan TOS, kapal selesai s.d. 10 Desember 2026; YOR snapshot 10 Desember 11.56 WITA, dwelling 1–10 Desember. Desember belum sebulan penuh.
+Detail: <a href="index.html">dashboard lengkap</a> · <a href="analisis-manajemen.html">analisis manajemen</a> · <a href="kapal.html">detail per kapal</a> · <a href="simulasi.html">simulasi</a>
+</footer>
+</main>
+</body>
+</html>
