@@ -140,7 +140,7 @@ dd{margin:0}
 <section class="card" id="desember-sementara">
   <h2>Update Desember 2026 sementara</h2>
   <p class="asof">Data terbaru dari Drive Laporankinerjakapal folder desember 2026, file 12-2026 Laporan Kinerja Seluruh Kapal (Desember).xlsx, disinkronkan otomatis 11 Desember 2026 pukul 08.30 WITA. Desember masih sementara: 30 kapal, kapal terakhir INTAN DAYA 17 berangkat 11 Desember 2026 pukul 05.45 WITA. Grafik, filter bulan, KPI, market share, waiting time, dan penyebab henti di dashboard ini sudah memakai data Desember; teks analisis Januari–November di bawah tetap ditandai sebagai analisis periode itu.</p>
-  <p><b>Desember sementara:</b> <b>30 kapal</b>, <b>15.413 box</b> dan <b>18.435 TEUs</b> (bongkar 8.236 box / 9.833 TEUs, muat 7.177 box / 8.602 TEUs). Rata-rata per kapal: waiting time <b>56,0 jam</b>, waktu sandar (BT) <b>21,1 jam</b>, waktu efektif ET/BT <b>66,0%</b>, BCH ET <b>28,5</b>, BSH ET <b>37,0</b> dan BSH BT <b>24,5</b>. Penyebab henti terbesar Desember: Rest 117,2 jam, Waiting Truck 91,3 jam, Waiting Container 68,4 jam. Menunggu truk/kontainer semua varian (Heavy Traffic, Yard Clash, Yard Crane not Ready) 218,7 jam = 7,3 jam crane/kapal; nama murni saja 159,7 jam = 5,3 jam crane/kapal.</p>
+  <p><b>Desember sementara:</b> <b>30 kapal</b>, <b>15.413 box</b> dan <b>18.435 TEUs</b> (bongkar 8.236 box / 9.833 TEUs, muat 7.177 box / 8.602 TEUs). Rata-rata per kapal: waiting time <b>56,0 jam</b>, waktu sandar (BT) <b>21,1 jam</b>, waktu efektif ET/BT <b>66,0%</b>, BCH ET <b>28,5</b>, BSH ET <b>37,0</b> dan BSH BT <b>24,5</b>. Penyebab henti terbesar Desember: Rest 117,3 jam, Waiting Truck 91,3 jam, Waiting Container 68,4 jam. Menunggu truk/kontainer semua varian (Heavy Traffic, Yard Clash, Yard Crane not Ready) 218,7 jam = 7,3 jam crane/kapal; nama murni saja 159,7 jam = 5,3 jam crane/kapal.</p>
   <p><b>Januari–Desember sementara:</b> <b>969 kapal</b>, <b>473.667 box</b> dan <b>564.427,5 TEUs</b>, atau <b>95,7%</b> dari RKAP 2026 sebesar 589.966 TEUs. Sisa target <b>25.538,5 TEUs</b>. TEUs Desember sendiri baru 36,5% dari target RKAP Desember 50.510 TEUs karena bulan belum selesai.</p>
   <p class="cap">Catatan angka: total TEUs Januari–November memakai angka resmi form input (545.992,5 TEUs), sehingga total Januari–Desember 564.427,5 TEUs; penjumlahan TEUs per kapal yang dibulatkan menghasilkan 564.426 TEUs.</p>
 </section>
@@ -161,7 +161,7 @@ dd{margin:0}
   <div id="kpi-audit-alert" hidden role="alert" style="border:1px solid var(--bad);color:var(--bad);border-radius:8px;padding:10px 12px;margin:10px 0"></div>
   <div class="fkpis">
     <div class="fk"><div class="kl">Antrean Kapal Saat Ini (Labuh)</div><div class="kv" id="kpi-antrean-nilai">Belum disinkronkan</div><div class="kn" id="kpi-antrean-meta">Pemicu eskalasi ≥4 kapal di labuh · Desember sementara: 9 kapal selesai menunggu &gt;72 jam · Kapal Working 11 Desember: TELUK FLAMINGGO, MERATUS CIREBON, FORTUNE</div></div>
-    <div class="fk"><div class="kl">Intensitas Crane/Kapal (Des)</div><div class="kv" id="kpi-crane-nilai">1,30 unit</div><div class="kn" id="kpi-crane-meta">BSH ET 37,0 ÷ BCH ET 28,5 (rata-rata sederhana per kapal, 30 kapal) · Target ≥1,50</div></div>
+    <div class="fk"><div class="kl">Rasio BSH ET/BCH ET (Des)</div><div class="kv" id="kpi-crane-nilai">1,30</div><div class="kn" id="kpi-crane-meta">BSH ET 37,0 ÷ BCH ET 28,5 (rata-rata sederhana per kapal, 30 kapal) · rasio, bukan jumlah crane fisik (CI rekap Des 1,57) · Target rasio ≥1,50</div></div>
     <div class="fk"><div class="kl">Dwelling Time &amp; YOR Blok Terpadat</div><div class="kv" id="kpi-dwelling-nilai" style="font-size:19px;line-height:1.35">Impor 4,17 hari · Ekspor 2,77 hari</div><div class="kn" id="kpi-dwelling-meta">Empty 3,59 hari (target 3,0 hari, Nov) · YOR agregat Nov 45% · terpadat Blok 3C 82% (16–30 Nov) · target maks 65%</div></div>
     <div class="fk"><div class="kl">TRT Head Truck &amp; Availability Alat</div><div class="kv" id="kpi-trt-nilai">Data belum masuk</div><div class="kn" id="kpi-trt-meta">Pantau rasio HT/crane (target 5), availability QCC &amp; RTG (target 85%)</div></div>
     <div class="fk"><div class="kl">Revenue/TEU Jan–Nov 2026</div><div class="kv" id="kpi-revteu-nilai">Rp 625.133</div><div class="kn" id="kpi-revteu-meta">Petikemas Rp 551.744/TEU · Beban Rp 562.319/TEU · 545.992,5 TEUs (BPR Nov)</div></div>
@@ -214,14 +214,14 @@ dd{margin:0}
     <tr><td>Waiting time (jam)</td><td class="n">18,9</td><td class="n">35,6</td><td class="n">59,9</td><td class="n">56,0</td><td class="n">≤24 (acuan manajemen)</td></tr>
     <tr><td>BT / ET / IT / NOT (jam)</td><td class="n">16,7 / 11,5 / 1,1 / 4,1</td><td class="n">21,5 / 14,6 / 2,1 / 4,7</td><td class="n">23,1 / 15,5 / 3,1 / 4,5</td><td class="n">21,1 / 14,2 / 2,9 / 4,0</td><td class="n">17 / 11 / 1 / 4 (RKAP)</td></tr>
     <tr><td>ET/BT (rata-rata sederhana)</td><td class="n">68,7%</td><td class="n">68,1%</td><td class="n">66,9%</td><td class="n">66,0%</td><td class="n">≥65% (RKAP)</td></tr>
-    <tr><td>BCH ET / BSH BWT / BSH BT</td><td class="n">32,1 / 35,1 / 30,8</td><td class="n">29,1 / 28,0 / 25,2</td><td class="n">27,4 / 24,6 / 22,5</td><td class="n">28,5 / 27,1 / 24,5</td><td class="n">32 / — / 28 (RKAP)</td></tr>
+    <tr><td>BCH ET / BSH BWT / BSH BT</td><td class="n">32,1 / 35,1 / 30,8</td><td class="n">29,1 / 28,0 / 25,2</td><td class="n">27,2 / 24,6 / 22,5</td><td class="n">28,5 / 27,1 / 24,5</td><td class="n">32 / — / 28 (RKAP)</td></tr>
     <tr><td>Intensitas Crane/Kapal (BSH ET / BCH ET)</td><td class="n">1,28</td><td class="n">1,19</td><td class="n">1,20</td><td class="n">1,30</td><td class="n">≥1,50 (acuan manajemen)</td></tr>
     <tr><td>Menunggu truk/kontainer (jam crane/kapal)</td><td class="n">1,1</td><td class="n">2,8</td><td class="n">4,4</td><td class="n">7,3</td><td class="n">≤1,1 (historis Jan–Mei)</td></tr>
     <tr><td>Rest/ibadah/libur (jam crane/kapal)</td><td class="n">2,0</td><td class="n">2,7</td><td class="n">3,7</td><td class="n">3,9</td><td class="n">≤2,0 (historis Jan–Mei)</td></tr>
     <tr><td>Kapal menunggu &gt;72 jam</td><td class="n">14</td><td class="n">61</td><td class="n">32 dari 85</td><td class="n">9 dari 30</td><td class="n">0–2 per bulan (acuan manajemen)</td></tr>
   </tbody></table></div>
   <p class="cap">BCH/BSH dan ET/BT adalah rata-rata sederhana per kapal (simple avg), bukan tertimbang; perbandingan tertimbang ada di bagian Metodologi &amp; audit kalkulasi. BSH BWT mengecualikan kunjungan &lt;10 box (Jun–Nov 2 kunjungan, November 1). Jam penyebab adalah jam crane (dua crane berhenti 1 jam dihitung 2 jam), sehingga tidak sama dengan jam kapal IT/NOT. Menunggu truk/kontainer memasukkan semua varian Waiting Truck*/Waiting Container* (Heavy Traffic, Yard Clash, Yard Crane not Ready); Desember: nama murni 91,3 + 68,4 = 159,7 jam (5,3/kapal), semua varian 218,7 jam (7,3/kapal).</p>
-  <p><b>Peringkat penyebab berdasarkan dampak.</b> (1) Menunggu truk/kontainer dan siklus yard: tambahan 1,7 jam crane per kapal sejak Juni, terbesar dan masih naik di Desember sementara. (2) Istirahat tanpa operator pengganti: tambahan 0,7 jam per kapal dan memperpanjang paparan BT. (3) Ketersediaan/jumlah crane: crane per kapal detail turun dari sekitar 1,54 menjadi 1,44; Juni hanya 1,18 dan November 1,37. (4) Kecepatan crane saat bekerja: BCH ET turun 9% (32,1 menjadi 29,1), November turun 15%. (5) Pergantian kapal dan urutan sandar: tidak selalu menaikkan rata-rata, tetapi menciptakan ekor antrean &gt;72 jam dan ketidakadilan antar-kapal. YOR keseluruhan bukan penjelasan utama November (45%), yang bermasalah adalah kepadatan blok tertentu dan bentrok receiving/delivery dengan bongkar muat; dwelling time Januari–November dari form input perlu dipantau bersama YOR per blok, bukan rata-rata yard saja.</p>
+  <p><b>Peringkat penyebab berdasarkan dampak.</b> (1) Menunggu truk/kontainer dan siklus yard: tambahan 1,7 jam crane per kapal sejak Juni, terbesar dan masih naik di Desember sementara. (2) Istirahat: tambahan 0,7 jam per kapal dan memperpanjang paparan BT. (3) Ketersediaan/jumlah crane: crane per kapal detail turun dari 1,54 menjadi 1,42; Juni 1,18 dan November 1,38. (4) Kecepatan crane saat bekerja: BCH ET turun 9% (32,1 menjadi 29,1), November turun 15%. (5) Pergantian kapal dan urutan sandar: tidak selalu menaikkan rata-rata, tetapi menciptakan ekor antrean &gt;72 jam dan ketidakadilan antar-kapal. YOR keseluruhan bukan penjelasan utama November (45%), yang bermasalah adalah kepadatan blok tertentu dan bentrok receiving/delivery dengan bongkar muat; dwelling time Januari–November dari form input perlu dipantau bersama YOR per blok, bukan rata-rata yard saja.</p>
   <p><b>Keputusan operasi yang paling bernilai</b> adalah mengembalikan BT ke ≤19 jam secara mingguan. Pada BT 17 jam + jeda 3 jam kapasitas menjadi 3,6 kapal/hari; pada BT 21,1 jam kapasitas hanya 3,0 kapal/hari. Selisih itu setara hampir satu kapal tambahan setiap hari tanpa membangun dermaga baru.</p>
 
   <h3 class="anh">3. Keuangan: pisahkan kinerja kas/operasi dari kualitas laba</h3>
@@ -230,7 +230,7 @@ dd{margin:0}
   <h3 class="anh">4. Matriks keputusan manajemen</h3>
   <div class="tw"><table><thead><tr><th>Keputusan</th><th>Pilihan</th><th>Rekomendasi</th><th>Dampak terukur / risiko menunda</th><th>Pemilik fungsi</th></tr></thead><tbody>
     <tr><td>Truk &amp; yard saat 3 kapal</td><td>Tambah truk saja; pisah receiving/delivery; blok dekat dermaga</td><td><b>Paket ketiganya</b>, mulai pemisahan jalur/blok dan standar truk per crane</td><td>Menunggu truk/kontainer 2,8 → ≤1,1 jam crane/kapal; pengungkit BT terbesar</td><td>Operasi</td></tr>
-    <tr><td>Istirahat crane</td><td>Geser jam; operator pengganti; berhenti bersama</td><td><b>Operator pengganti</b> pada jam istirahat</td><td>Rest 2,7 → ≤2,0 jam crane/kapal; menggeser jam saja tidak memendekkan BT</td><td>Operasi / SDM</td></tr>
+    <tr><td>Istirahat crane</td><td>Jaga kesiapan truk, alat yard, dan muatan sebelum/sesudah istirahat</td><td><b>Kesiapan truk/yard</b> agar crane langsung bekerja lagi</td><td>Rest 2,7 → ≤2,0 jam crane/kapal; menggeser jam saja tidak memendekkan BT</td><td>Operasi / SDM</td></tr>
     <tr><td>Ketersediaan crane</td><td>Perawatan reaktif; jendela perawatan terencana; cadangan kritis</td><td><b>Jendela terencana + larangan perawatan besar saat antrean tinggi</b></td><td>Crane/kapal ≥1,5; Juni/November menunjukkan satu crane hilang langsung menjadi antrean</td><td>Teknik / Operasi</td></tr>
     <tr><td>Alokasi tambatan</td><td>Siapa datang; kapal besar dulu; berbasis box/LOA/crane</td><td><b>Berbasis box/LOA/crane</b>, kapal besar tidak di tambatan 1 crane</td><td>Mengurangi BT kapal besar dan ekor waiting &gt;72 jam</td><td>Operasi</td></tr>
     <tr><td>Urutan sandar</td><td>Bebas; FIFO ketat; FIFO dengan pengecualian tercatat</td><td><b>FIFO dengan pengecualian tercatat</b></td><td>Rata-rata mungkin mirip, tetapi kapal &gt;72 jam dan keluhan keadilan turun</td><td>Operasi / Komersial</td></tr>
@@ -241,11 +241,11 @@ dd{margin:0}
 
   <h3 class="anh">5. Rencana 30–60–90 hari dan pemicu eskalasi</h3>
   <div class="tw"><table><thead><tr><th>Horizon</th><th>Tindakan</th><th>Target terukur</th></tr></thead><tbody>
-    <tr><td>30 hari (Desember)</td><td>Jaga crane tersedia; tambatan 1 crane untuk kapal kecil; standar truk/crane saat 3 kapal; operator pengganti istirahat; daftar kapal selesai harian untuk RKAP</td><td>≥1.277 TEUs/hari; BT mingguan ≤20 jam lalu ≤19; tidak ada kapal &gt;96 jam baru</td></tr>
+    <tr><td>30 hari (Desember)</td><td>Jaga crane tersedia; tambatan 1 crane untuk kapal kecil; standar truk/crane saat 3 kapal; kesiapan muatan sebelum crane bekerja; daftar kapal selesai harian untuk RKAP</td><td>≥1.277 TEUs/hari; BT mingguan ≤20 jam lalu ≤19; tidak ada kapal &gt;96 jam baru</td></tr>
     <tr><td>60 hari</td><td>Pisahkan receiving/delivery dari blok bongkar muat; penumpukan dekat dermaga; FIFO tercatat; akrual dan penagihan pemeliharaan</td><td>Waiting ≤30 jam; menunggu truk/kontainer ≤2,0 jam crane/kapal; BSH BT ≥26</td></tr>
     <tr><td>90 hari</td><td>Perkiraan BT sebelum sandar; ambang kepadatan mingguan; kontrak/standar ketersediaan crane; diagnosis muat Full per pelayaran; RKAP 2027 musiman</td><td>Waiting ≤24 jam; BT ≤19; BCH ET ≥30 menuju 32; crane/kapal ≥1,5</td></tr>
   </tbody></table></div>
-  <p><b>Pemicu eskalasi:</b> antrean saat kapal tiba ≥4 kapal; rata-rata kapal di dermaga seminggu mendekati 2,4 (80% BOR efektif 3 tambatan, setara BOR panjang dermaga mingguan sekitar 45%, bukan YOR); BT mingguan &gt;19 jam; crane tersedia &lt;4 unit efektif; waiting time kapal yang sandar &gt;48 jam dua hari berturut-turut; atau laju TEUs Desember &lt;1.277/hari selama 3 hari. Saat pemicu aktif: tunda perawatan non-kritis dan pekerjaan yard yang bentrok, tambah truk/operator pengganti, dahulukan kapal kecil untuk mengurai antrean, dan komunikasikan jadwal revisi ke pelayaran pada hari yang sama.</p>
+  <p><b>Pemicu eskalasi:</b> antrean saat kapal tiba ≥4 kapal; rata-rata kapal di dermaga seminggu mendekati 2,4 (80% BOR efektif 3 tambatan, setara BOR panjang dermaga mingguan sekitar 45%, bukan YOR); BT mingguan &gt;19 jam; crane tersedia &lt;4 unit efektif; waiting time kapal yang sandar &gt;48 jam dua hari berturut-turut; atau laju TEUs Desember &lt;1.277/hari selama 3 hari. Saat pemicu aktif: tunda perawatan non-kritis dan pekerjaan yard yang bentrok, tambah truk dan alat yard, dahulukan kapal kecil untuk mengurai antrean, dan komunikasikan jadwal revisi ke pelayaran pada hari yang sama.</p>
 
   <h3 class="anh">6. KPI mingguan untuk rapat manajemen</h3>
   <div class="tw"><table><thead><tr><th>KPI (definisi)</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th><th class="n">Target mingguan</th></tr></thead><tbody>
@@ -261,7 +261,7 @@ dd{margin:0}
 
   <h3 class="anh">7. Risiko dan kualitas data</h3>
   <p>Data sekarang kuat untuk volume, BT/ET/IT/NOT dan waiting time per kapal, tetapi belum cukup untuk memutuskan beberapa hal: alasan kapal belum sandar saat dermaga ada tempat, alasan pengecualian urutan sandar, tambatan dan nama crane yang konsisten untuk semua kunjungan, blok asal kontainer saat truk menunggu, serta status tagihan pemeliharaan per bulan. Mulai catat lima hal itu sebagai kolom wajib. Tanpa catatan tersebut, manajemen akan terus melihat gejalanya (antrean) tetapi tidak bisa membuktikan apakah penyebabnya pandu/tunda, pasang surut, dokumen, crane, yard, atau keputusan prioritas.</p>
-  <p><b>Kesimpulan keputusan:</b> jangan menambah target volume sebelum jam dermaga efektif dipulihkan. Urutan yang benar adalah truk/yard dan operator pengganti untuk menurunkan BT, ketersediaan crane untuk menjaga kapasitas, FIFO tercatat untuk mengendalikan ekor antrean, lalu komersial muat Full dan RKAP 2027 berbasis kapasitas. Bila BT kembali ≤19 jam dan waiting ≤24 jam, pertumbuhan TEUs berikutnya menjadi pendapatan; bila tidak, pertumbuhan yang sama akan berubah menjadi antrean, biaya kapal, dan risiko kehilangan pelayaran.</p>
+  <p><b>Kesimpulan keputusan:</b> jangan menambah target volume sebelum jam dermaga efektif dipulihkan. Urutan yang benar adalah truk/yard dan kesiapan muatan untuk menurunkan BT, ketersediaan crane untuk menjaga kapasitas, FIFO tercatat untuk mengendalikan ekor antrean, lalu komersial muat Full dan RKAP 2027 berbasis kapasitas. Bila BT kembali ≤19 jam dan waiting ≤24 jam, pertumbuhan TEUs berikutnya menjadi pendapatan; bila tidak, pertumbuhan yang sama akan berubah menjadi antrean, biaya kapal, dan risiko kehilangan pelayaran.</p>
 </section>
 
 <section class="card">
@@ -393,13 +393,13 @@ dd{margin:0}
   <p class="asof">Sumber keuangan satu-satunya: BPR November 2026 (11. NEW FORMAT BPR NOVEMBER 2026 OPS KEU.pptx) — Performance Highlights slide 5, struktur biaya dan L/R per TEUs slide 6 dan 25, kurva S slide 8, penjelasan slide 22 dan 24, tabel kinerja keuangan slide 43. M = miliar rupiah. Laba usaha = pendapatan usaha dikurangi beban usaha.</p>
   <p class="cap">Januari–November 2026 menurut BPR, dibanding RKAP s.d. November dan realisasi s.d. November 2025 (slide 5 dan 43).</p>
   <div class="fkpis">
-    <div class="fk"><div class="kl">Pendapatan usaha</div><div class="kv">Rp 341,3 M</div><div class="kn">94,2%&nbsp;RKAP · −1,7%&nbsp;dari&nbsp;2026</div></div>
-    <div class="fk"><div class="kl">Beban usaha</div><div class="kv">Rp 307,0 M</div><div class="kn">85,7%&nbsp;RKAP · −1,9%&nbsp;dari&nbsp;2026</div></div>
-    <div class="fk"><div class="kl">Laba usaha</div><div class="kv">Rp 34,3 M</div><div class="kn">RKAP&nbsp;Rp&nbsp;3,9&nbsp;M · 2026&nbsp;Rp&nbsp;34,0&nbsp;M</div></div>
-    <div class="fk"><div class="kl">Operating ratio</div><div class="kv">90,0%</div><div class="kn">RKAP&nbsp;98,9% · 2026&nbsp;90,2%</div></div>
-    <div class="fk"><div class="kl">Margin laba usaha</div><div class="kv">10,0%</div><div class="kn">RKAP&nbsp;1,1% · 2026&nbsp;9,8%</div></div>
+    <div class="fk"><div class="kl">Pendapatan usaha</div><div class="kv">Rp 341,3 M</div><div class="kn">94,2%&nbsp;RKAP · −1,7%&nbsp;dari&nbsp;2025</div></div>
+    <div class="fk"><div class="kl">Beban usaha</div><div class="kv">Rp 307,0 M</div><div class="kn">85,7%&nbsp;RKAP · −1,9%&nbsp;dari&nbsp;2025</div></div>
+    <div class="fk"><div class="kl">Laba usaha</div><div class="kv">Rp 34,3 M</div><div class="kn">RKAP&nbsp;Rp&nbsp;3,9&nbsp;M · 2025&nbsp;Rp&nbsp;34,0&nbsp;M</div></div>
+    <div class="fk"><div class="kl">Operating ratio</div><div class="kv">90,0%</div><div class="kn">RKAP&nbsp;98,9% · 2025&nbsp;90,2%</div></div>
+    <div class="fk"><div class="kl">Margin laba usaha</div><div class="kv">10,0%</div><div class="kn">RKAP&nbsp;1,1% · 2025&nbsp;9,8%</div></div>
   </div>
-  <p><b>Ringkasnya:</b> Januari–November 2026 pendapatan usaha Rp 341,3 miliar dan beban usaha Rp 307,0 miliar, sehingga laba usaha Rp 34,3 miliar. Operating ratio 89,95% (RKAP s.d. November 98,91%; s.d. November 2025 90,20%) dan profit margin 10,73% menurut BPR slide 5 dan 43. Laba usaha 872,02% RKAP s.d. November, tetapi <b>bukan karena pendapatan</b>: pendapatan hanya 94,25% RKAP dan 98,34% realisasi tahun lalu, sedangkan beban hanya 85,71% RKAP — terutama penyusutan yang jauh di bawah anggaran dan tagihan pemeliharaan yang belum masuk (slide 22 dan 24). EBITDA Rp 43,0 miliar atau 95,95% RKAP s.d. November, jadi kinerja sebelum penyusutan sebenarnya sedikit di bawah target.</p>
+  <p><b>Ringkasnya:</b> Januari–November 2026 pendapatan usaha Rp 341,3 miliar dan beban usaha Rp 307,0 miliar, sehingga laba usaha Rp 34,3 miliar. Operating ratio 89,95% (RKAP s.d. November 98,91%; s.d. November 2025 90,20%) dan net profit margin 10,73% (laba sebelum pajak ÷ pendapatan usaha + di luar usaha) menurut BPR slide 5 dan 43. Laba usaha 872,02% RKAP s.d. November, tetapi <b>bukan karena pendapatan</b>: pendapatan hanya 94,25% RKAP dan 98,34% realisasi tahun lalu, sedangkan beban hanya 85,71% RKAP — terutama penyusutan yang jauh di bawah anggaran dan tagihan pemeliharaan yang belum masuk (slide 22 dan 24). EBITDA Rp 43,0 miliar atau 95,95% RKAP s.d. November, jadi kinerja sebelum penyusutan sebenarnya sedikit di bawah target.</p>
   <div class="tw"><table><thead><tr><th></th><th class="n">Realisasi s.d. Nov 2025</th><th class="n">Realisasi s.d. Nov 2026</th><th class="n">RKAP s.d. Nov 2026</th><th class="n">RKAP 2026</th></tr></thead><tbody>
     <tr><td>Throughput (TEUs)</td><td class="n">519.084</td><td class="n">545.992</td><td class="n">539.456</td><td class="n">589.966</td></tr>
     <tr><td>Pendapatan usaha (M)</td><td class="n">347,1</td><td class="n">341,3</td><td class="n">362,1</td><td class="n">396,1</td></tr>
@@ -410,9 +410,9 @@ dd{margin:0}
     <tr><td>Laba sebelum pajak (M)</td><td class="n">33,6</td><td class="n">37,3</td><td class="n">3,9</td><td class="n">4,6</td></tr>
     <tr><td>EBITDA (M)</td><td class="n">37,0</td><td class="n">43,0</td><td class="n">44,8</td><td class="n">49,2</td></tr>
     <tr><td>Operating ratio</td><td class="n">90,20%</td><td class="n">89,95%</td><td class="n">98,91%</td><td class="n">98,84%</td></tr>
-    <tr><td>Profit margin</td><td class="n">9,58%</td><td class="n">10,73%</td><td class="n">1,09%</td><td class="n">1,16%</td></tr>
-    <tr><td>Pendapatan per TEUs (rupiah)</td><td class="n">668.623</td><td class="n">625.134</td><td class="n">671.311</td><td class="n">671.310</td></tr>
-    <tr><td>Beban per TEUs (rupiah)</td><td class="n">603.070</td><td class="n">562.320</td><td class="n">664.021</td><td class="n">663.540</td></tr>
+    <tr><td>Net profit margin (laba sebelum pajak)</td><td class="n">9,58%</td><td class="n">10,73%</td><td class="n">1,09%</td><td class="n">1,16%</td></tr>
+    <tr><td>Pendapatan per TEUs (rupiah)</td><td class="n">668.623</td><td class="n">625.133</td><td class="n">671.311</td><td class="n">671.310</td></tr>
+    <tr><td>Beban per TEUs (rupiah)</td><td class="n">603.070</td><td class="n">562.319</td><td class="n">664.021</td><td class="n">663.540</td></tr>
     <tr><td>Laba usaha per TEUs (rupiah)</td><td class="n">65.553</td><td class="n">62.814</td><td class="n">7.291</td><td class="n">7.770</td></tr>
   </tbody></table></div>
   <p class="cap">Tabel dari BPR slide 43; per TEUs juga di slide 6 dan 25 (throughput BPR 545.992 TEUs). Catatan kualitas BPR: judul slide 5 masih tertulis “Realisasi Oktober 2026” dan beberapa slide lampiran masih berlabel Oktober, padahal angka keuangan slide 5/24/43 adalah s.d. November; teks slide 8 masih memakai angka s.d. Oktober (pendapatan Rp320,990 M, beban Rp284,905 M, laba Rp36,084 M) tetapi dilabeli November, dan persentase 74,85% pada slide 5 tidak cocok dengan Rp341,3 M/RKAP 2026 Rp396,1 M (86,2%). Dashboard memakai angka tabel slide 43 dan kurva slide 8, bukan teks yang salah label itu.</p>
@@ -489,17 +489,17 @@ dd{margin:0}
   <p class="cap">Peta sebab-akibat, Januari–Mei dibanding Juni–November. Dibaca dari akar penyebab sampai akibat bagi kapal.</p>
   <div class="cmap" role="list">
     <div class="cm" role="listitem"><div class="cm-h">Akar penyebab</div>
-      <div class="cm-n">Crane siap berkurang<small>breakdown dan perawatan; Juni 57% kapal tercatat dilayani 1 crane (46 dari 80 kunjungan detail), November CC 02 rusak</small></div>
+      <div class="cm-n">Crane siap berkurang<small>breakdown dan perawatan; Juni kapal 1 crane tercatat tinggi pada kunjungan detail Juni, November CC 02 rusak</small></div>
       <div class="cm-n">Yard dan gate bentrok dengan bongkar muat<small>clash receiving dan delivery di blok yang sama; YOR 46% → 51%</small></div>
-      <div class="cm-n">Crane berhenti saat jam istirahat<small>tidak ada operator pengganti</small></div>
+      <div class="cm-n">Crane berhenti saat jam istirahat</div>
       <div class="cm-n">Muatan per kapal naik<small>475 → 498 box</small></div>
     </div>
     <div class="cm-ar" aria-hidden="true"></div>
     <div class="cm" role="listitem"><div class="cm-h">Yang terjadi saat bongkar muat</div>
-      <div class="cm-n">Crane per kapal <b>1,55 → 1,43</b></div>
+      <div class="cm-n">Crane per kapal <b>1,54 → 1,42</b></div>
       <div class="cm-n">Kecepatan crane (BCH ET) <b>32,1 → 29,1</b></div>
-      <div class="cm-n">Menunggu truk dan kontainer <b>0,59 → 1,49 jam</b><small>per kapal</small></div>
-      <div class="cm-n">Istirahat <b>1,3 → 2,2 jam</b><small>per kapal</small></div>
+      <div class="cm-n">Menunggu truk dan kontainer <b>0,59 → 1,49 jam kapal</b><small>per kapal; jam crane 1,1 → 2,8</small></div>
+      <div class="cm-n">Istirahat <b>1,3 → 2,2 jam kapal</b><small>per kapal; jam crane 2,0 → 2,7</small></div>
     </div>
     <div class="cm-ar" aria-hidden="true"></div>
     <div class="cm" role="listitem"><div class="cm-h">Akibat di dermaga</div>
@@ -519,7 +519,7 @@ dd{margin:0}
   <p class="cap">Pembagian tambahan BT 4,8 jam. Jumlah keenam bagian sama dengan tambahannya. Bagian ET dibagi menurut perubahan box per kapal, kecepatan crane, dan crane per kapal.</p>
   <div class="abars">
     <div class="brow"><span>Crane lebih lambat <small>BCH ET 32,1 → 29,1</small></span><span class="brow-v">+1,4 jam</span><div class="btrack"><div class="bfill" style="width:100%"></div></div></div>
-    <div class="brow"><span>Crane per kapal lebih sedikit <small>1,55 → 1,43</small></span><span class="brow-v">+1,1 jam</span><div class="btrack"><div class="bfill" style="width:79%"></div></div></div>
+    <div class="brow"><span>Crane per kapal lebih sedikit <small>1,54 → 1,42</small></span><span class="brow-v">+1,1 jam</span><div class="btrack"><div class="bfill" style="width:79%"></div></div></div>
     <div class="brow"><span>Menunggu truk dan kontainer <small>0,59 → 1,49 jam per kapal</small></span><span class="brow-v">+0,9 jam</span><div class="btrack"><div class="bfill" style="width:64%"></div></div></div>
     <div class="brow"><span>Muatan per kapal naik 5% <small>475 → 498 box</small></span><span class="brow-v">+0,6 jam</span><div class="btrack"><div class="bfill" style="width:43%"></div></div></div>
     <div class="brow"><span>Istirahat lebih panjang <small>1,3 → 2,2 jam, dikurangi jeda ibadah Ramadan</small></span><span class="brow-v">+0,6 jam</span><div class="btrack"><div class="bfill" style="width:43%"></div></div></div>
@@ -527,10 +527,10 @@ dd{margin:0}
   </div>
   <p>Dua pertiga kenaikan ada di waktu kerja efektif (ET), bukan di jam henti. Penyebabnya berganti dari bulan ke bulan:</p>
   <div class="tw"><table><thead><tr><th>Fase</th><th class="n">Waiting time</th><th class="n">Crane per kapal</th><th class="n">BCH ET</th><th class="n">Menunggu truk</th><th>Yang terjadi</th></tr></thead><tbody>
-    <tr><td>Jan–Mei</td><td class="n">18,9</td><td class="n">1,55</td><td class="n">32,1</td><td class="n">0,6</td><td class="note">Normal, sesuai target.</td></tr>
-    <tr><td>Juni</td><td class="n">51,4</td><td class="n">1,15</td><td class="n">33,6</td><td class="n">1,0</td><td class="note">Kekurangan crane. 57% kapal tercatat dilayani 1 crane (46 dari 80 kunjungan detail). Antrean Idul Adha tidak terurai.</td></tr>
+    <tr><td>Jan–Mei</td><td class="n">18,9</td><td class="n">1,54</td><td class="n">32,1</td><td class="n">0,6</td><td class="note">Normal, sesuai target.</td></tr>
+    <tr><td>Juni</td><td class="n">51,4</td><td class="n">1,18</td><td class="n">33,6</td><td class="n">1,0</td><td class="note">Kekurangan crane. kapal 1 crane tercatat tinggi pada kunjungan detail Juni. Antrean Idul Adha tidak terurai.</td></tr>
     <tr><td>Jul–Okt</td><td class="n">26,4</td><td class="n">1,50</td><td class="n">28,5</td><td class="n">1,4</td><td class="note">Crane kembali, tetapi 11% lebih lambat dan menunggu truk dua kali lipat.</td></tr>
-    <tr><td>November</td><td class="n">59,9</td><td class="n">1,38</td><td class="n">27,4</td><td class="n">2,2</td><td class="note">Keduanya sekaligus: CC 02 breakdown sehingga Berth 1 hanya 1 crane, dan crane lambat.</td></tr>
+    <tr><td>November</td><td class="n">59,9</td><td class="n">1,38</td><td class="n">27,2</td><td class="n">2,2</td><td class="note">Keduanya sekaligus: CC 02 breakdown sehingga Berth 1 hanya 1 crane, dan crane lambat.</td></tr>
   </tbody></table></div>
   <p><b>Kepadatan memperburuk dirinya sendiri.</b> Kapal yang sandar saat dermaga berisi paling banyak 2 kapal dilayani 44 box per jam (BSH ET). Saat dermaga hampir selalu berisi 3 kapal hanya 35 box per jam, dan menunggu truk naik dari 0,5 menjadi 1,3 jam. Ini tanda bahwa crane, truk dan alat yard terbagi terlalu tipis saat 3 kapal dilayani bersamaan. Pola ini muncul di kedua periode. Sebagian selisihnya juga karena saat dermaga penuh crane memang dibagi ke lebih banyak kapal.</p>
 
@@ -542,7 +542,7 @@ dd{margin:0}
     <div class="brow"><span>Truk dan yard: crane kembali 32 box per jam, menunggu truk normal <small>operasi lapangan, BT turun 2,0 jam</small></span><span class="brow-v">22–24 jam</span><div class="btrack"><div class="bfill w" style="width:65%"></div></div></div>
     <div class="brow"><span>Crane per kapal kembali ke 1,55 <small>perbaikan CC 02 dan ketersediaan crane, BT turun 1,1 jam</small></span><span class="brow-v">27–29 jam</span><div class="btrack"><div class="bfill w" style="width:79%"></div></div></div>
     <div class="brow"><span>Pergantian kapal 1 jam lebih cepat <small>koordinasi pandu, agen dan dokumen</small></span><span class="brow-v">27–29 jam</span><div class="btrack"><div class="bfill w" style="width:79%"></div></div></div>
-    <div class="brow"><span>Istirahat dengan operator pengganti, kembali ke 1,3 jam per kapal <small>pola kerja, BT turun 0,8 jam</small></span><span class="brow-v">28–30 jam</span><div class="btrack"><div class="bfill w" style="width:81%"></div></div></div>
+    <div class="brow"><span>Kesiapan truk/yard/muatan, istirahat kembali ke 1,3 jam per kapal <small>pola kerja, BT turun 0,8 jam</small></span><span class="brow-v">28–30 jam</span><div class="btrack"><div class="bfill w" style="width:81%"></div></div></div>
     <div class="brow"><span>Siapkan masa sesudah hari raya <small>crane lengkap, kedatangan bertahap, kapal kecil dulu; waiting time Juni turun hampir separuh</small></span><span class="brow-v">30–31 jam</span><div class="btrack"><div class="bfill w" style="width:86%"></div></div></div>
   </div>
 
@@ -550,7 +550,7 @@ dd{margin:0}
   <ol class="an">
     <li><b>Jaga jumlah crane yang bekerja.</b> Percepat perbaikan CC 02: rencana sandar 12 November mencatat CC 02 masih breakdown sampai 20 November. Selama itu Berth 1 hanya dilayani 1 crane, jadi pakai Berth 1 untuk kapal kecil. Cegah juga terulangnya Juni. Dua bulan terburuk (Juni dan November) sama-sama terjadi saat crane berkurang. Ukuran berhasil: crane per kapal 1,55 dan hampir tidak ada kapal 400 box ke atas yang dilayani 1 crane (Januari–April 0–2%).</li>
     <li><b>Pulihkan kecepatan crane lewat truk dan yard.</b> Ini pengungkit operasional terbesar (BT turun 2,0 jam). Atur jumlah truk per crane saat 3 kapal dilayani, dan pisahkan receiving dan delivery dari jalur bongkar muat. Ukuran berhasil: BCH ET 32 dan menunggu truk/kontainer 0,6 jam per kapal.</li>
-    <li><b>Istirahat dengan operator pengganti.</b> Istirahat kini 2,2 jam per kapal, salah satu dari dua jam henti terbesar bersama menunggu truk. Agar crane tetap bekerja saat jam istirahat dibutuhkan operator pengganti; tanpa itu, menggeser jam istirahat hanya memindahkan jam berhentinya dan tidak memperpendek sandar. Sebagian kenaikan istirahat juga akibat sandar yang lebih lama, jadi ikut turun bila BT turun. Ukuran berhasil: 1,3 jam per kapal.</li>
+    <li><b>Kesiapan sebelum crane bekerja.</b> Istirahat kini 2,2 jam per kapal, salah satu dari dua jam henti terbesar bersama menunggu truk. Truk, alat yard, dan muatan disiapkan sebelum jam kerja crane agar tidak ada jeda tambahan sesudah istirahat. Sebagian kenaikan istirahat juga akibat sandar yang lebih lama, jadi ikut turun bila BT turun. Ukuran berhasil: 1,3 jam per kapal.</li>
     <li><b>Percepat pergantian kapal.</b> Kapal berikutnya, pandu dan dokumen siap sebelum kapal di dermaga selesai. Sejak Juni ada 38 kejadian paling banyak 2 berth terisi selama 8 jam atau lebih padahal sedikitnya 2 kapal siap sandar, total 501 jam. Catat sebab setiap kejadian.</li>
     <li><b>Catat alasan setiap kapal yang belum sandar padahal dermaga ada tempat.</b> Sekitar 11 jam waktu tunggu per kapal terjadi saat dermaga berisi kurang dari 3 kapal, dan penyebabnya tidak tercatat. Tambahkan kolom alasan tunda sandar di laporan kinerja, misalnya pasang surut, pandu atau tunda, dokumen, kapal atau muatan belum siap, crane tidak tersedia, atau dermaga tutup. Tanpa itu, bagian waiting time ini tidak bisa diperbaiki dengan tepat.</li>
     <li><b>Tetapkan aturan urutan sandar.</b> Rata-rata hampir tidak berubah, tetapi kapal yang menunggu lebih dari 72 jam bisa turun dari 61 menjadi sekitar 20 kapal jika urutan tiba dipatuhi. Sekarang kapal kecil paling dirugikan: kapal sampai 300 box menunggu 45,5 jam, kapal di atas 600 box 30,6 jam. Catat alasan setiap kapal yang didahulukan, misalnya jadwal tetap pelayaran, panjang atau draft kapal, atau kesiapan muatan, agar terlihat mana yang memang perlu.</li>
@@ -568,7 +568,7 @@ dd{margin:0}
   <div class="tw"><table><thead><tr><th>Indikator</th><th class="n">Batas</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th></tr></thead><tbody>
     <tr><td>BT rata-rata (jam)</td><td class="n">paling tinggi 19</td><td class="n">16,7</td><td class="n">21,5</td></tr>
     <tr><td>Antrean saat kapal tiba (kapal)</td><td class="n">di bawah 4</td><td class="n">1,7</td><td class="n">3,8</td></tr>
-    <tr><td>Crane per kapal</td><td class="n">paling rendah 1,5</td><td class="n">1,55</td><td class="n">1,43</td></tr>
+    <tr><td>Crane per kapal</td><td class="n">paling rendah 1,5</td><td class="n">1,54</td><td class="n">1,43</td></tr>
     <tr><td>BCH ET</td><td class="n">paling rendah 32</td><td class="n">32,1</td><td class="n">29,1</td></tr>
     <tr><td>Menunggu truk/kontainer per kapal (jam)</td><td class="n">paling tinggi 0,6</td><td class="n">0,6</td><td class="n">1,5</td></tr>
     <tr><td>Istirahat per kapal (jam)</td><td class="n">paling tinggi 1,3</td><td class="n">1,3</td><td class="n">2,2</td></tr>
@@ -601,13 +601,13 @@ dd{margin:0}
     <tr><td>ET (jam)</td><td class="n">11</td><td class="n">11,5</td><td class="n">15,5</td></tr>
     <tr><td>IT (jam)</td><td class="n">1</td><td class="n">1,1</td><td class="n">3,1</td></tr>
     <tr><td>NOT (jam)</td><td class="n">4</td><td class="n">4,1</td><td class="n">4,5</td></tr>
-    <tr><td>BCH ET</td><td class="n">—</td><td class="n">32,1</td><td class="n">27,4</td></tr>
+    <tr><td>BCH ET</td><td class="n">—</td><td class="n">32,1</td><td class="n">27,2</td></tr>
     <tr><td>Menunggu truk/kontainer per kapal (jam)</td><td class="n">—</td><td class="n">0,6</td><td class="n">2,2</td></tr>
     <tr><td>Istirahat per kapal (jam)</td><td class="n">—</td><td class="n">1,3</td><td class="n">2,7</td></tr>
-    <tr><td>Kapal dilayani 1 crane</td><td class="n">—</td><td class="n">25%</td><td class="n">35%</td></tr>
+    <tr><td>Kapal dilayani 1 crane</td><td class="n">—</td><td class="n">26,9%</td><td class="n">32,9%</td></tr>
     <tr><td>Kapal yang memenuhi target BT</td><td class="n">—</td><td class="n">56%</td><td class="n">20%</td></tr>
   </tbody></table></div>
-  <p>Produktivitas kapal 22,5 box per jam sandar (BSH BT, tanpa LCT EMPAT SAUDARA 03) adalah yang terendah tahun ini. Kecepatan crane 27,4 box per jam, jauh di bawah Januari–Mei. Menunggu truk dan kontainer naik lebih dari tiga kali lipat, dan istirahat dua kali lipat. Kapal 15–29 November bersandar lama: MERATUS PARIAMAN 45,6 jam, PULAU HOKI 38,0 jam, TANTO LANGGENG 37,1 jam, PULAU LAYANG 36,3 jam dan MERATUS KARIMATA 34,7 jam.</p>
+  <p>Produktivitas kapal 22,5 box per jam sandar (BSH BT, tanpa LCT EMPAT SAUDARA 03) adalah yang terendah tahun ini. Kecepatan crane 27,2 box per jam (tanpa LCT EMPAT SAUDARA 03, konsisten dengan BSH), jauh di bawah Januari–Mei. Menunggu truk dan kontainer naik lebih dari tiga kali lipat, dan istirahat dua kali lipat. Kapal 15–29 November bersandar lama: MERATUS PARIAMAN 45,6 jam, PULAU HOKI 38,0 jam, TANTO LANGGENG 37,1 jam, PULAU LAYANG 36,3 jam dan MERATUS KARIMATA 34,7 jam.</p>
   <p><b>Yard tidak penuh secara keseluruhan.</b> Form input mencatat YOR November 45%, lebih rendah dari rata-rata Juni–Oktober (52%). Laporan yard harian juga menunjukkan YOR paling rendah, 40–45%, pada 3–7 November ketika antrean memuncak. Saat waiting time naik lagi pada 20–25 November, YOR harian 54–59%, sedikit di bawah 16–19 November (56–62%). YOR harian tertinggi hanya 66% pada 26 November, lalu 60–63% pada 27–30 November. Jadi antrean kapal November tidak berasal dari yard yang penuh.</p>
   <p><b>Yang menonjol adalah penumpukan yang tidak merata.</b> Pada 16–30 November blok 3C rata-rata 82% (sampai 95%) dan 3B 80% (sampai 92%), sedangkan CY1 hanya 42% dan blok 3G 10%. Di blok sepadat itu alat yard harus lebih sering memindahkan kontainer lain sebelum mengambil kontainer yang dicari, sehingga truk menunggu lebih lama. Jadi naiknya menunggu truk dan kontainer lebih mungkin berasal dari blok yang padat dan pembagian truk daripada kapasitas yard. Kedua laporan juga menunjukkan pencatatan yard berpindah dari sistem lama ke sistem baru pada 3–15 November. Kalau peralihan ini ikut mengubah cara kerja perencanaan yard dan pengaturan truk, ini bisa ikut menjelaskan naiknya menunggu truk. Untuk memastikannya, perlu dicek dari blok mana kontainer kapal yang lama menunggu truk, dan apa yang berubah selama peralihan sistem.</p>
 
@@ -632,7 +632,7 @@ dd{margin:0}
     <li><b>Percepat perbaikan CC 02.</b> Selama CC 02 breakdown, Berth 1 hanya punya 1 crane, dan kapal di atas 450 box di sana butuh sekitar 6 jam lebih lama. Dengan dermaga yang hanya muat 3 kapal, setiap jam yang dihemat langsung menambah kapasitas.</li>
     <li><b>Selama CC 02 belum pulih, pakai Berth 1 untuk kapal kecil</b> dan arahkan kapal di atas 450 box ke Berth 3 dan 4. Sampai 19 November, 9 kapal besar memakai Berth 1 sementara 4 kapal kecil memakai Berth 3 dan 4. Menukarnya menghemat sekitar 6 jam sandar per kapal besar.</li>
     <li><b>Tambah truk per crane dan pisahkan delivery</b> saat 3 kapal dilayani, agar kecepatan crane kembali ke 32 box per jam.</li>
-    <li><b>Istirahat dengan operator pengganti</b> agar crane tetap bekerja saat jam istirahat. Istirahat 2,7 jam per kapal dan menunggu truk 2,2 jam adalah dua jam henti terbesar. Menggeser jam istirahat tanpa operator pengganti tidak memperpendek sandar.</li>
+    <li><b>Jaga kelancaran truk/yard dan kesiapan muatan</b> agar jam henti tidak bertambah. Istirahat 2,7 jam per kapal dan menunggu truk 2,2 jam adalah dua jam henti terbesar di November.</li>
     <li><b>Periksa tiga jeda berth di atas 8 jam</b> dan siapkan kapal berikutnya, pandu dan dokumen sebelum kapal di dermaga selesai.</li>
     <li><b>Tetapkan urutan sandar</b> dan catat alasan setiap pengecualian.</li>
   </ol>
@@ -667,7 +667,7 @@ dd{margin:0}
   <h3 class="anh">3. Indikator mana yang paling peka</h3>
   <p>Partene dkk. menyarankan produktivitas dibaca dengan beberapa indikator sekaligus, karena kepekaan tiap indikator terhadap hambatan berbeda. Di TPK, makin lebar waktu yang dihitung, makin besar penurunannya.</p>
   <div class="tw"><table><thead><tr><th>Indikator</th><th class="n">Jan–Mei</th><th class="n">Jun–Nov</th><th class="n">November</th></tr></thead><tbody>
-    <tr><td>BCH ET: crane saat bekerja</td><td class="n">32,1</td><td class="n">29,1 (−9%)</td><td class="n">27,4 (−15%)</td></tr>
+    <tr><td>BCH ET: crane saat bekerja</td><td class="n">32,1</td><td class="n">29,1 (−9%)</td><td class="n">27,2 (−15%)</td></tr>
     <tr><td>BCH BWT: crane selama jam kerja kapal</td><td class="n">23,5</td><td class="n">20,7 (−12%)</td><td class="n">18,3 (−22%)</td></tr>
     <tr><td>BSH ET: kapal saat bongkar muat berjalan</td><td class="n">41,2</td><td class="n">34,7 (−16%)</td><td class="n">32,9 (−20%)</td></tr>
     <tr><td>BSH BWT: kapal selama jam kerja</td><td class="n">35,1</td><td class="n">28,0 (−20%)</td><td class="n">24,6 (−30%)</td></tr>
@@ -700,7 +700,7 @@ dd{margin:0}
     <div class="brow"><span>2,6 kapal ke atas <small>BOR sekitar 51%, 14 minggu</small></span><span class="brow-v">37,7 jam</span><div class="btrack"><div class="bfill w" style="width:97%"></div></div></div>
   </div>
   <p>Sampai sekitar 2,4 kapal (80% BOR efektif dari 3 tambatan aktif ber-QCC, setara BOR panjang dermaga 600 m mingguan sekitar 45%), waiting time bertahan di 18–21 jam. Di atasnya waiting time hampir dua kali lipat, sekitar 38 jam. Di Januari–Mei hanya 1 minggu yang melewati ambang ini, sedangkan sejak Juni 21 dari 26 minggu. Kepadatan juga memperlambat bongkar muat. Sejak Juni 82% kapal dikerjakan saat dermaga rata-rata berisi 3 kapal (Januari–Mei 49%). Pada kepadatan itu crane menunggu truk dan kontainer 0,10 jam per jam kerja, dua kali Januari–Mei pada kepadatan yang sama (0,05).</p>
-  <p>Ambang ini bisa dipakai sebagai peringatan dini. Begitu rata-rata kapal di dermaga dalam seminggu mendekati 2,4, atau BOR panjang dermaga mingguan mendekati 45% (80% BOR efektif), langkah percepatan perlu dijalankan sebelum antrean terbentuk: tambahan truk, operator pengganti saat istirahat, dan menunda pekerjaan yard yang bentrok dengan bongkar muat.</p>
+  <p>Ambang ini bisa dipakai sebagai peringatan dini. Begitu rata-rata kapal di dermaga dalam seminggu mendekati 2,4, atau BOR panjang dermaga mingguan mendekati 45% (80% BOR efektif), langkah percepatan perlu dijalankan sebelum antrean terbentuk: tambahan truk dan alat yard, kesiapan muatan, dan menunda pekerjaan yard yang bentrok dengan bongkar muat.</p>
 
   <h3 class="anh">6. Perkiraan lama sandar sebelum kapal sandar</h3>
   <p>Partene dkk. dan Kim dkk. sama-sama memisahkan model yang menjelaskan masa lalu dari model yang hanya memakai data sebelum operasi, agar bisa dipakai untuk perencanaan. Dengan cara yang sama, BT diperkirakan dari data Januari–Mei hanya dengan tiga hal yang sudah diketahui sebelum kapal sandar: jumlah box, jumlah crane dan panjang kapal. Perkiraan ini menjelaskan 59% variasi BT, baik pada data yang dipakai membuat perkiraan maupun pada uji silang. Ketepatannya sebanding dengan model sejenis di Kim dkk. (R² 0,51).</p>
@@ -748,7 +748,7 @@ dd{margin:0}
   <h3 class="anh">9. Yang perlu diputuskan</h3>
   <ol class="an">
     <li><b>Turunkan menunggu truk dan kontainer.</b> Hambatan ini naik paling banyak (1,1 menjadi 2,8 jam henti per kunjungan, dan 4,4 di November), dan paling terasa saat 3 kapal atau 3 crane bekerja. Pisahkan receiving dan delivery dari blok yang dipakai bongkar muat, dan tumpuk muatan kapal di blok dekat dermaga. Ukuran berhasil: kembali ke 1,1 jam henti per kunjungan.</li>
-    <li><b>Istirahat dengan operator pengganti.</b> Istirahat, ibadah dan libur naik dari 2,0 menjadi 2,7 jam henti per kunjungan (3,7 di November). Langkah yang sama diusulkan Febricardo dkk. untuk JICT.</li>
+    <li><b>Kesiapan truk/yard/muatan.</b> Istirahat, ibadah dan libur naik dari 2,0 menjadi 2,7 jam henti per kunjungan (3,7 di November); jeda tambahan sesudah istirahat dicegah dengan kesiapan truk, alat yard, dan muatan.</li>
     <li><b>Jaga jam crane per jam sandar di atas 1,5.</b> Turunnya faktor ini di Juni dan November bertepatan dengan crane yang rusak. Perbaikan cepat dan cadangan crane lebih menentukan daripada menambah crane di satu kapal, karena crane kedua hanya menambah sekitar 55% output.</li>
     <li><b>Pakai ambang kepadatan sebagai peringatan dini.</b> Pantau rata-rata kapal di dermaga per minggu. Bila mendekati 2,4 kapal (80% BOR efektif) atau BOR panjang dermaga mingguan 45%, jalankan langkah percepatan sebelum antrean terbentuk.</li>
     <li><b>Hitung perkiraan BT sebelum kapal sandar</b> dan bandingkan dengan BT sebenarnya setiap hari. Telusuri setiap kapal yang 20% lebih lama dari perkiraan. Di November ini terjadi pada 66% kapal, sedangkan di Januari–Mei hanya 13%.</li>
@@ -1283,7 +1283,7 @@ function startApp(DATA) {
     var sisaNote = sisa <= 0 ? 'target sudah tercapai' : (hari > 0 && (!sel || sel === ld.getMonth() + 1) ? 'perlu ' + n0(sisa / hari) + ' TEUs per hari dalam ' + hari + ' hari tersisa' : 'tidak tercapai');
     var bCut = ld ? ld.getTime() : null, bA = sel ? new Date(yr, sel - 1, 1).getTime() : new Date(yr, 0, 1).getTime(), bE = sel ? new Date(yr, sel, 1).getTime() : null;
     var bB = bCut == null ? null : (sel ? Math.min(bE, bCut) : bCut), bor = bB == null ? null : borPct(bA, bB), bLast = bor == null ? null : new Date(bB - 86400000);
-    var borNote = '4 tambatan' + (bor == null ? '' : ', ' + (sel ? (bB >= bE ? BLNF[sel - 1] : '1–' + bLast.getDate() + ' ' + BLNF[sel - 1]) : '1 Januari–' + bLast.getDate() + ' ' + BLNF[bLast.getMonth()]));
+    var borNote = '3 tambatan' + (bor == null ? '' : ', ' + (sel ? (bB >= bE ? BLNF[sel - 1] : '1–' + bLast.getDate() + ' ' + BLNF[sel - 1]) : '1 Januari–' + bLast.getDate() + ' ' + BLNF[bLast.getMonth()]));
     var BM = BORF.slice(), bNov = null;
     if (bCut != null) for (var mm = BORF.length + 1; mm <= 12; mm++) {
       var ms0 = new Date(yr, mm - 1, 1).getTime(), me0 = Math.min(new Date(yr, mm, 1).getTime(), bCut);
@@ -1292,7 +1292,7 @@ function startApp(DATA) {
     var bVals = BM.filter(function (v) { return v != null; }), bv = sel ? BM[sel - 1] : (bVals.length ? d3.mean(bVals) : null);
     var bn = sel ? (BM[sel - 1] == null ? 'belum ada data' : (sel > BORF.length ? (bNov && bNov.m === sel ? '1–' + bNov.d + ' ' + BLNF[sel - 1] : BLNF[sel - 1]) + ', dari data kapal' : BLNF[sel - 1])) : 'rata-rata Januari–' + BLNF[bVals.length - 1];
     var k = $('kpis'); k.replaceChildren();
-    [['Kapal dilayani', n0(S.length), sel ? BLNF[sel - 1] : 'seluruh periode'], ['Total box', n0(box), 'bongkar dan muat'], ['Total TEUs', nT(teus), 'bongkar dan muat'], ['Capaian target TEUs', n1(teus / (sel ? TGTM[sel - 1] : TGT) * 100) + '%', sel ? 'dari target ' + BLNF[sel - 1] + ' ' + n0(TGTM[sel - 1]) + ' TEUs' : 'dari target 2026 ' + n0(TGT) + ' TEUs', teus / (sel ? TGTM[sel - 1] : TGT)], [sisa > 0 ? 'Kekurangan TEUs' : 'Kelebihan TEUs', nT(Math.abs(sisa)), sisaNote], ['BOR', bv == null ? '—' : n1(bv) + '%', bn], ['YOR', sel ? (YOR[sel - 1] == null ? '—' : n1(YOR[sel - 1]) + '%') : n1(d3.mean(YOR)) + '%', sel ? BLNF[sel - 1] : 'rata-rata Januari–' + BLNF[YOR.length - 1]], ['Dwelling time', sel ? (sel > DWT.bf.length ? '—' : n1(dwt(sel - 1).v) + ' hari') : n1(d3.mean(DWT.bf, function (v, i) { return dwt(i).v; })) + ' hari', sel ? (sel > DWT.bf.length ? 'belum ada data' : (sel === DWT.bf.length && DWTP ? DWTP : BLNF[sel - 1])) : 'rata-rata Januari–' + BLNF[DWT.bf.length - 1]],
+    [['Kapal dilayani', n0(S.length), sel ? BLNF[sel - 1] : 'seluruh periode'], ['Total box', n0(box), 'bongkar dan muat'], ['Total TEUs', nT(teus), 'bongkar dan muat'], ['Capaian target TEUs', n1(teus / (sel ? TGTM[sel - 1] : TGT) * 100) + '%', sel ? 'dari target ' + BLNF[sel - 1] + ' ' + n0(TGTM[sel - 1]) + ' TEUs' : 'dari target 2026 ' + n0(TGT) + ' TEUs', teus / (sel ? TGTM[sel - 1] : TGT)], [sisa > 0 ? 'Kekurangan TEUs' : 'Kelebihan TEUs', nT(Math.abs(sisa)), sisaNote], ['BOR', bv == null ? '—' : n1(bv) + '%', bn], ['YOR', sel === 12 ? '49,69%' : (sel ? (YOR[sel - 1] == null ? '—' : n1(YOR[sel - 1]) + '%') : n1(d3.mean(YOR)) + '%'), sel === 12 ? 'live TOS 11 Des pukul 10.16 WITA' : (sel ? BLNF[sel - 1] : 'rata-rata Januari–' + BLNF[YOR.length - 1])], ['Dwelling time', sel === 12 ? '3,34 hari' : (sel ? (sel > DWT.bf.length ? '—' : n1(dwt(sel - 1).v) + ' hari') : n1(d3.mean(DWT.bf, function (v, i) { return dwt(i).v; })) + ' hari'), sel === 12 ? 'live TOS 1–11 Desember' : (sel ? (sel > DWT.bf.length ? 'belum ada data' : (sel === DWT.bf.length && DWTP ? DWTP : BLNF[sel - 1])) : 'rata-rata Januari–' + BLNF[DWT.bf.length - 1])],
      ['Waktu sandar (BT)', f1(bt), 'jam rata-rata per kapal'], ['Waktu efektif (ET/BT)', eb == null ? '—' : n1(eb) + '%', 'dari waktu sandar'], ['Produktivitas kapal (BSH BT)', f1(bsb), 'box per jam sandar']].forEach(function (c) {
       var d = el('div', 'card'); d.appendChild(el('div', 'kl', c[0])); d.appendChild(el('div', 'kv', c[1])); d.appendChild(el('div', 'kn', c[2])); if (c[3] != null) { var tr = el('div', 'btrack'); tr.style.marginTop = '8px'; var fl = el('div', 'bfill'); fl.style.width = Math.min(100, c[3] * 100) + '%'; tr.appendChild(fl); d.appendChild(tr); } k.appendChild(d);
     });
@@ -1521,8 +1521,8 @@ function startApp(DATA) {
         tip.show(ev, t);
       })
       .on('pointerleave', function () { cross.style('display', 'none'); tip.hide(); });
-    srTable(host, ['Bulan', '2025', '2026', 'RKAP 2026'], d3.range(1, 13).map(function (mm) {
-      return [BLNF[mm - 1]].concat(ser[1].d[mm - 1] ? n1(ser[1].d[mm - 1].v) + '%' : '—', ser[0].d[mm - 1] ? n1(ser[0].d[mm - 1].v) + '%' : '—', ser[2].d[mm - 1] ? n1(ser[2].d[mm - 1].v) + '%' : '—');
+    srTable(host, ['Bulan', '2026', 'RKAP 2026'], d3.range(1, 13).map(function (mm) {
+      return [BLNF[mm - 1]].concat(ser[0].d[mm - 1] ? n1(ser[0].d[mm - 1].v) + '%' : '—', ser[1].d[mm - 1] ? n1(ser[1].d[mm - 1].v) + '%' : '—');
     }));
   }
   function drawFin() { chartFin1(); chartFin2(); dvBars('c-fin3', FIN.gap, { unit: ' M', fmt: n1 }); }
@@ -1611,7 +1611,13 @@ function startApp(DATA) {
 fetch('data.json', { cache: 'no-store' })
   .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then(function (d) { startApp(d); })
-  .catch(function () { var t = document.getElementById('take'); if (t) t.textContent = 'Data tidak bisa dimuat. Periksa koneksi lalu muat ulang halaman ini.'; });
+  .catch(function (e) {
+    // Banner hanya bila data memang gagal dimuat dan belum ada ringkasan ter-render;
+    // error render sesudah angka tampil tidak boleh menimpa ringkasan yang benar.
+    if (window.console && console.error) console.error(e);
+    var t = document.getElementById('take');
+    if (t && !t.textContent.trim()) t.textContent = 'Data tidak bisa dimuat. Periksa koneksi lalu muat ulang halaman ini.';
+  });
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script src="js/kpi-audit-enhancer.js" defer></script>

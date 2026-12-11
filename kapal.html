@@ -209,8 +209,8 @@ dt{font-weight:600;color:var(--fg)}dd{margin:0}
     <dt>BCH ET, BCH BWT, BCH BT</dt><dd>Box per crane per jam efektif, per jam kerja, dan per jam sandar.</dd>
     <dt>BSH ET, BSH BWT, BSH BT</dt><dd>Box per kapal per jam efektif, per jam kerja, dan per jam sandar.</dd>
     <dt>Target</dt><dd>Target RKAP Kinerja 2026 Terminal Petikemas (LTB SPTP TPK Banjarmasin): BT 17 jam, BWT 14, ET 11, IT 1, NOT 4, ET/BT 65%, BCH ET 31, BCH BWT 23, BCH BT 20, BSH ET 40, BSH BWT 33, BSH BT 28.</dd>
-    <dt>CI</dt><dd>Crane intensity: rata-rata jumlah crane yang bekerja di kapal.</dd>
-    <dt>Jam crane</dt><dd>Jam berhenti dijumlahkan untuk setiap crane. Dua crane berhenti bersamaan selama 1 jam dihitung 2 jam crane. Dashboard ringkasan memakai jam kapal, yaitu jam ketika semua crane berhenti bersamaan; karena itu istirahat (biasanya bersamaan) tampak lebih besar di sana, dan menunggu truk (biasanya tidak bersamaan) tampak lebih kecil.</dd>
+    <dt>CI</dt><dd>Crane intensity (kolom CIT rekap): rata-rata jumlah crane yang bekerja di kapal selama jam kerja; berbeda dari CI rekap (CIB) dan dari rasio BSH ET/BCH ET di dashboard.</dd>
+    <dt>Jam crane</dt><dd>Jam berhenti dijumlahkan untuk setiap crane. Dua crane berhenti bersamaan selama 1 jam dihitung 2 jam crane. Bagian jurnal dashboard memakai jam kapal (semua crane berhenti bersamaan), sedangkan ringkasan Desember dan analisis manajemen memakai jam crane seperti halaman ini; keduanya diberi label masing-masing.</dd>
     <dt>Perkiraan dampak</dt><dd>Perkiraan berapa jam sandar bisa dihemat bila hambatan itu tidak terjadi. Jam crane dibagi jumlah crane kapal itu. Untuk crane yang kurang atau lambat, dihitung dari jam efektif (ET). Perkiraan ini kasar dan bisa tumpang tindih antar butir.</dd>
     <dt>Saat tiba</dt><dd>Jumlah kapal yang sedang sandar dan yang sudah antre ketika kapal ini tiba, dihitung dari laporan kinerja seluruh kapal (dashboard ringkasan). Dermaga dianggap penuh bila 3 kapal sandar.</dd>
   </dl>
@@ -411,11 +411,11 @@ fetch('kapal.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 
       if (kap) fix += ' Blok yang sama juga dipakai kapal lain, jadi bagi blok per kapal saat dua kapal bekerja bersamaan.';
       out.push({ j: st.yard.h / nC, t: 'Crane menunggu truk atau kontainer ' + n1(st.yard.h) + ' jam crane (' + st.yard.n + ' kali).' + (tr.length ? ' Catatan terbanyak: ' + tr.map(function (r) { return q(r.t) + ' ' + r.n + ' kali'; }).join(', ') + '.' : ''), f: fix });
     }
-    // 2. istirahat: menggeser jam istirahat tidak memperpendek sandar; yang memperpendek adalah operator pengganti
+    // 2. istirahat: kesiapan truk/yard/muatan mencegah jeda tambahan sesudah istirahat
     var ov = overlapRest(v);
     if (st.rest.h >= 2 || ov >= 0.5) {
       out.push({ j: st.rest.h / nC, t: 'Istirahat ' + n1(st.rest.h) + ' jam crane' + (v.cr.length > 1 ? (ov >= 0.1 ? '; selama ' + n1(ov) + ' jam semua crane berhenti bersamaan sehingga kapal benar-benar diam.' : ', tidak pernah semua crane berhenti bersamaan.') : '.'),
-        f: 'Jam istirahat hanya bisa dikurangi dengan operator pengganti yang menjalankan crane saat operator utama istirahat. Menggeser jam istirahat saja tidak memperpendek sandar, karena setiap crane tetap berhenti selama itu.' });
+        f: 'Jeda tambahan sesudah istirahat dicegah dengan menyiapkan truk, alat yard, dan muatan sebelum crane bekerja lagi.' });
     }
     // 3. alat
     if (st.alat.h >= 0.3) {
@@ -547,7 +547,7 @@ fetch('kapal.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 
       add(rank[0] && rank[0].k === 'yard' ? 'Menunggu truk atau kontainer adalah hambatan terbesar.' : 'Menunggu truk atau kontainer.', 'Crane menunggu truk atau kontainer ' + n1(tot.yard) + ' jam crane di ' + V.length + ' kapal. ' + (tr.length ? 'Catatan terbanyak ' + tr.map(function (r) { return '“' + r.t + '” (' + r.n + ' kali)'; }).join(' dan ') + '. ' : '') + (cy.length ? 'Blok yang paling sering disebut: ' + cy.slice(0, 3).join(', ') + '. ' : '') + (kap.length ? kap.length + ' kapal mencatat bentrok blok dengan kapal lain. ' : '') + 'Solusinya: atur jadwal delivery dan receiving supaya tidak di blok kapal yang sedang bekerja, dan bagi blok per kapal saat dua kapal bekerja bersamaan.');
     }
     var ovs = V.map(function (v) { return overlapRest(v); }), ovT = d3.sum(ovs);
-    if (ovT >= 1 || tot.rest > 0) add('Istirahat.', 'Istirahat seluruhnya ' + n1(tot.rest) + ' jam crane' + (rank[0] && rank[0].k === 'rest' ? ', hambatan terbesar' : '') + '. ' + (ovT >= 1 ? 'Di ' + ovs.filter(function (x) { return x >= 0.5; }).length + ' dari ' + V.length + ' kapal semua crane pernah berhenti istirahat bersamaan, total ' + n1(ovT) + ' jam; selama itu kapal benar-benar diam. ' : '') + 'Jam ini hanya bisa dikurangi dengan operator pengganti yang menjalankan crane saat jam istirahat. Menggeser jam istirahat saja tidak memperpendek sandar, karena setiap crane tetap berhenti selama itu.');
+    if (ovT >= 1 || tot.rest > 0) add('Istirahat.', 'Istirahat seluruhnya ' + n1(tot.rest) + ' jam crane' + (rank[0] && rank[0].k === 'rest' ? ', hambatan terbesar' : '') + '. ' + (ovT >= 1 ? 'Di ' + ovs.filter(function (x) { return x >= 0.5; }).length + ' dari ' + V.length + ' kapal semua crane pernah berhenti istirahat bersamaan, total ' + n1(ovT) + ' jam; selama itu kapal benar-benar diam. ' : '') + 'Jeda tambahan sesudah istirahat dicegah dengan menyiapkan truk, alat yard, dan muatan sebelum crane bekerja lagi.');
     var late = V.filter(function (v) { if (v.cr.length < 2) return false; var s = v.cr.map(function (c) { return tm(c.s); }); return (d3.max(s) - d3.min(s)) / 3600000 >= 1.5; });
     var lateBusy = late.filter(function (v) { var cs = v.cr.slice().sort(function (a, b) { return tm(a.s) - tm(b.s); }); return busyElsewhere(v, cs[cs.length - 1], cs[0]); }).length;
     if (late.length) add('Crane kedua sering terlambat mulai.', late.length + ' dari ' + V.length + ' kapal, terlama ' + late.slice().sort(function (a, b) { var g = function (v) { var s = v.cr.map(function (c) { return tm(c.s); }); return d3.max(s) - d3.min(s); }; return g(b) - g(a); }).slice(0, 4).map(function (v) { var s = v.cr.map(function (c) { return tm(c.s); }); return v.kapal + ' (' + n1((d3.max(s) - d3.min(s)) / 3600000) + ' jam)'; }).join(', ') + '. Selama itu kapal hanya dikerjakan satu crane.' + (lateBusy ? ' Di ' + lateBusy + ' kapal crane keduanya masih bekerja di kapal lain, artinya crane yang siap tidak cukup untuk semua kapal di dermaga; ini masalah ketersediaan crane, bukan jadwal di satu kapal.' : ' Siapkan crane kedua dan operatornya sebelum kapal mulai.'));
