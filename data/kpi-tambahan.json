@@ -48,13 +48,18 @@
  },
  "lastSyncIso": "2026-12-11T00:30:33.000Z",
  "liveBerthStatus": {
-  "asOfIso": "2026-12-11T00:30:33.000Z",
+  "asOfWita": "2026-12-11",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 3,
-  "vesselsBerthedNote": "Nilai snapshot dari pengguna; kapal yang sedang sandar belum ada di rekap kapal selesai, jadi tidak dapat diverifikasi dari data.json.",
+  "vesselsBerthedNote": "Kapal Working 11 Desember 2026 dari TOS; kapal yang sedang sandar belum ada di rekap kapal selesai, jadi tidak dapat diverifikasi dari data.json.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 9,
-  "vesselsWaitingOver72hNote": "Kapal Desember sementara (27 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json."
+  "vesselsWaitingOver72hNote": "Kapal Desember sementara (30 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
+  "vesselsWorking": [
+   "TELUK FLAMINGGO",
+   "MERATUS CIREBON",
+   "FORTUNE"
+  ]
  },
  "liveDwelling": {
   "asOfWita": "2026-12-11 07:58",
@@ -75,20 +80,15 @@
   "totalDays": 3.34
  },
  "liveYor": {
-  "asOfWita": "2026-12-11 07:55",
-  "availableTeu": 5940,
-  "box": 5189,
+  "asOfWita": "2026-12-11 10:16",
+  "availableTeu": 5991,
+  "box": null,
   "capacityTeu": 11907,
-  "densestBlock": {
-   "capacityTeu": 408,
-   "densityPct": 91.91,
-   "name": "2G",
-   "teu": 375
-  },
-  "densityPct": 50.11,
-  "note": "Tanpa BF3 (700 TEU kosong): 53,24%.",
+  "densestBlock": null,
+  "densityPct": 49.69,
+  "note": "Tanpa BF3 (700 TEU kosong): 52,79%. Jumlah box dan blok terpadat snapshot 10.16 belum ada data, tidak diisi dari snapshot sebelumnya.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 5967
+  "teu": 5916
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
@@ -102,15 +102,15 @@
   "notBreakdown": {
    "documentsAndOther": null,
    "hatchCoverAndLashing": 28.98,
-   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 0,52 + Close Hatch 1,52 + Lashing/Unlashing Internal 16,00 dari data.json c[].",
+   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 1,07 + Close Hatch 1,83 + Lashing/Unlashing Internal 26,08 dari data.json c[].",
    "shiftChange": null,
    "weatherRain": 0.08,
-   "weatherRainNote": "Jam crane total Desember: Bad Weather 0,02 dari data.json c[]."
+   "weatherRainNote": "Jam crane total Desember: Bad Weather 0,08 dari data.json c[]."
   },
   "period": "Desember 2026 (sementara, 30 kapal)",
   "postponeTimePt": null,
   "waitingTimeBerth": 56.0,
-  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (56,6 jam).",
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (56,0 jam, 30 kapal).",
   "waitingTimeTideChannel": null
  }
 }
