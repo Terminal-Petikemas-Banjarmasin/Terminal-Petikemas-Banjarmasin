@@ -61,33 +61,33 @@
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-11 20:00",
+  "asOfWita": "2026-12-11 22:05",
   "categories": {
    "bongkarEmptyDays": 2.46,
    "bongkarEmptyN": 58,
    "bongkarFullDays": 3.68,
-   "bongkarFullN": 8700,
-   "muatEmptyDays": 3.01,
-   "muatEmptyN": 5294,
-   "muatFullDays": 2.99,
-   "muatFullN": 2422
+   "bongkarFullN": 8811,
+   "muatEmptyDays": 3.02,
+   "muatEmptyN": 5362,
+   "muatFullDays": 3.0,
+   "muatFullN": 2489
   },
-  "containers": 16474,
+  "containers": 16720,
   "note": "Angka November form input tetap pembanding, tidak diganti.",
   "period": "1–11 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
   "totalDays": 3.36
  },
  "liveYor": {
-  "asOfWita": "2026-12-11 19:56",
-  "availableTeu": 6052,
-  "box": 5071,
+  "asOfWita": "2026-12-11 22:02",
+  "availableTeu": 6185,
+  "box": 4941,
   "capacityTeu": 11907,
-  "densestBlock": "2C 85,00%",
-  "densityPct": 49.17,
-  "note": "Tanpa BF3 (700 TEU kosong): 52,24%. Blok terpadat: 2C 85,00%, 2G 78,68%, 4D 72,00%, 2E 70,83%, 3A 67,10%.",
+  "densestBlock": "2C 91,11%",
+  "densityPct": 48.06,
+  "note": "Tanpa BF3 (700 TEU kosong): 51,06%. Blok terpadat: 2C 91,11%, 2G 77,21%, 4D 70,33%, 2E 68,29%, 4E 67,67%.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 5855
+  "teu": 5722
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
