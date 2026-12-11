@@ -34,11 +34,22 @@
     var ly = kpi.liveYor || {}, ld = kpi.liveDwelling || {}, lc = ld.categories || {};
     if (ly.densityPct != null) {
       set('live-yor-nilai', fmt(ly.densityPct, 2) + '%');
-      set('live-yor-meta', fmt(ly.teu) + ' dari ' + fmt(ly.capacityTeu) + ' TEU terisi · ' + fmt(ly.box) +
-        ' box · tersedia ' + fmt(ly.availableTeu) + ' TEU · blok terpadat ' + ly.densestBlock.name + ' ' +
-        fmt(ly.densestBlock.densityPct, 2) + '% (' + fmt(ly.densestBlock.teu) + '/' + fmt(ly.densestBlock.capacityTeu) +
-        ' TEU). Density resmi TOS termasuk BF3 (700 TEU kosong); tanpa BF3 ' +
-        fmt(ly.teu / (ly.capacityTeu - 700) * 100, 2) + '%.');
+      // Box/blok terpadat bisa null bila snapshot TOS terbaru tidak memuatnya;
+      // jangan tampilkan angka snapshot lama seolah-olah snapshot ini.
+      var yorMeta = fmt(ly.teu) + ' dari ' + fmt(ly.capacityTeu) + ' TEU terisi';
+      if (ly.box != null) yorMeta += ' · ' + fmt(ly.box) + ' box';
+      yorMeta += ' · tersedia ' + fmt(ly.availableTeu) + ' TEU';
+      if (ly.densestBlock && ly.densestBlock.name) {
+        yorMeta += ' · blok terpadat ' + ly.densestBlock.name + ' ' +
+          fmt(ly.densestBlock.densityPct, 2) + '% (' + fmt(ly.densestBlock.teu) + '/' +
+          fmt(ly.densestBlock.capacityTeu) + ' TEU)';
+      }
+      yorMeta += '. Density resmi TOS termasuk BF3 (700 TEU kosong); tanpa BF3 ' +
+        fmt(ly.teu / (ly.capacityTeu - 700) * 100, 2) + '%.';
+      if (ly.box == null || !ly.densestBlock) {
+        yorMeta += ' Jumlah box dan blok terpadat snapshot ini belum ada data.';
+      }
+      set('live-yor-meta', yorMeta);
     }
     if (ld.totalDays != null) {
       if (ld.period) set('live-dwelling-label', 'Dwelling Time · ' + ld.period);
@@ -47,10 +58,20 @@
         fmt(lc.bongkarFullDays, 2) + ' hari · Bongkar Empty ' + fmt(lc.bongkarEmptyDays, 2) +
         ' hari · Muat Full ' + fmt(lc.muatFullDays, 2) + ' hari · Muat Empty ' + fmt(lc.muatEmptyDays, 2) + ' hari.');
     }
-    if (ly.asOfWita) {
-      var p = ly.asOfWita.split(' ');
-      set('live-yor-dwelling-asof', 'Snapshot TOS ' + p[0] + ' pukul ' + p[1].replace(':', '.') +
-        ' WITA · diperbarui tiap 2 jam bersama run laporan kapal. Angka November dari form input di bawah tetap sebagai pembanding, tidak diganti.');
+    if (ly.asOfWita || ld.asOfWita) {
+      // YOR dan dwelling bisa berasal dari snapshot jam berbeda; sebut keduanya.
+      function tglJam(s) {
+        if (!s) return null;
+        var p = s.split(' '), d = p[0].split('-');
+        var bln = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+        return (+d[2]) + ' ' + bln[+d[1] - 1] + ' ' + d[0] +
+          (p[1] ? ' pukul ' + p[1].replace(':', '.') + ' WITA' : '');
+      }
+      var bagian = [];
+      if (ly.asOfWita) bagian.push('YOR ' + tglJam(ly.asOfWita));
+      if (ld.asOfWita) bagian.push('dwelling ' + (ld.period ? ld.period + ' ' : '') + tglJam(ld.asOfWita));
+      set('live-yor-dwelling-asof', 'Snapshot TOS: ' + bagian.join(' · ') +
+        '. Angka November dari form input di bawah tetap sebagai pembanding, tidak diganti.');
     }
 
     // Kartu 1: antrean labuh (real-time belum tersinkron; jangan dikarang).
@@ -61,8 +82,15 @@
       set('kpi-antrean-nilai', fmt(live.vesselsWaitingAnchorage) + ' kapal');
     }
     var over72 = dec.filter(function (r) { return (r.wt || 0) > 72; }).length;
-    set('kpi-antrean-meta', 'Pemicu eskalasi ≥' + (live.escalationTriggerAnchorage || 4) +
-      ' kapal di labuh · Desember sementara: ' + over72 + ' kapal selesai menunggu >72 jam');
+    var antreanMeta = 'Pemicu eskalasi ≥' + (live.escalationTriggerAnchorage || 4) +
+      ' kapal di labuh · Desember sementara: ' + over72 + ' kapal selesai menunggu >72 jam';
+    if (live.vesselsWorking && live.vesselsWorking.length) {
+      var tglW = live.asOfWita ? live.asOfWita.split(' ')[0].split('-') : null;
+      var blnW = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      antreanMeta += ' · Kapal Working' + (tglW ? ' ' + (+tglW[2]) + ' ' + blnW[+tglW[1] - 1] : '') +
+        ': ' + live.vesselsWorking.join(', ');
+    }
+    set('kpi-antrean-meta', antreanMeta);
 
     // Kartu 2: intensitas crane Desember = rata-rata sederhana BSH ET / BCH ET.
     var bch = mean(dec.map(function (r) { return r.bch; }));
@@ -98,7 +126,7 @@
 
     // Kartu 5 & 6: keuangan BPR saja, dihitung dari nilai eksak.
     var fin = kpi.financialQualityJanNov || {};
-    var teu = fin.officialTeusYtd;
+    var teu = (fin.officialTeusJanNov != null ? fin.officialTeusJanNov : fin.officialTeusYtd);
     if (teu) {
       set('kpi-revteu-nilai', 'Rp ' + fmt(fin.operatingRevenueRp / teu));
       set('kpi-revteu-meta', 'Petikemas Rp ' + fmt(fin.containerRevenueRp / teu) +
