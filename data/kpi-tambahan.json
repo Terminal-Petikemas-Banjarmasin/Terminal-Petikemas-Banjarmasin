@@ -48,47 +48,46 @@
  },
  "lastSyncIso": "2026-12-11T06:09:27.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-11",
+  "asOfWita": "2026-12-11 15:55",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 3,
+  "vesselsBerthed": 2,
   "vesselsBerthedNote": "Kapal Working 11 Desember 2026 dari TOS; kapal yang sedang sandar belum ada di rekap kapal selesai, jadi tidak dapat diverifikasi dari data.json.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 10,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (31 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "TELUK FLAMINGGO",
    "MERATUS CIREBON",
    "FORTUNE"
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-11 13:59",
+  "asOfWita": "2026-12-11 15:57",
   "categories": {
    "bongkarEmptyDays": 2.34,
    "bongkarEmptyN": 57,
    "bongkarFullDays": 3.67,
-   "bongkarFullN": 8405,
-   "muatEmptyDays": 3.01,
-   "muatEmptyN": 5194,
-   "muatFullDays": 2.99,
-   "muatFullN": 2322
+   "bongkarFullN": 8553,
+   "muatEmptyDays": 3.02,
+   "muatEmptyN": 5258,
+   "muatFullDays": 2.98,
+   "muatFullN": 2325
   },
-  "containers": 15978,
+  "containers": 16193,
   "note": "Angka November form input tetap pembanding, tidak diganti.",
   "period": "1–11 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-  "totalDays": 3.35
+  "totalDays": 3.36
  },
  "liveYor": {
-  "asOfWita": "2026-12-11 13:56",
-  "availableTeu": 5955,
-  "box": 5171,
+  "asOfWita": "2026-12-11 15:55",
+  "availableTeu": 5930,
+  "box": 5196,
   "capacityTeu": 11907,
-  "densestBlock": "2G 85,78%",
-  "densityPct": 49.99,
-  "note": "Tanpa BF3 (700 TEU kosong): 53,11%. Blok terpadat: 2G 85,78%, 3A 77,88%, 2E 73,61%, 4D 68,33%, 3C 67,10%.",
+  "densestBlock": "2G 82,35%",
+  "densityPct": 50.2,
+  "note": "Tanpa BF3 (700 TEU kosong): 53,33%. Blok terpadat: 2G 82,35%, 2E 72,92%, 2C 72,50%, 3A 72,49%, 4D 70,33%.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 5952
+  "teu": 5977
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
