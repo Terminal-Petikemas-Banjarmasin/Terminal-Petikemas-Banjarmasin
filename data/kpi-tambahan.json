@@ -34,7 +34,6 @@
   "containerRevenueRp": 301248000000,
   "depreciationActualRp": 8674000000,
   "depreciationRkapRp": 40897000000,
-  "officialTeusYtd": 545992.5,
   "operatingExpenseRp": 307022000000,
   "operatingRevenueRp": 341318000000,
   "reportedOperatingProfitRp": 34296000000,
@@ -44,7 +43,8 @@
    "other": null,
    "ptBima": null,
    "ptLegi": null
-  }
+  },
+  "officialTeusJanNov": 545992.5
  },
  "lastSyncIso": "2026-12-11T00:30:33.000Z",
  "liveBerthStatus": {
