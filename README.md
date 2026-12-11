@@ -7,6 +7,7 @@ Dashboard kinerja kunjungan kapal 2026, berdasarkan dashboard buatan Claude dan 
 - `analisis-manajemen.html`: analisis komprehensif & acuan keputusan manajemen (Januari–November + Desember sementara) dengan lampiran audit angka
 - `kapal.html` + `kapal.json`: detail kinerja per kapal Januari–Desember sementara (30 kapal Desember dari folder kapal Drive; gate receiving/delivery masih November)
 - `simulasi.html`: simulasi jumlah kapal pelayaran dengan skenario Desember sementara
+- `direksi.html`: ringkasan satu layar untuk manajemen/direksi (angka kapal Desember dihitung ulang sinkron; YOR/dwelling/kapal Working snapshot TOS manual)
 - `perbarui.html`: menyiapkan `data.json` baru dari file Excel kinerja
 - `data/kpi-tambahan.json` + `js/kpi-audit-enhancer.js`: indikator bottleneck & kualitas laba (WITA), dihitung ulang dari data.json
 - `manifest.webmanifest`, `sw.js`, `icons/`: PWA, bisa dipasang di layar utama
