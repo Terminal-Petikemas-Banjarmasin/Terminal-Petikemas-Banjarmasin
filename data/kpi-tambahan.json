@@ -46,17 +46,18 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-12T13:37:55.000Z",
+ "lastSyncIso": "2026-12-12T21:36:39.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-12 21:19",
+  "asOfWita": "2026-12-13 05:17",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 1,
-  "vesselsBerthedNote": "Kapal Working 12 Desember 2026 pukul 21.19 WITA dari TOS cloud: TELUK BERAU B3 ETD 22.16 WITA; INTAN DAYA 4 berangkat ATD 16.54 dan TANTO KAWAN ATD 19.02 WITA, keduanya sudah masuk rekap 35 kapal.",
+  "vesselsBerthed": 2,
+  "vesselsBerthedNote": "Kapal Working 13 Desember 2026 pukul 05.17 WITA dari TOS cloud: ICON GALATIA V B1 ETD 13 Des 23.01 WITA, MERATUS CILEGON B3 ETD 13 Des 17.37 WITA. TELUK BERAU berangkat ATD 13 Des 05.20 WITA dan sudah diproses sebagai kapal ke-36 rekap Desember.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 10,
-  "vesselsWaitingOver72hNote": "Kapal Desember sementara (35 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
+  "vesselsWaitingOver72hNote": "Kapal Desember sementara (36 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "TELUK BERAU"
+   "ICON GALATIA V",
+   "MERATUS CILEGON"
   ]
  },
  "liveDwelling": {
@@ -78,15 +79,15 @@
   "totalDays": 3.39
  },
  "liveYor": {
-  "asOfWita": "2026-12-12 21:23",
-  "availableTeu": 5688,
-  "box": 5302,
+  "asOfWita": "2026-12-13 05:21",
+  "availableTeu": 5194,
+  "box": 5654,
   "capacityTeu": 11907,
-  "densestBlock": "2G 82,35% (336/408 TEU)",
-  "densityPct": 52.23,
-  "note": "Terisi 6.219 dari 11.907 TEU, 5.302 box, tersedia 5.688 TEU (snapshot TOS cloud 21.23 WITA). Blok terpadat: 2G 82,35%, 2E 77,78%, 4D 77%, 4B 74,33%, 3B 73,61%.",
+  "densestBlock": "3B 95,17% (512/538 TEU)",
+  "densityPct": 56.38,
+  "note": "Terisi 6.713 dari 11.907 TEU, 5.654 box, tersedia 5.194 TEU (snapshot TOS cloud 13 Des 05.21 WITA). Blok terpadat: 3B 95,17%, 3C 94,61%, 2F 90,44%, 2G 83,58%, 2E 83,56%.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6219
+  "teu": 6713
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
@@ -99,16 +100,16 @@
   "approachTimeAt": null,
   "notBreakdown": {
    "documentsAndOther": null,
-   "hatchCoverAndLashing": 32.98,
-   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 1,22 + Close Hatch 1,83 + Lashing/Unlashing Internal 29,93 dari data.json c[].",
+   "hatchCoverAndLashing": 33.82,
+   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 1,22 + Close Hatch 1,83 + Lashing/Unlashing Internal 30,77 dari data.json c[].",
    "shiftChange": null,
    "weatherRain": 0.08,
    "weatherRainNote": "Jam crane total Desember: Bad Weather 0,08 dari data.json c[]."
   },
-  "period": "Desember 2026 (sementara, 35 kapal)",
+  "period": "Desember 2026 (sementara, 36 kapal)",
   "postponeTimePt": null,
-  "waitingTimeBerth": 54.0,
-  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (54,0 jam, 35 kapal).",
+  "waitingTimeBerth": 52.6,
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (52,6 jam, 36 kapal).",
   "waitingTimeTideChannel": null
  }
 }
