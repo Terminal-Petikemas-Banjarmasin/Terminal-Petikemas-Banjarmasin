@@ -79,15 +79,15 @@
   "totalDays": 3.39
  },
  "liveYor": {
-  "asOfWita": "2026-12-12 14:37",
-  "availableTeu": 5681,
+  "asOfWita": "2026-12-12 16:58",
+  "availableTeu": 5571,
   "box": null,
   "capacityTeu": 11907,
   "densestBlock": null,
-  "densityPct": 52.29,
-  "note": "Terisi 6.226 dari 11.907 TEU (snapshot TOS lewat Chrome laptop 14.37 WITA). Blok terpadat snapshot ini tidak terbaca; angka blok sebelumnya tidak ditampilkan sebagai angka 14.37.",
+  "densityPct": 53.21,
+  "note": "Terisi 6.336 dari 11.907 TEU (snapshot TOS lewat Chrome laptop 16.58 WITA). Blok terpadat snapshot ini tidak terbaca; angka blok sebelumnya tidak ditampilkan sebagai angka 16.58.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6226
+  "teu": 6336
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
