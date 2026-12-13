@@ -48,10 +48,10 @@
  },
  "lastSyncIso": "2026-12-13T01:23:17.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-13 09:15",
+  "asOfWita": "2026-12-13 13:15",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 2,
-  "vesselsBerthedNote": "Kapal Working 13 Desember 2026 pukul 09.15 WITA dari TOS cloud: ICON GALATIA V B1 ETD 13 Des 23.01 WITA, MERATUS CILEGON B3 ETD 13 Des 17.37 WITA. TELUK BERAU berangkat ATD 13 Des 05.43 WITA (koreksi TOS dari 05.20) dan sudah diproses sebagai kapal ke-36 rekap Desember.",
+  "vesselsBerthedNote": "Kapal Working 13 Desember 2026 pukul 13.15 WITA dari TOS cloud: ICON GALATIA V B1 ETD 13 Des 23.01 WITA, MERATUS CILEGON B3 ETD 13 Des 17.37 WITA. Tidak ada kapal departed baru sesudah TELUK BERAU (ATD 13 Des 05.43 WITA, kapal ke-36 rekap Desember).",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 10,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (36 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
@@ -79,15 +79,15 @@
   "totalDays": 3.39
  },
  "liveYor": {
-  "asOfWita": "2026-12-13 09:16",
-  "availableTeu": 5179,
-  "box": 5647,
+  "asOfWita": "2026-12-13 13:16",
+  "availableTeu": 5046,
+  "box": 5735,
   "capacityTeu": 11907,
-  "densestBlock": "3B 95,17% (512/538 TEU)",
-  "densityPct": 56.5,
-  "note": "Terisi 6.728 dari 11.907 TEU, 5.647 box, tersedia 5.179 TEU (snapshot TOS cloud 13 Des 09.16 WITA). Blok terpadat: 3B 95,17%, 3C 94,61%, 2F 90,44%, 2G 87,75%, 3A 85,32%.",
+  "densestBlock": "3C 98,88% (532/538 TEU)",
+  "densityPct": 57.62,
+  "note": "Terisi 6.861 dari 11.907 TEU, 5.735 box, tersedia 5.046 TEU (snapshot TOS cloud 13 Des 13.16 WITA). Blok terpadat: 3C 98,88%, 3B 94,80%, 2G 91,18%, 2F 90,67%, 3A 90,52%.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6728
+  "teu": 6861
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
