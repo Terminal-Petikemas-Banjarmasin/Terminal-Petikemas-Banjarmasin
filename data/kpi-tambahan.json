@@ -48,45 +48,46 @@
  },
  "lastSyncIso": "2026-12-13T17:36:00.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-14 01:16",
+  "asOfWita": "2026-12-14 05:16",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 1,
-  "vesselsBerthedNote": "Kapal Working 14 Desember 2026 pukul 01.16 WITA dari TOS cloud: VERTIKAL B3 ATB 13 Des 20.15 WITA, ETD 14 Des 20.00 WITA (GBP TOS 36,230). LUMOSO SELAMAT B4 status Ready, ETB 14 Des 02.00 WITA, ETD 14 Des 21.00 WITA. ICON NEHEMIA ATD 13 Des 22.55 WITA dan ICON GALATIA V ATD 14 Des 00.33 WITA sudah berangkat dan masuk rekap Desember sebagai kapal ke-38 dan ke-39.",
+  "vesselsBerthed": 2,
+  "vesselsBerthedNote": "Kapal Working 14 Desember 2026 pukul 05.16 WITA dari TOS cloud: VERTIKAL 26/2026 B3 ATB 13 Des 20.15 WITA, ETD 14 Des 20.00 WITA; LUMOSO SELAMAT 514 B3 ATB 14 Des 01.55 WITA, ETD 14 Des 21.00 WITA. Tidak ada kapal departed baru sesudah ICON GALATIA V (kapal ke-39 rekap Desember).",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 10,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (39 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "VERTIKAL"
+   "VERTIKAL",
+   "LUMOSO SELAMAT"
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-14 01:24",
+  "asOfWita": "2026-12-14 05:19",
   "categories": {
    "bongkarEmptyDays": 2.46,
    "bongkarEmptyN": 58,
    "bongkarFullDays": 3.6,
-   "bongkarFullN": 9343,
+   "bongkarFullN": 9345,
    "muatEmptyDays": 3.13,
-   "muatEmptyN": 6797,
-   "muatFullDays": 2.91,
-   "muatFullN": 2828
+   "muatEmptyN": 6805,
+   "muatFullDays": 2.9,
+   "muatFullN": 2850
   },
-  "containers": 19026,
+  "containers": 19058,
   "note": "Angka November form input tetap pembanding, tidak diganti.",
   "period": "1–14 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-  "totalDays": 3.33
+  "totalDays": 3.32
  },
  "liveYor": {
-  "asOfWita": "2026-12-14 01:22",
-  "availableTeu": 5226,
-  "box": 5651,
+  "asOfWita": "2026-12-14 05:17",
+  "availableTeu": 4934,
+  "box": 5886,
   "capacityTeu": 11907,
   "densestBlock": "3B 100% (538/538 TEU)",
-  "densityPct": 56.11,
-  "note": "Terisi 6.681 dari 11.907 TEU, 5.651 box, tersedia 5.226 TEU (snapshot TOS cloud 14 Des 01.22 WITA, Excel). Blok terpadat: 3B 100%, 3C 99,44%, 2F 93,11%, 3D 92,01%, 2E 90,97%. Jumlah blok = TOTAL terverifikasi dari Excel.",
+  "densityPct": 58.56,
+  "note": "Terisi 6.973 dari 11.907 TEU, 5.886 box, tersedia 4.934 TEU (snapshot TOS cloud 14 Des 05.17 WITA, Excel). Blok terpadat: 3B 100%, 3C 99,26%, 3D 97,21%, 2E 96,53%, 3E 95,72%. Jumlah blok = TOTAL terverifikasi dari Excel.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6681
+  "teu": 6973
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
