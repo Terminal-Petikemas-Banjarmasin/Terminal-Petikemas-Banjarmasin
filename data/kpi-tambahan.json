@@ -46,48 +46,47 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-13T09:34:14.000Z",
+ "lastSyncIso": "2026-12-13T17:36:00.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-13 21:18",
+  "asOfWita": "2026-12-14 01:16",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 2,
-  "vesselsBerthedNote": "Kapal Working 13 Desember 2026 pukul 21.18 WITA dari TOS cloud: ICON GALATIA V B1 ETD 13 Des 23.01 WITA (GBP TOS 32,023), ICON NEHEMIA B3 ETD 14 Des 16.21 WITA (GBP TOS 26,837). VERTIKAL B3 status Ready ATB 13 Des 20.15 WITA, belum Working. Tidak ada kapal departed baru sesudah MERATUS CILEGON ATD 13 Des 15.25 WITA (kapal ke-37 rekap Desember).",
+  "vesselsBerthed": 1,
+  "vesselsBerthedNote": "Kapal Working 14 Desember 2026 pukul 01.16 WITA dari TOS cloud: VERTIKAL B3 ATB 13 Des 20.15 WITA, ETD 14 Des 20.00 WITA (GBP TOS 36,230). LUMOSO SELAMAT B4 status Ready, ETB 14 Des 02.00 WITA, ETD 14 Des 21.00 WITA. ICON NEHEMIA ATD 13 Des 22.55 WITA dan ICON GALATIA V ATD 14 Des 00.33 WITA sudah berangkat dan masuk rekap Desember sebagai kapal ke-38 dan ke-39.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 10,
-  "vesselsWaitingOver72hNote": "Kapal Desember sementara (37 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
+  "vesselsWaitingOver72hNote": "Kapal Desember sementara (39 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "ICON GALATIA V",
-   "ICON NEHEMIA"
+   "VERTIKAL"
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-13 21:21",
+  "asOfWita": "2026-12-14 01:24",
   "categories": {
    "bongkarEmptyDays": 2.46,
    "bongkarEmptyN": 58,
-   "bongkarFullDays": 3.66,
-   "bongkarFullN": 9359,
-   "muatEmptyDays": 3.14,
-   "muatEmptyN": 6747,
-   "muatFullDays": 2.92,
-   "muatFullN": 2790
+   "bongkarFullDays": 3.6,
+   "bongkarFullN": 9343,
+   "muatEmptyDays": 3.13,
+   "muatEmptyN": 6797,
+   "muatFullDays": 2.91,
+   "muatFullN": 2828
   },
-  "containers": 18954,
+  "containers": 19026,
   "note": "Angka November form input tetap pembanding, tidak diganti.",
-  "period": "1–13 Desember 2026",
+  "period": "1–14 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-  "totalDays": 3.36
+  "totalDays": 3.33
  },
  "liveYor": {
-  "asOfWita": "2026-12-13 21:18",
-  "availableTeu": 5401,
-  "box": 5477,
+  "asOfWita": "2026-12-14 01:22",
+  "availableTeu": 5226,
+  "box": 5651,
   "capacityTeu": 11907,
-  "densestBlock": "3C 96,10% (517/538 TEU)",
-  "densityPct": 54.64,
-  "note": "Terisi 6.506 dari 11.907 TEU, 5.477 box, tersedia 5.401 TEU (snapshot TOS cloud 13 Des 21.18 WITA, Excel 21.19). Blok terpadat: 3C 96,10%, 3B 95,54%, 2F 89,78%, 3A 89,22%, 2G 88,73%. Jumlah blok = TOTAL terverifikasi dari Excel.",
+  "densestBlock": "3B 100% (538/538 TEU)",
+  "densityPct": 56.11,
+  "note": "Terisi 6.681 dari 11.907 TEU, 5.651 box, tersedia 5.226 TEU (snapshot TOS cloud 14 Des 01.22 WITA, Excel). Blok terpadat: 3B 100%, 3C 99,44%, 2F 93,11%, 3D 92,01%, 2E 90,97%. Jumlah blok = TOTAL terverifikasi dari Excel.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6506
+  "teu": 6681
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
@@ -100,16 +99,16 @@
   "approachTimeAt": null,
   "notBreakdown": {
    "documentsAndOther": null,
-   "hatchCoverAndLashing": 34.67,
-   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 1,22 + Close Hatch 1,83 + Lashing/Unlashing Internal 31,62 dari data.json c[].",
+   "hatchCoverAndLashing": 36.58,
+   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 1,22 + Close Hatch 1,83 + Lashing/Unlashing Internal 33,53 dari data.json c[].",
    "shiftChange": null,
-   "weatherRain": 0.08,
-   "weatherRainNote": "Jam crane total Desember: Bad Weather 0,08 dari data.json c[]."
+   "weatherRain": 0.6,
+   "weatherRainNote": "Jam crane total Desember: Bad Weather 0,60 dari data.json c[]."
   },
-  "period": "Desember 2026 (sementara, 37 kapal)",
+  "period": "Desember 2026 (sementara, 39 kapal)",
   "postponeTimePt": null,
-  "waitingTimeBerth": 51.2,
-  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (51,2 jam, 37 kapal).",
+  "waitingTimeBerth": 50.3,
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (50,3 jam, 39 kapal).",
   "waitingTimeTideChannel": null
  }
 }
