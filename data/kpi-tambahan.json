@@ -48,46 +48,46 @@
  },
  "lastSyncIso": "2026-12-13T09:34:14.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-13 17:19",
+  "asOfWita": "2026-12-13 21:18",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 2,
-  "vesselsBerthedNote": "Kapal Working 13 Desember 2026 pukul 17.19 WITA dari TOS cloud: ICON NEHEMIA B3 ETD 14 Des 16.21 WITA, ICON GALATIA V B1 ETD 13 Des 23.01 WITA. MERATUS CILEGON berangkat ATD 13 Des 15.25 WITA, kapal ke-37 rekap Desember.",
+  "vesselsBerthedNote": "Kapal Working 13 Desember 2026 pukul 21.18 WITA dari TOS cloud: ICON GALATIA V B1 ETD 13 Des 23.01 WITA (GBP TOS 32,023), ICON NEHEMIA B3 ETD 14 Des 16.21 WITA (GBP TOS 26,837). VERTIKAL B3 status Ready ATB 13 Des 20.15 WITA, belum Working. Tidak ada kapal departed baru sesudah MERATUS CILEGON ATD 13 Des 15.25 WITA (kapal ke-37 rekap Desember).",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 10,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (37 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "ICON NEHEMIA",
-   "ICON GALATIA V"
+   "ICON GALATIA V",
+   "ICON NEHEMIA"
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-13 17:24",
+  "asOfWita": "2026-12-13 21:21",
   "categories": {
    "bongkarEmptyDays": 2.46,
    "bongkarEmptyN": 58,
-   "bongkarFullDays": 3.65,
-   "bongkarFullN": 9326,
-   "muatEmptyDays": 3.17,
-   "muatEmptyN": 6598,
-   "muatFullDays": 2.93,
-   "muatFullN": 2757
+   "bongkarFullDays": 3.66,
+   "bongkarFullN": 9359,
+   "muatEmptyDays": 3.14,
+   "muatEmptyN": 6747,
+   "muatFullDays": 2.92,
+   "muatFullN": 2790
   },
-  "containers": 18739,
+  "containers": 18954,
   "note": "Angka November form input tetap pembanding, tidak diganti.",
   "period": "1–13 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-  "totalDays": 3.37
+  "totalDays": 3.36
  },
  "liveYor": {
-  "asOfWita": "2026-12-13 17:21",
-  "availableTeu": 5108,
-  "box": 5647,
+  "asOfWita": "2026-12-13 21:18",
+  "availableTeu": 5401,
+  "box": 5477,
   "capacityTeu": 11907,
-  "densestBlock": "3C 96,84% (521/538 TEU)",
-  "densityPct": 57.1,
-  "note": "Terisi 6.799 dari 11.907 TEU, 5.647 box, tersedia 5.108 TEU (snapshot TOS cloud 13 Des 17.21 WITA). Blok terpadat: 3C 96,84%, 3B 95,35%, 3A 90,15%, 2F 90,00%, 2G 89,95%.",
+  "densestBlock": "3C 96,10% (517/538 TEU)",
+  "densityPct": 54.64,
+  "note": "Terisi 6.506 dari 11.907 TEU, 5.477 box, tersedia 5.401 TEU (snapshot TOS cloud 13 Des 21.18 WITA, Excel 21.19). Blok terpadat: 3C 96,10%, 3B 95,54%, 2F 89,78%, 3A 89,22%, 2G 88,73%. Jumlah blok = TOTAL terverifikasi dari Excel.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6799
+  "teu": 6506
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
