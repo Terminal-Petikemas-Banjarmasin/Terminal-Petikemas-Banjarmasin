@@ -46,14 +46,14 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-14T09:40:37.000Z",
+ "lastSyncIso": "2026-12-14T10:09:48.000Z",
  "liveBerthStatus": {
   "asOfWita": "2026-12-14 17:25",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 2,
   "vesselsBerthedNote": "Kapal Working 14 Desember 2026 snapshot TOS cloud: MERATUS SABANG BJX086S B1 ATB 14 Des 07.45 WITA, ETD 16 Des 06.44 WITA, DS 93/93, LD 54/113, BSH GBP TOS 15,184 snapshot 17.25 WITA; LUMOSO SELAMAT 514 B3 ATB 14 Des 01.55 WITA, ETD 14 Des 21.00 WITA, DS 216/216, LD 165/181, BSH GBP TOS 24,681 snapshot 17.21 WITA. VERTIKAL 26/2026 departed 14 Des 16.12 WITA, kapal ke-40 rekap Desember.",
   "vesselsWaitingAnchorage": null,
-  "vesselsWaitingOver72h": 10,
+  "vesselsWaitingOver72h": 11,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (40 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
    "MERATUS SABANG",
@@ -108,8 +108,8 @@
   },
   "period": "Desember 2026 (sementara, 40 kapal)",
   "postponeTimePt": null,
-  "waitingTimeBerth": 49.9,
-  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (49,9 jam, 40 kapal).",
+  "waitingTimeBerth": 51.0,
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (51,0 jam, 40 kapal).",
   "waitingTimeTideChannel": null
  }
 }
