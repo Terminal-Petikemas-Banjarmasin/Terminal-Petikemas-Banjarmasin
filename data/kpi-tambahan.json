@@ -61,22 +61,22 @@
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-14 17:25",
+  "asOfWita": "2026-12-14 17:54",
   "categories": {
    "bongkarEmptyDays": 2.5,
    "bongkarEmptyN": 59,
-   "bongkarFullDays": 3.64,
-   "bongkarFullN": 9842,
-   "muatEmptyDays": 3.16,
-   "muatEmptyN": 7250,
+   "bongkarFullDays": 3.72,
+   "bongkarFullN": 9931,
+   "muatEmptyDays": 3.17,
+   "muatEmptyN": 7264,
    "muatFullDays": 2.87,
    "muatFullN": 2917
   },
-  "containers": 20068,
-  "note": "Angka November form input tetap pembanding, tidak diganti.",
+  "containers": 20171,
+  "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out 1–14 Des semua + 1–30 Nov Class IM, dedup Cargo ID, Out 1–14 Des 2026.",
   "period": "1–14 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-  "totalDays": 3.35
+  "totalDays": 3.4
  },
  "liveYor": {
   "asOfWita": "2026-12-14 17:23",
