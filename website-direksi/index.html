@@ -9,107 +9,141 @@
 :root{--bg:#eef3f4;--panel:#fff;--fg:#12222c;--muted:#5a6d79;--line:#d9e3e8;--teal:#0f766e;--warn:#b45309;--bad:#b42318;--ok:#15803d;--track:#e3ebee}
 @media(prefers-color-scheme:dark){:root{--bg:#0c141a;--panel:#15222b;--fg:#eaf2f5;--muted:#a5b7c1;--line:#273a45;--teal:#2dd4bf;--warn:#fbbf24;--bad:#f87171;--ok:#4ade80;--track:#22333e}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
-main{max-width:1120px;margin:auto;padding:16px 14px calc(28px + env(safe-area-inset-bottom,0px))}
-.hero{background:linear-gradient(135deg,#07332f,#0f766e 65%,#14919b);color:#fff;border-radius:20px;padding:22px;margin-bottom:12px;box-shadow:0 10px 28px rgba(7,51,47,.25)}
+main{max-width:1120px;margin:auto;padding:12px 14px calc(20px + env(safe-area-inset-bottom,0px))}
+.hero{background:linear-gradient(135deg,#07332f,#0f766e 65%,#14919b);color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:8px;box-shadow:0 10px 28px rgba(7,51,47,.25)}
 .kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.88}
-h1{font-size:clamp(25px,4.6vw,40px);line-height:1.13;margin:5px 0 8px;letter-spacing:-.02em}
+h1{font-size:clamp(24px,4.2vw,36px);line-height:1.12;margin:4px 0 6px;letter-spacing:-.02em}
 .hero p{margin:0;font-size:clamp(15px,2.2vw,18px);max-width:880px}
-.pill{display:inline-block;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 11px;font-size:12.5px;margin-top:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
-.card,section{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px}
+.pill{display:inline-block;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 11px;font-size:12.5px;margin-top:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-bottom:8px;align-items:start}
+.card,section{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px 13px}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.num{font-size:clamp(27px,4vw,38px);font-weight:850;letter-spacing:-.02em;margin:2px 0}
+.num{font-size:clamp(24px,3.4vw,34px);font-weight:850;letter-spacing:-.02em;margin:1px 0;line-height:1.15}
 .note{font-size:13.5px;color:var(--muted)}.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}
 .alert{border:2px solid var(--bad)}
-.progress{height:13px;background:var(--track);border-radius:99px;overflow:hidden;margin:9px 0 6px}
-.progress i{display:block;height:100%;width:96.7%;background:linear-gradient(90deg,#0f766e,#22c55e);border-radius:99px}
-.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
-.status div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.progress{height:11px;background:var(--track);border-radius:99px;overflow:hidden;margin:6px 0 5px}
+.progress i{display:block;height:100%;width:97.0%;background:linear-gradient(90deg,#0f766e,#22c55e);border-radius:99px}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px;align-items:start}
+.status div{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px 12px;font-size:14px}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 .g{background:#22c55e}.y{background:#f59e0b}.r{background:#ef4444}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-@media(max-width:820px){.cols{grid-template-columns:1fr}.hero{padding:18px}}
-@media(max-width:600px){main{padding:10px 10px calc(20px + env(safe-area-inset-bottom,0px))}.grid{grid-template-columns:1fr 1fr;gap:8px}.grid .wide{grid-column:1/-1}.card{padding:12px}.num{font-size:20px;white-space:nowrap}.status{grid-template-columns:1fr 1fr;gap:8px}.status .wide{grid-column:1/-1}section{overflow-x:auto}svg{min-width:560px}.bar-row{grid-template-columns:96px 1fr 44px}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:1fr}.hero{padding:15px}}
+@media(max-width:600px){main{padding:10px 10px calc(20px + env(safe-area-inset-bottom,0px))}.grid{grid-template-columns:1fr 1fr;gap:8px}.grid .wide{grid-column:1/-1}.card{padding:12px}.num{font-size:20px;white-space:nowrap}.status{grid-template-columns:1fr 1fr;gap:7px}.status .wide{grid-column:auto}section{overflow-x:auto}svg{min-width:560px}.bar-row{grid-template-columns:96px 1fr 44px}}
 section h2{font-size:17px;margin:0 0 4px}section .sub{color:var(--muted);font-size:13.5px;margin:0 0 8px}
 svg{width:100%;height:auto;display:block}svg text{fill:var(--muted);font-size:13px}svg .v{fill:var(--fg);font-weight:700;font-size:12.5px}svg .cap{font-size:12.5px}svg .red{fill:var(--bad);font-weight:700}.axis{stroke:var(--line);stroke-width:2}
 .takeaway{font-size:15px;margin:8px 0 0}.takeaway b{color:var(--teal)}
-.bar-row{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;margin:11px 0;font-size:14px}
+.bar-row{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
 .bar{height:17px;background:var(--track);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
-ul{margin:0;padding-left:20px}li{margin:7px 0;font-size:15px}
+ul{margin:0;padding-left:20px}li{margin:5px 0;font-size:15px}
 .problem{border-left:6px solid var(--bad)}.solution{border-left:6px solid var(--teal)}.decision{border-left:6px solid var(--ok)}
-.working-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ship{border:1px solid var(--line);border-radius:14px;padding:14px}.ship h3{margin:0 0 2px;font-size:16px}.ship .meta{color:var(--muted);font-size:13px}.ship .bsh{font-size:26px;font-weight:850;margin:8px 0 2px}.ship dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0 0;font-size:14px}.ship dt{color:var(--muted)}.ship dd{margin:0;font-weight:700;text-align:right}@media(max-width:700px){.working-grid{grid-template-columns:1fr}}
-.alat-stack{display:flex;height:34px;border-radius:99px;overflow:hidden;margin:14px 0 10px;background:var(--track)}
+.working-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.ship{border:1px solid var(--line);border-radius:13px;padding:11px 12px}.ship h3{margin:0 0 2px;font-size:16px}.ship .meta{color:var(--muted);font-size:13px}.ship .bsh{font-size:26px;font-weight:850;margin:8px 0 2px}.ship dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0 0;font-size:14px}.ship dt{color:var(--muted)}.ship dd{margin:0;font-weight:700;text-align:right}@media(max-width:700px){.working-grid{grid-template-columns:1fr}}
+.alat-stack{display:flex;height:26px;border-radius:99px;overflow:hidden;margin:10px 0 8px;background:var(--track)}
 .alat-stack i{display:block;height:100%}
-.alat-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
-.alat-legend div{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.alat-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0;align-items:start}
+.alat-legend div{border:1px solid var(--line);border-radius:13px;padding:9px;text-align:center}
 .alat-legend b{display:block;font-size:30px;line-height:1.05}
 .alat-legend span{font-size:13.5px;color:var(--muted)}
-.alat-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.alat-item{border-radius:14px;padding:13px 14px;border:1px solid var(--line)}
+.alat-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;align-items:start}
+.alat-item{border-radius:13px;padding:10px 12px;border:1px solid var(--line)}
 .alat-item.breakdown{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--panel))}
 .alat-item h3{margin:0 0 3px;font-size:18px}.alat-item p{margin:0;color:var(--muted);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.chip{border:1px solid #f59e0b;color:var(--warn);border-radius:999px;padding:3px 10px;font-weight:750;font-size:13.5px}
 @media(max-width:700px){.alat-list{grid-template-columns:1fr}.alat-legend{gap:7px}.alat-legend div{padding:10px 6px}.alat-legend b{font-size:25px}}
+.fin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0;align-items:start}
+.fin-grid .card{padding:10px 12px}.fin-grid .num{font-size:clamp(20px,2.8vw,27px)}
+.fin-stack{display:flex;height:26px;border-radius:99px;overflow:hidden;margin:10px 0 6px;background:var(--track)}
+.fin-stack i{display:block;height:100%}
+@media(max-width:760px){.fin-grid{grid-template-columns:1fr 1fr}.fin-grid .wide{grid-column:1/-1}}
 footer{color:var(--muted);font-size:13px;margin-top:14px}
 </style></head><body><main>
 <header class="hero">
 <div class="kicker">Terminal Petikemas Banjarmasin · Untuk Manajemen / Direksi</div>
 <h1>Target RKAP 2026 sudah mendekati, tinggal konsisten</h1>
-<p>Sampai 14 Desember sudah tercapai <b>571.537,5 TEU</b>, atau <b>96,9% target RKAP setahun</b>. Desember saja, 41 kapal sudah menghasilkan 25.545 TEU. Sisa target tinggal 18.428,5 TEU dalam 17 hari — cukup <b>±1.084 TEU per hari</b>, jauh di bawah laju 1–14 Desember yang mencapai ±1.825 TEU per hari. Artinya target sangat bisa dicapai, asal antrean kapal dan kecepatan bongkar muat tidak memburuk.</p>
-<span class="pill">Data Januari–Desember 2026 · Desember sementara 43 kapal s.d. 15 Desember · YOR 15 Des 2026 pukul 13.18 WITA</span>
+<p>Sampai 15 Desember sudah tercapai <b>572.108,5 TEU</b>, atau <b>97,0% target RKAP setahun</b>. Desember saja, 43 kapal sudah menghasilkan 26.116 TEU. Sisa target tinggal 17.857,5 TEU dalam 16 hari — cukup <b>±1.116 TEU per hari</b>, jauh di bawah laju 1–15 Desember yang mencapai ±1.741 TEU per hari. Artinya target sangat bisa dicapai, asal antrean kapal dan kecepatan bongkar muat tidak memburuk.</p>
+<span class="pill">Data Januari–Desember 2026 · Desember sementara 43 kapal s.d. 15 Desember · YOR 15 Des 2026 pukul 17.19 WITA</span>
 </header>
 
 <div class="grid">
 <div class="card"><div class="label">Januari–November</div><div class="num">545.992,5 TEU</div><div class="note">939 call · 458.254 box</div></div>
-<div class="card"><div class="label">Desember sementara</div><div class="num">25.545 TEU</div><div class="note">41 kapal · 21.341 box · belum sebulan</div></div>
-<div class="card wide"><div class="label">Progres RKAP setahun</div><div class="num ok">96,8%</div><div class="progress"><i></i></div><div class="note">571.059,5 dari 589.966 TEU · sisa tinggal 3,2% (18.906,5 TEU) · cukup ±1.112 TEU/hari selama 17 hari (15–31 Des), di bawah laju 1–14 Des ±1.790 TEU/hari</div></div>
-<div class="card alert"><div class="label">Kapal menunggu Desember</div><div class="num bad">49,9 jam</div><div class="note">rata-rata per kapal · 10 kapal menunggu &gt;72 jam</div></div>
-<div class="card"><div class="label">Kecepatan Desember</div><div class="num warn">25,0</div><div class="note">BSH BT box/jam · target RKAP 28 · ET/BT 66,7%</div></div>
+<div class="card"><div class="label">Desember sementara</div><div class="num">26.116 TEU</div><div class="note">43 kapal · 21.787 box · belum sebulan</div></div>
+<div class="card wide"><div class="label">Progres RKAP setahun</div><div class="num ok">97,0%</div><div class="progress"><i></i></div><div class="note">572.108,5 dari 589.966 TEU · sisa tinggal 3,0% (17.857,5 TEU) · cukup ±1.116 TEU/hari selama 16 hari (16–31 Des), di bawah laju 1–15 Des ±1.741 TEU/hari</div></div>
+<div class="card alert"><div class="label">Kapal menunggu Desember</div><div class="num bad">51,5 jam</div><div class="note">rata-rata per kapal · 12 kapal menunggu &gt;72 jam</div></div>
+<div class="card"><div class="label">Kecepatan Desember</div><div class="num warn">24,5</div><div class="note">BSH BT box/jam · target RKAP 28 · ET/BT 66,7%</div></div>
 </div>
 
 <div class="status" aria-label="Indikator kondisi">
-<div><span class="dot g"></span><b>Muatan</b><br><span class="note">Sisa 3,3% · cukup 1.161 TEU/hari</span></div>
-<div><span class="dot r"></span><b>Antrean kapal</b><br><span class="note">49,9 jam, perlu diturunkan</span></div>
-<div><span class="dot y"></span><b>Kecepatan BSH</b><br><span class="note">25,0, di bawah target 28</span></div>
-<div><span class="dot y"></span><b>Dermaga (BOR)</b><br><span class="note">48,7% sementara, 1–13 Des</span></div>
-<div><span class="dot g"></span><b>Lapangan (YOR)</b><br><span class="note">57,13% · 15 Des pukul 13.18 WITA</span></div>
+<div><span class="dot g"></span><b>Muatan</b><br><span class="note">Sisa 3,0% · cukup 1.116 TEU/hari</span></div>
+<div><span class="dot r"></span><b>Antrean kapal</b><br><span class="note">51,5 jam, perlu diturunkan</span></div>
+<div><span class="dot y"></span><b>Kecepatan BSH</b><br><span class="note">24,5, di bawah target 28</span></div>
+<div><span class="dot y"></span><b>Dermaga (BOR)</b><br><span class="note">50,0% sementara, 1–15 Des pukul 00.00</span></div>
+<div><span class="dot g"></span><b>Lapangan (YOR)</b><br><span class="note">55,23% · 15 Des pukul 17.19 WITA</span></div>
 <div><span class="dot y"></span><b>Dwelling</b><br><span class="note">3,40 hari, 1–15 Desember</span></div>
-<div><span class="dot y"></span><b>Alat</b><br><span class="note">52 ready · 2 breakdown</span></div>
+<div><span class="dot y"></span><b>Alat</b><br><span class="note">50 ready · 4 breakdown · 15 Des</span></div>
 <div class="wide"><span class="dot g"></span><b>Kapal terbaru selesai</b><br><span class="note">INTAN DAYA 3 voyage 22N26/22S26 · 240 box / 339 TEU</span></div>
 </div>
 
-<section style="margin-bottom:12px"><h2>⚓ BOR 48,7%</h2><div class="bar-row"><span>BOR</span><div class="bar"><i style="width:48.7%;background:#14919b"></i></div><b>48,7%</b></div></section>
+<section style="margin-bottom:8px"><h2>⚓ BOR 50,0%</h2><div class="bar-row"><span>BOR</span><div class="bar"><i style="width:50.0%;background:#14919b"></i></div><b>50,0%</b></div></section>
 
-<section style="margin-bottom:12px" aria-label="Kapal Working dari TOS"><h2>🚢 Kapal Working — snapshot TOS 15 Desember 2026 pukul 13.17 WITA</h2><p class="sub">Kapal yang sedang bekerja dari TOS. Diperbarui berkala mengikuti sinkron website (TOS cloud tiap 4 jam).</p><div class="working-grid">
-<div class="ship"><h3>INTAN DAYA 17 <span class="meta">218/2026</span></h3><div class="meta">Berth B3 · ATB 15 Des 00.50 · ETD 15 Des 21.00 WITA · DS selesai 288/292 sisa 4 · LD 0/254 · BSH GBP TOS 23,123 (snapshot 13.17 WITA)</div></div>
-<div class="ship"><h3>DERYA MAS <span class="meta">84/26/85/26</span></h3><div class="meta">Berth B1 · ATB 15 Des 02.05 · ETD 15 Des 17.31 WITA · DS selesai 248/248 sisa 0 · LD selesai 109/335 sisa 226 · BSH GBP TOS 31,870 (snapshot 13.17 WITA)</div></div>
-</div><p class="note" style="margin-top:10px">MERATUS SABANG berangkat ATD 14 Des 23.14 WITA (kapal ke-42, 206 box / 232 TEU) dan INTAN DAYA 3 ATD 15 Des 07.19 WITA (kapal ke-43, 240 box / 339 TEU, GBP TOS 18,136); keduanya sudah diproses ke rekap Desember.</p></section>
+<section style="margin-bottom:8px" aria-label="Kapal Working dari TOS"><h2>🚢 Kapal Working — snapshot TOS 15 Desember 2026 pukul 17.16–17.18 WITA</h2><p class="sub">Kapal yang sedang bekerja dari TOS. Diperbarui berkala mengikuti sinkron website (TOS cloud tiap 4 jam).</p><div class="working-grid">
+<div class="ship"><h3>INTAN DAYA 17 <span class="meta">218/2026</span></h3><div class="meta">Berth B3 · ATB 15 Des 00.50 · ETD 15 Des 21.00 WITA · DS selesai 292/292 sisa 0 · LD selesai 107/180 sisa 73 · BSH GBP TOS 24,260 (snapshot 17.16 WITA)</div></div>
+<div class="ship"><h3>DERYA MAS <span class="meta">84/26/85/26</span></h3><div class="meta">Berth B1 · ATB 15 Des 02.05 · ETD 15 Des 17.31 WITA · DS selesai 248/248 sisa 0 · LD selesai 175/282 sisa 107 · BSH GBP TOS 27,797 (snapshot 17.18 WITA)</div></div>
+</div><p class="note" style="margin-top:8px">MERATUS SABANG berangkat ATD 14 Des 23.14 WITA (kapal ke-42, 206 box / 232 TEU) dan INTAN DAYA 3 ATD 15 Des 07.19 WITA (kapal ke-43, 240 box / 339 TEU, GBP TOS 18,136); keduanya sudah diproses ke rekap Desember.</p></section>
 
-<section style="margin-bottom:12px" aria-label="Kesiapan alat 13 Desember 2026">
-<h2>🛠️ Alat: 52 ready, 2 breakdown</h2>
-<p class="sub">Laporan Kesiapan Alat 13 Desember 2026 · total 59 alat tercatat.</p>
-<div class="alat-stack" role="img" aria-label="52 alat ready, 5 alat dengan catatan, 2 alat breakdown dari total 59 alat">
-<i style="width:88.1%;background:#22c55e"></i><i style="width:8.5%;background:#f59e0b"></i><i style="width:3.4%;background:#ef4444"></i>
+<section style="margin-bottom:8px" aria-label="Kesiapan alat 15 Desember 2026">
+<h2>🛠️ Alat: 50 ready, 4 breakdown</h2>
+<p class="sub">Laporan Kesiapan Alat 15 Desember 2026 · total 59 alat tercatat.</p>
+<div class="alat-stack" role="img" aria-label="50 alat ready, 5 alat dengan catatan, 4 alat breakdown dari total 59 alat">
+<i style="width:84.7%;background:#22c55e"></i><i style="width:8.5%;background:#f59e0b"></i><i style="width:6.8%;background:#ef4444"></i>
 </div>
 <div class="alat-legend">
-<div><b class="ok">52</b><span>🟢 Ready<br>88,1%</span></div>
+<div><b class="ok">50</b><span>🟢 Ready<br>84,7%</span></div>
 <div><b class="warn">5</b><span>🟡 Dengan catatan<br>8,5%</span></div>
-<div><b class="bad">2</b><span>🔴 Breakdown<br>3,4%</span></div>
+<div><b class="bad">4</b><span>🔴 Breakdown<br>6,8%</span></div>
 </div>
+<div class="alat-item" style="margin-top:8px"><h3>🟢 Ready per kelompok</h3><p><b>Dermaga 2:</b> QCC-03, QCC-05<br><b>CY 12:</b> ERTG-001, ERTG-003, ERTG-004, RTG-01, RTG-08, RTG-09, RTG-10, RTG-12, RTG-13, RTG-15, RTG-16, RTG-17<br><b>Mobile 5:</b> RST-11, SIL-01, SIL-03, SIL-04, FLT-06<br><b>Angkut 26:</b> HDT-02, HDT-11, HDT-13, HDT-16, HDT-18, HDT-20, HDT-21, HDT-22, HDT-23, HDT-24, HDT-25, HDT-27, HDT-28, HDT-29, HDT-30, HDT-36, HDT-37, HDT-38, HDT-39, HDT-40, HDT-42, HDT-43, HDT-44, HDT-45, HDT-46, HDT-47<br><b>Lainnya 5:</b> GST-01, GST-02, GST-03, GST-04, GST-05</p></div>
 <div class="alat-list">
+<div class="alat-item breakdown"><h3>🔴 ERTG-002</h3><p>Pengelasan adjuster crossing<br>Estimasi siap lagi <b>15 Des 2026 pukul 12.00 WITA</b></p></div>
 <div class="alat-item breakdown"><h3>🔴 RTG-11</h3><p>Trolley abnormal<br>Estimasi siap lagi <b>17 Des 2026 pukul 23.30 WITA</b></p></div>
 <div class="alat-item breakdown"><h3>🔴 RTG-19</h3><p>Engine abnormal<br>Estimasi siap lagi <b>31 Des 2026 pukul 23.30 WITA</b></p></div>
+<div class="alat-item breakdown"><h3>🔴 HDT-26</h3><p>Pengecekan mounting engine<br>Estimasi siap lagi <b>22 Des 2026 pukul 23.00 WITA</b></p></div>
 </div>
-<div class="alat-item" style="margin-top:10px"><h3>🟡 Alat dengan catatan</h3><div class="chips"><span class="chip">QCC-04</span><span class="chip">QCC-06</span><span class="chip">QCC-07</span><span class="chip">RTG-07</span><span class="chip">HDT-41</span></div><p style="margin-top:9px">QCC yang ready: <b>QCC-03 dan QCC-05</b>.</p></div>
-<p class="takeaway"><b>Kesimpulan:</b> alat umumnya siap. Yang perlu dipantau hanya <b>RTG-11, RTG-19</b>, dan 5 alat dengan catatan.</p>
+<div class="alat-item" style="margin-top:8px"><h3>🟡 Alat dengan catatan</h3><p><b>QCC-04</b> belum bisa boom up, proses klaim investasi, estimasi 31 Des 2026 · <b>QCC-06</b> flipper L2 abnormal, estimasi 15 Des 2026 pukul 23.30 WITA · <b>QCC-07</b> belum bisa boom up/gearbox boom abnormal, klaim asuransi, estimasi 31 Des 2026 · <b>RTG-07</b> tidak bisa crossing/bearing slewing abnormal, estimasi 31 Des 2026 pukul 23.30 WITA · <b>HDT-41</b> AC abnormal, estimasi 22 Des 2026 pukul 23.55 WITA.</p><p style="margin-top:9px">QCC yang ready: <b>QCC-03 dan QCC-05</b>.</p></div>
+<p class="takeaway"><b>Kesimpulan:</b> 50 dari 59 alat ready (84,7%). Yang perlu dipantau <b>ERTG-002, RTG-11, RTG-19, HDT-26</b>, dan 5 alat dengan catatan.</p>
+</section>
+
+<section style="margin-bottom:8px" aria-label="Kinerja keuangan terminal Januari sampai November 2026 template KK">
+<h2>💰 Kinerja Keuangan Terminal Jan–Nov 2026 (Template KK)</h2>
+<p class="sub">Kinerja keuangan terminal penuh sampai November 2026, sesuai Template KK V11. Angka dalam Rp miliar.</p>
+<div class="fin-grid">
+<div class="card"><div class="label">Pendapatan usaha</div><div class="num">Rp341,32 M</div><div class="note">Jan–Nov 2026</div></div>
+<div class="card"><div class="label">Beban usaha</div><div class="num">Rp307,02 M</div><div class="note">biaya operasional terminal</div></div>
+<div class="card wide"><div class="label">Laba tahun berjalan</div><div class="num ok">Rp37,29 M</div><div class="note">laba Jan–Nov 2026</div></div>
+</div>
+<div class="fin-stack" role="img" aria-label="Profit margin 10,73 persen dan operating ratio 89,95 persen">
+<i style="width:10.73%;background:#22c55e"></i><i style="width:89.27%;background:#f59e0b"></i>
+</div>
+<div class="alat-legend" style="grid-template-columns:1fr 1fr">
+<div><b class="ok">10,73%</b><span>🟢 Profit margin<br>laba ÷ pendapatan usaha + di luar usaha</span></div>
+<div><b class="warn">89,95%</b><span>🟡 OR (operating ratio)<br>beban usaha ÷ pendapatan usaha bersih</span></div>
+</div>
+<p class="takeaway"><b>Kesimpulan:</b> dari setiap Rp100 pendapatan, sekitar <b>Rp90 dipakai biaya usaha</b> dan sekitar Rp11 menjadi laba. Margin tipis, biaya perlu dijaga.</p>
+<h3 style="margin:14px 0 6px">Estimasi Jan–Desember berjalan (belum tutup buku)</h3>
+<p class="sub">Estimasi Desember dari throughput Desember berjalan <b>26.116 TEU</b> (43 kapal, data rekap 15 Desember 2026) × rata-rata per TEU Jan–Nov: pendapatan Rp625.135/TEU, beban Rp562.321/TEU, laba Rp68.304/TEU.</p>
+<div class="fin-grid">
+<div class="card"><div class="label">Estimasi Desember</div><div class="num">Rp16,33 M</div><div class="note">pendapatan · beban Rp14,69 M · laba Rp1,78 M</div></div>
+<div class="card"><div class="label">Gabungan Jan–Desember berjalan</div><div class="num">Rp357,64 M</div><div class="note">pendapatan · beban Rp321,71 M</div></div>
+<div class="card wide"><div class="label">Laba estimasi Jan–Desember berjalan</div><div class="num ok">Rp39,08 M</div><div class="note">margin ±10,73% · OR ±89,95%</div></div>
+</div>
+<p class="sub" style="margin-top:8px">Catatan: margin dan OR estimasi tetap sama dengan Jan–Nov karena metodenya rata-rata per TEU; angka resmi menunggu Template KK Desember tutup buku.</p>
 </section>
 
 <div class="cols">
 <section><h2>📦 Muatan per bulan (TEU)</h2><p class="sub">Juli tertinggi 55.481 TEU. Desember belum sebulan, jangan dibandingkan langsung.</p>
 <svg viewBox="0 0 720 270" role="img" aria-label="Grafik batang TEU per bulan Januari sampai Desember sementara">
 <defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f59e0b" opacity=".35"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b45309" stroke-width="3"/></pattern></defs>
-<line x1="40" y1="225" x2="710" y2="225" class="axis"/><rect x="45.0" y="68.7" width="42" height="156.3" rx="5" fill="#2a9d8f"><title>Jan: 46.890 TEU</title></rect><text x="66.0" y="62.7" text-anchor="middle" class="v">46rb</text><text x="66.0" y="245" text-anchor="middle" class="x">Jan</text><rect x="100.3" y="77.3" width="42" height="147.7" rx="5" fill="#2a9d8f"><title>Feb: 44.314 TEU</title></rect><text x="121.3" y="71.3" text-anchor="middle" class="v">44rb</text><text x="121.3" y="245" text-anchor="middle" class="x">Feb</text><rect x="155.5" y="76.2" width="42" height="148.8" rx="5" fill="#2a9d8f"><title>Mar: 44.654 TEU</title></rect><text x="176.5" y="70.2" text-anchor="middle" class="v">45rb</text><text x="176.5" y="245" text-anchor="middle" class="x">Mar</text><rect x="210.8" y="59.8" width="42" height="165.2" rx="5" fill="#2a9d8f"><title>Apr: 49.555,5 TEU</title></rect><text x="231.8" y="53.8" text-anchor="middle" class="v">50rb</text><text x="231.8" y="245" text-anchor="middle" class="x">Apr</text><rect x="266.1" y="63.8" width="42" height="161.2" rx="5" fill="#2a9d8f"><title>Mei: 48.350,25 TEU</title></rect><text x="287.1" y="57.8" text-anchor="middle" class="v">48rb</text><text x="287.1" y="245" text-anchor="middle" class="x">Mei</text><rect x="321.4" y="63.3" width="42" height="161.7" rx="5" fill="#2a9d8f"><title>Jun: 48.501,25 TEU</title></rect><text x="342.4" y="57.3" text-anchor="middle" class="v">48rb</text><text x="342.4" y="245" text-anchor="middle" class="x">Jun</text><rect x="376.6" y="40.1" width="42" height="184.9" rx="5" fill="#0f766e"><title>Jul: 55.481 TEU</title></rect><text x="397.6" y="34.1" text-anchor="middle" class="v">55rb</text><text x="397.6" y="245" text-anchor="middle" class="x">Jul</text><rect x="431.9" y="54.7" width="42" height="170.3" rx="5" fill="#2a9d8f"><title>Agu: 51.077 TEU</title></rect><text x="452.9" y="48.7" text-anchor="middle" class="v">51rb</text><text x="452.9" y="245" text-anchor="middle" class="x">Agu</text><rect x="487.2" y="52.3" width="42" height="172.7" rx="5" fill="#2a9d8f"><title>Sep: 51.804,5 TEU</title></rect><text x="508.2" y="46.3" text-anchor="middle" class="v">52rb</text><text x="508.2" y="245" text-anchor="middle" class="x">Sep</text><rect x="542.5" y="45.7" width="42" height="179.3" rx="5" fill="#2a9d8f"><title>Okt: 53.779 TEU</title></rect><text x="563.5" y="39.7" text-anchor="middle" class="v">54rb</text><text x="563.5" y="245" text-anchor="middle" class="x">Okt</text><rect x="597.7" y="53.0" width="42" height="172.0" rx="5" fill="#2a9d8f"><title>Nov: 51.586 TEU</title></rect><text x="618.7" y="47.0" text-anchor="middle" class="v">52rb</text><text x="618.7" y="245" text-anchor="middle" class="x">Nov</text><rect x="653.0" y="150.6" width="42" height="74.4" rx="5" fill="url(#hatch)"><title>Des: 25.545 TEU</title></rect><text x="674.0" y="144.6" text-anchor="middle" class="v">25,5rb</text><text x="674.0" y="245" text-anchor="middle" class="x">Des</text>
-<text x="45" y="14" class="cap">Batang arsir = Desember sementara (37 kapal, belum sebulan)</text></svg>
+<line x1="40" y1="225" x2="710" y2="225" class="axis"/><rect x="45.0" y="68.7" width="42" height="156.3" rx="5" fill="#2a9d8f"><title>Jan: 46.890 TEU</title></rect><text x="66.0" y="62.7" text-anchor="middle" class="v">46rb</text><text x="66.0" y="245" text-anchor="middle" class="x">Jan</text><rect x="100.3" y="77.3" width="42" height="147.7" rx="5" fill="#2a9d8f"><title>Feb: 44.314 TEU</title></rect><text x="121.3" y="71.3" text-anchor="middle" class="v">44rb</text><text x="121.3" y="245" text-anchor="middle" class="x">Feb</text><rect x="155.5" y="76.2" width="42" height="148.8" rx="5" fill="#2a9d8f"><title>Mar: 44.654 TEU</title></rect><text x="176.5" y="70.2" text-anchor="middle" class="v">45rb</text><text x="176.5" y="245" text-anchor="middle" class="x">Mar</text><rect x="210.8" y="59.8" width="42" height="165.2" rx="5" fill="#2a9d8f"><title>Apr: 49.555,5 TEU</title></rect><text x="231.8" y="53.8" text-anchor="middle" class="v">50rb</text><text x="231.8" y="245" text-anchor="middle" class="x">Apr</text><rect x="266.1" y="63.8" width="42" height="161.2" rx="5" fill="#2a9d8f"><title>Mei: 48.350,25 TEU</title></rect><text x="287.1" y="57.8" text-anchor="middle" class="v">48rb</text><text x="287.1" y="245" text-anchor="middle" class="x">Mei</text><rect x="321.4" y="63.3" width="42" height="161.7" rx="5" fill="#2a9d8f"><title>Jun: 48.501,25 TEU</title></rect><text x="342.4" y="57.3" text-anchor="middle" class="v">48rb</text><text x="342.4" y="245" text-anchor="middle" class="x">Jun</text><rect x="376.6" y="40.1" width="42" height="184.9" rx="5" fill="#0f766e"><title>Jul: 55.481 TEU</title></rect><text x="397.6" y="34.1" text-anchor="middle" class="v">55rb</text><text x="397.6" y="245" text-anchor="middle" class="x">Jul</text><rect x="431.9" y="54.7" width="42" height="170.3" rx="5" fill="#2a9d8f"><title>Agu: 51.077 TEU</title></rect><text x="452.9" y="48.7" text-anchor="middle" class="v">51rb</text><text x="452.9" y="245" text-anchor="middle" class="x">Agu</text><rect x="487.2" y="52.3" width="42" height="172.7" rx="5" fill="#2a9d8f"><title>Sep: 51.804,5 TEU</title></rect><text x="508.2" y="46.3" text-anchor="middle" class="v">52rb</text><text x="508.2" y="245" text-anchor="middle" class="x">Sep</text><rect x="542.5" y="45.7" width="42" height="179.3" rx="5" fill="#2a9d8f"><title>Okt: 53.779 TEU</title></rect><text x="563.5" y="39.7" text-anchor="middle" class="v">54rb</text><text x="563.5" y="245" text-anchor="middle" class="x">Okt</text><rect x="597.7" y="53.0" width="42" height="172.0" rx="5" fill="#2a9d8f"><title>Nov: 51.586 TEU</title></rect><text x="618.7" y="47.0" text-anchor="middle" class="v">52rb</text><text x="618.7" y="245" text-anchor="middle" class="x">Nov</text><rect x="653.0" y="138.0" width="42" height="87.0" rx="5" fill="url(#hatch)"><title>Des: 26.116 TEU</title></rect><text x="674.0" y="132.0" text-anchor="middle" class="v">26,1rb</text><text x="674.0" y="245" text-anchor="middle" class="x">Des</text>
+<text x="45" y="14" class="cap">Batang arsir = Desember sementara (43 kapal, belum sebulan)</text></svg>
 <p class="takeaway"><b>Kesimpulan:</b> permintaan muatan kuat sepanjang tahun; masalahnya ada di kecepatan pelayanan.</p></section>
 
 <section><h2>⚙️ Kecepatan bongkar muat (BSH BT)</h2><p class="sub">Box per jam kapal sandar, rata-rata per kapal. Garis putus-putus = target RKAP 28.</p>
@@ -117,9 +151,9 @@ footer{color:var(--muted);font-size:13px;margin-top:14px}
 <rect x="312.4" y="22" width="391.6" height="203" fill="#b42318" opacity=".07" rx="8"/>
 <text x="508.2" y="16" text-anchor="middle" class="cap red">zona turun sejak Juni</text>
 <line x1="40" y1="116.7" x2="705" y2="116.7" stroke="#b45309" stroke-dasharray="6 5"/><text x="702" y="110.7" text-anchor="end" class="cap">target RKAP 28</text>
-<polyline points="50.0,64.7 107.3,92.8 164.5,106.9 221.8,72.2 279.1,93.9 336.4,145.9 393.6,145.9 450.9,124.2 508.2,139.4 565.5,150.2 622.7,176.2 680.0,154.7" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="36" y="98" text-anchor="end" class="cap">30</text><text x="36" y="152" text-anchor="end" class="cap">25</text><text x="36" y="206" text-anchor="end" class="cap">20</text><text x="45" y="262" class="cap">Sumbu BSH mulai dari 18 box/jam (terpotong) — baca angka labelnya.</text><line x1="40" y1="225" x2="710" y2="225" class="axis"/><circle cx="50.0" cy="64.7" r="5" fill="#0f766e"><title>Jan BSH BT 32,8</title></circle><circle cx="107.3" cy="92.8" r="5" fill="#0f766e"><title>Feb BSH BT 30,2</title></circle><circle cx="164.5" cy="106.9" r="5" fill="#0f766e"><title>Mar BSH BT 28,9</title></circle><circle cx="221.8" cy="72.2" r="5" fill="#0f766e"><title>Apr BSH BT 32,1</title></circle><circle cx="279.1" cy="93.9" r="5" fill="#0f766e"><title>Mei BSH BT 30,1</title></circle><circle cx="336.4" cy="145.9" r="5" fill="#b42318"><title>Jun BSH BT 25,3</title></circle><circle cx="393.6" cy="145.9" r="5" fill="#b42318"><title>Jul BSH BT 25,3</title></circle><circle cx="450.9" cy="124.2" r="5" fill="#b42318"><title>Agu BSH BT 27,3</title></circle><circle cx="508.2" cy="139.4" r="5" fill="#b42318"><title>Sep BSH BT 25,9</title></circle><circle cx="565.5" cy="150.2" r="5" fill="#b42318"><title>Okt BSH BT 24,9</title></circle><circle cx="622.7" cy="176.2" r="5" fill="#b42318"><title>Nov BSH BT 22,5</title></circle><circle cx="680.0" cy="154.7" r="5" fill="#b42318"><title>Des BSH BT 25,0</title></circle><text x="50.0" y="53.7" text-anchor="middle" class="v">32,8</text><text x="50.0" y="245" text-anchor="middle" class="x">Jan</text><text x="107.3" y="81.8" text-anchor="middle" class="v">30,2</text><text x="107.3" y="245" text-anchor="middle" class="x">Feb</text><text x="164.5" y="95.9" text-anchor="middle" class="v">28,9</text><text x="164.5" y="245" text-anchor="middle" class="x">Mar</text><text x="221.8" y="61.2" text-anchor="middle" class="v">32,1</text><text x="221.8" y="245" text-anchor="middle" class="x">Apr</text><text x="279.1" y="82.9" text-anchor="middle" class="v">30,1</text><text x="279.1" y="245" text-anchor="middle" class="x">Mei</text><text x="336.4" y="134.9" text-anchor="middle" class="v">25,3</text><text x="336.4" y="245" text-anchor="middle" class="x">Jun</text><text x="393.6" y="134.9" text-anchor="middle" class="v">25,3</text><text x="393.6" y="245" text-anchor="middle" class="x">Jul</text><text x="450.9" y="113.2" text-anchor="middle" class="v">27,3</text><text x="450.9" y="245" text-anchor="middle" class="x">Agu</text><text x="508.2" y="128.4" text-anchor="middle" class="v">25,9</text><text x="508.2" y="245" text-anchor="middle" class="x">Sep</text><text x="565.5" y="139.2" text-anchor="middle" class="v">24,9</text><text x="565.5" y="245" text-anchor="middle" class="x">Okt</text><text x="622.7" y="165.2" text-anchor="middle" class="v">22,5</text><text x="622.7" y="245" text-anchor="middle" class="x">Nov</text><text x="680.0" y="143.7" text-anchor="middle" class="v">24,6</text><text x="680.0" y="245" text-anchor="middle" class="x">Des</text></svg>
-<p class="takeaway"><b>Kesimpulan:</b> turun dari 32,8 di Januari ke 22,5 di November; Desember naik sedikit ke 25,0, masih di bawah target.</p></section>
+<polyline points="50.0,64.7 107.3,92.8 164.5,106.9 221.8,72.2 279.1,93.9 336.4,145.9 393.6,149.1 450.9,124.2 508.2,139.4 565.5,150.2 622.7,175.1 680.0,154.5" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="36" y="98" text-anchor="end" class="cap">30</text><text x="36" y="152" text-anchor="end" class="cap">25</text><text x="36" y="206" text-anchor="end" class="cap">20</text><text x="45" y="262" class="cap">Sumbu BSH mulai dari 18 box/jam (terpotong) — baca angka labelnya.</text><line x1="40" y1="225" x2="710" y2="225" class="axis"/><circle cx="50.0" cy="64.7" r="5" fill="#0f766e"><title>Jan BSH BT 32,8</title></circle><circle cx="107.3" cy="92.8" r="5" fill="#0f766e"><title>Feb BSH BT 30,2</title></circle><circle cx="164.5" cy="106.9" r="5" fill="#0f766e"><title>Mar BSH BT 28,9</title></circle><circle cx="221.8" cy="72.2" r="5" fill="#0f766e"><title>Apr BSH BT 32,1</title></circle><circle cx="279.1" cy="93.9" r="5" fill="#0f766e"><title>Mei BSH BT 30,1</title></circle><circle cx="336.4" cy="145.9" r="5" fill="#b42318"><title>Jun BSH BT 25,3</title></circle><circle cx="393.6" cy="149.1" r="5" fill="#b42318"><title>Jul BSH BT 25,0</title></circle><circle cx="450.9" cy="124.2" r="5" fill="#b42318"><title>Agu BSH BT 27,3</title></circle><circle cx="508.2" cy="139.4" r="5" fill="#b42318"><title>Sep BSH BT 25,9</title></circle><circle cx="565.5" cy="150.2" r="5" fill="#b42318"><title>Okt BSH BT 24,9</title></circle><circle cx="622.7" cy="175.1" r="5" fill="#b42318"><title>Nov BSH BT 22,6</title></circle><circle cx="680.0" cy="154.5" r="5" fill="#b42318"><title>Des BSH BT 24,5</title></circle><text x="50.0" y="53.7" text-anchor="middle" class="v">32,8</text><text x="50.0" y="245" text-anchor="middle" class="x">Jan</text><text x="107.3" y="81.8" text-anchor="middle" class="v">30,2</text><text x="107.3" y="245" text-anchor="middle" class="x">Feb</text><text x="164.5" y="95.9" text-anchor="middle" class="v">28,9</text><text x="164.5" y="245" text-anchor="middle" class="x">Mar</text><text x="221.8" y="61.2" text-anchor="middle" class="v">32,1</text><text x="221.8" y="245" text-anchor="middle" class="x">Apr</text><text x="279.1" y="82.9" text-anchor="middle" class="v">30,1</text><text x="279.1" y="245" text-anchor="middle" class="x">Mei</text><text x="336.4" y="134.9" text-anchor="middle" class="v">25,3</text><text x="336.4" y="245" text-anchor="middle" class="x">Jun</text><text x="393.6" y="138.1" text-anchor="middle" class="v">25,0</text><text x="393.6" y="245" text-anchor="middle" class="x">Jul</text><text x="450.9" y="113.2" text-anchor="middle" class="v">27,3</text><text x="450.9" y="245" text-anchor="middle" class="x">Agu</text><text x="508.2" y="128.4" text-anchor="middle" class="v">25,9</text><text x="508.2" y="245" text-anchor="middle" class="x">Sep</text><text x="565.5" y="139.2" text-anchor="middle" class="v">24,9</text><text x="565.5" y="245" text-anchor="middle" class="x">Okt</text><text x="622.7" y="164.1" text-anchor="middle" class="v">22,6</text><text x="622.7" y="245" text-anchor="middle" class="x">Nov</text><text x="680.0" y="143.5" text-anchor="middle" class="v">24,5</text><text x="680.0" y="245" text-anchor="middle" class="x">Des</text></svg>
+<p class="takeaway"><b>Kesimpulan:</b> turun dari 32,8 di Januari ke 22,6 di November; Desember naik sedikit ke 24,5, masih di bawah target.</p></section>
 </div>
 
 <div class="cols">
@@ -127,13 +161,13 @@ footer{color:var(--muted);font-size:13px;margin-top:14px}
 <div class="bar-row"><span>Jan–Mei</span><div class="bar"><i style="width:100%;background:#0f766e"></i></div><b>30,8</b></div>
 <div class="bar-row"><span>Jun–Nov</span><div class="bar"><i style="width:81.8%;background:#f59e0b"></i></div><b>25,2</b></div>
 <div class="bar-row"><span>Jan–Nov rata-rata</span><div class="bar"><i style="width:89.9%;background:#5a6d79"></i></div><b>27,7</b></div>
-<div class="bar-row"><span>November</span><div class="bar"><i style="width:73.1%;background:#ef4444"></i></div><b>22,5</b></div>
-<div class="bar-row"><span>Des sementara</span><div class="bar"><i style="width:79.9%;background:#14919b"></i></div><b>25,0</b></div>
+<div class="bar-row"><span>November</span><div class="bar"><i style="width:73.4%;background:#ef4444"></i></div><b>22,6</b></div>
+<div class="bar-row"><span>Des sementara</span><div class="bar"><i style="width:79.5%;background:#14919b"></i></div><b>24,5</b></div>
 <p class="takeaway">Jun–Nov <b>18% lebih lambat</b> dari Jan–Mei. Desember membaik dari November, belum pulih.</p></section>
 
 <section class="problem"><h2>⚠ Masalah dan dampaknya</h2><ul>
-<li><b>Kapal menunggu 51,2 jam</b> rata-rata di Desember; 10 kapal &gt;72 jam.</li>
-<li><b>Crane menunggu truk/kontainer 245,8 jam crane</b> (6,6 jam/kapal, semua varian) membuat kapal lama di dermaga.</li>
+<li><b>Kapal menunggu 51,5 jam</b> rata-rata di Desember; 12 kapal &gt;72 jam.</li>
+<li><b>Crane menunggu truk/kontainer 272,0 jam crane</b> (6,3 jam/kapal, semua varian) membuat kapal lama di dermaga.</li>
 <li>Target RKAP sebenarnya sudah dekat; risiko terbesarnya bukan muatan kurang, melainkan muatan akhir tahun tertunda karena kapal terlalu lama menunggu.</li>
 </ul></section>
 
@@ -145,7 +179,7 @@ footer{color:var(--muted);font-size:13px;margin-top:14px}
 
 <section class="decision"><h2>✓ Keputusan yang disarankan</h2><ul>
 <li><b>Prioritaskan kelancaran truk/yard</b> sampai akhir Desember, bukan menambah target volume.</li>
-<li><b>Pantau harian:</b> kapal menunggu, kapal selesai, BSH, dan capaian TEU — pastikan tetap di atas kebutuhan 1.188 TEU/hari (14–31 Des) agar sisa target selesai tepat waktu.</li>
+<li><b>Pantau harian:</b> kapal menunggu, kapal selesai, BSH, dan capaian TEU — pastikan tetap di atas kebutuhan 1.116 TEU/hari (16–31 Des) agar sisa target selesai tepat waktu.</li>
 <li><b>Evaluasi mingguan</b> sampai BSH mendekati 28 dan antrean turun.</li>
 </ul></section>
 </div>
