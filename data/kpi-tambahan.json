@@ -48,46 +48,45 @@
   },
   "lastSyncIso": "2026-12-15T01:31:39.000Z",
   "liveBerthStatus": {
-    "asOfWita": "2026-12-15 17:16",
+    "asOfWita": "2026-12-15 21:37",
     "escalationTriggerAnchorage": 4,
     "vesselsBerthed": 2,
-    "vesselsBerthedNote": "Kapal Working 15 Desember 2026 snapshot TOS cloud: INTAN DAYA 17 218/2026 B3 ATB 15 Des 00.50 WITA, ETD 15 Des 21.00 WITA, DS selesai 292/292 sisa 0, LD selesai 107/180 sisa 73, BSH GBP TOS 24,260 snapshot 17.16 WITA; DERYA MAS 84/26/85/26 B1 ATB 15 Des 02.05 WITA, ETD 15 Des 17.31 WITA, DS selesai 248/248 sisa 0, LD selesai 175/282 sisa 107, BSH GBP TOS 27,797 snapshot 17.18 WITA. INTAN DAYA 3 22N26/22S26 departed 15 Des 07.19 WITA, kapal ke-43 rekap Desember (240 box / 339 TEU, GBP TOS 18,136); tidak ada kapal departed baru sesudahnya sampai cek ulang 17.23 WITA.",
+    "vesselsBerthedNote": "Kapal Working 15 Desember 2026 snapshot TOS cloud 21.37 WITA: INTAN DAYA 17 218/2026 B3 ATB 15 Des 00.50 WITA, ETD 15 Des 21.00 WITA, DS selesai 292/292 sisa 0, LD selesai 173/180 sisa 7, BSH GBP TOS 22,373 snapshot 21.37 WITA. DERYA MAS 84/26/85/26 B1 Work Completed (DS 248/248, LD 282/282, Work End 21.19 WITA, GBP TOS 26,916), Departure masih kosong di Operation Report 21.47 WITA sehingga belum masuk rekap; cek ulang 21.48 WITA belum ada kapal departed baru sesudah INTAN DAYA 3 22N26/22S26 ATD 15 Des 07.19 WITA (kapal ke-43, 240 box / 339 TEU). PGL 01 Planned ETB 15 Des 22.00 WITA, MERATUS CIREBON Planned ETB 15 Des 23.00 WITA.",
     "vesselsWaitingAnchorage": null,
     "vesselsWaitingOver72h": 12,
     "vesselsWaitingOver72hNote": "Kapal Desember sementara (43 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
     "vesselsWorking": [
-      "INTAN DAYA 17",
-      "DERYA MAS"
+      "INTAN DAYA 17"
     ]
   },
   "liveDwelling": {
-    "asOfWita": "2026-12-15 17:22",
+    "asOfWita": "2026-12-15 21:44",
     "categories": {
       "bongkarEmptyDays": 2.68,
       "bongkarEmptyN": 60,
-      "bongkarFullDays": 3.76,
-      "bongkarFullN": 10861,
-      "muatEmptyDays": 3.13,
-      "muatEmptyN": 7622,
+      "bongkarFullDays": 3.78,
+      "bongkarFullN": 11104,
+      "muatEmptyDays": 3.11,
+      "muatEmptyN": 7787,
       "muatFullDays": 2.82,
-      "muatFullN": 3000
+      "muatFullN": 3006
     },
-    "containers": 21543,
+    "containers": 21957,
     "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out (IM 1-30 Nov + semua class 1-15 Des), dedup Cargo ID, Out 1-15 Des 2026.",
     "period": "1–15 Desember 2026",
     "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-    "totalDays": 3.4
+    "totalDays": 3.41
   },
   "liveYor": {
-    "asOfWita": "2026-12-15 17:19",
-    "availableTeu": 5331,
-    "box": 5580,
+    "asOfWita": "2026-12-15 21:38",
+    "availableTeu": 5668,
+    "box": 5358,
     "capacityTeu": 11907,
-    "densestBlock": "3B 84,20% (453/538 TEU)",
-    "densityPct": 55.23,
-    "note": "Terisi 6.576 dari 11.907 TEU, 5.580 box, tersedia 5.331 TEU (snapshot TOS cloud 15 Des 17.19 WITA, Excel). Blok terpadat: 3B 84,20%, 3A 81,23%, 3D 80,86%, 3E 80,86%; BF3 0/700. Jumlah blok = TOTAL terverifikasi dari Excel.",
+    "densestBlock": "3B 79,93% (430/538 TEU)",
+    "densityPct": 52.4,
+    "note": "Terisi 6.239 dari 11.907 TEU, 5.358 box, tersedia 5.668 TEU (snapshot TOS cloud 15 Des 21.38 WITA, Excel). Blok terpadat: 3B 79,93%, 4E 78,33%, 2C 78,06%, 3D 77,88%, 3A 76,21%; BF3 0/700. Jumlah blok = TOTAL terverifikasi dari Excel.",
     "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-    "teu": 6576
+    "teu": 6239
   },
   "methodology": {
     "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
