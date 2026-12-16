@@ -55,8 +55,16 @@ ul{margin:0;padding-left:20px}li{margin:5px 0;font-size:15px}
 .fin-stack{display:flex;height:26px;border-radius:99px;overflow:hidden;margin:10px 0 6px;background:var(--track)}
 .fin-stack i{display:block;height:100%}
 @media(max-width:760px){.fin-grid{grid-template-columns:1fr 1fr}.fin-grid .wide{grid-column:1/-1}}
+
+.world{margin-bottom:8px}.langbar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}.langbar button{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer}.langbar button.on{background:var(--teal);color:#fff}
+.berthmap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.berth{border:2px solid var(--line);border-radius:13px;padding:10px;min-height:118px}.berth.busy{border-color:var(--teal)}.berth h3{margin:0}.berth .meta{color:var(--muted);font-size:13px}.water{background:linear-gradient(90deg,#0e7490,#14919b);color:#fff;border-radius:10px;padding:6px 10px;text-align:center;font-weight:800;margin:8px 0;letter-spacing:.08em}
+.yardmap{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.block{border-radius:12px;padding:10px;text-align:center;border:1px solid var(--line)}.block b{font-size:22px;display:block}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}tbody tr{cursor:pointer}tbody tr:hover{background:var(--track)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tools input,.tools select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--fg)}
+.detail{background:var(--track);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+@media(max-width:760px){.berthmap{grid-template-columns:1fr 1fr}.yardmap{grid-template-columns:repeat(3,1fr)}}
 footer{color:var(--muted);font-size:13px;margin-top:14px}
-</style></head><body><main>
+</style></head><body><main><div class="langbar"><button id="btn-id" class="on">Bahasa Indonesia</button><button id="btn-en">English</button></div>
 <header class="hero">
 <div class="kicker">Terminal Petikemas Banjarmasin · Untuk Manajemen / Direksi</div>
 <h1>Target RKAP 2026 sudah mendekati, tinggal konsisten</h1>
@@ -156,6 +164,78 @@ footer{color:var(--muted);font-size:13px;margin-top:14px}
 <p class="sub" style="margin-top:8px">Catatan: margin dan OR estimasi tetap sama dengan Jan–Nov karena metodenya rata-rata per TEU; angka resmi menunggu Template KK Desember tutup buku.</p>
 </section>
 
+
+<section class="world" aria-label="Dashboard kelas dunia">
+<h2 data-en="🌍 World-Class Dashboard — Trends, RKAP &amp; Operations Map">🌍 Dashboard Kelas Dunia — Tren, RKAP &amp; Peta Operasi</h2>
+<p class="sub" data-en="Real data only: Jan–Nov official recap, December running (45 vessels), TOS snapshot 16 Dec 13.17–13.18 WITA. December is partial.">Data nyata saja: rekap resmi Jan–Nov, Desember berjalan (45 kapal), snapshot TOS 16 Des 13.17–13.18 WITA. Desember belum sebulan.</p>
+<div class="cols">
+<div><h3 data-en="Cumulative TEU vs annual RKAP target">Kumulatif TEU vs target RKAP setahun</h3>
+<svg viewBox="0 0 720 270" role="img" aria-label="Grafik kumulatif TEU menuju target RKAP 589.966">
+<line x1="40" y1="30" x2="710" y2="30" stroke="#b45309" stroke-dasharray="6 5"/><text x="705" y="22" text-anchor="end" class="cap">RKAP 589.966 TEU</text>
+<polyline points="50.0,209.5 107.3,194.9 164.6,180.1 221.9,163.7 279.2,147.7 336.5,131.7 393.8,113.4 451.1,96.5 508.4,79.4 565.7,61.6 623.0,44.5 680.3,35.5" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="680.3" cy="35.5" r="6" fill="#b45309"/><text x="675" y="23.5" text-anchor="end" class="v">573.309,5 · 97,2%</text>
+<line x1="40" y1="225" x2="710" y2="225" class="axis"/><text x="50.0" y="245" text-anchor="middle">Jan</text><text x="107.3" y="245" text-anchor="middle">Feb</text><text x="164.6" y="245" text-anchor="middle">Mar</text><text x="221.9" y="245" text-anchor="middle">Apr</text><text x="279.2" y="245" text-anchor="middle">Mei</text><text x="336.5" y="245" text-anchor="middle">Jun</text><text x="393.8" y="245" text-anchor="middle">Jul</text><text x="451.1" y="245" text-anchor="middle">Agu</text><text x="508.4" y="245" text-anchor="middle">Sep</text><text x="565.7" y="245" text-anchor="middle">Okt</text><text x="623.0" y="245" text-anchor="middle">Nov</text><text x="680.3" y="245" text-anchor="middle">Des*</text></svg>
+<p class="takeaway" data-en="Remaining 16,656.5 TEU in 16 days = ±1,041 TEU/day. At December pace (±1,821/day) the year would end ≈602,400 TEU (102.1% RKAP) — a scenario, not a guarantee.">Sisa 16.656,5 TEU dalam 16 hari = ±1.041 TEU/hari. Bila laju Desember (±1.821/hari) bertahan, akhir tahun ≈602.400 TEU (102,1% RKAP) — skenario, bukan jaminan.</p></div>
+<div><h3 data-en="Monthly trend: vessel waiting &amp; berth time (hours)">Tren bulanan: waktu tunggu &amp; waktu sandar kapal (jam)</h3>
+<svg viewBox="0 0 720 270" role="img" aria-label="Grafik tren waktu tunggu dan waktu sandar per bulan">
+<polyline points="50.0,185.1 107.3,171.6 164.6,153.0 221.9,176.1 279.2,155.7 336.5,70.8 393.8,136.8 451.1,174.3 508.4,138.3 565.7,134.1 623.0,45.3 680.3,71.4" fill="none" stroke="#b42318" stroke-width="3.5" stroke-linejoin="round"/>
+<polyline points="50.0,177.3 107.3,173.4 164.6,175.2 221.9,177.3 279.2,171.9 336.5,158.4 393.8,160.2 451.1,165.0 508.4,164.1 565.7,159.0 623.0,155.7 680.3,162.9" fill="none" stroke="#14919b" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="50" y="20" class="cap" fill="#b42318">— Waktu tunggu (Des 51,2 jam)</text><text x="330" y="20" class="cap">— Waktu sandar BT (Des 20,7 jam)</text>
+<line x1="40" y1="225" x2="710" y2="225" class="axis"/><text x="50.0" y="245" text-anchor="middle">Jan</text><text x="107.3" y="245" text-anchor="middle">Feb</text><text x="164.6" y="245" text-anchor="middle">Mar</text><text x="221.9" y="245" text-anchor="middle">Apr</text><text x="279.2" y="245" text-anchor="middle">Mei</text><text x="336.5" y="245" text-anchor="middle">Jun</text><text x="393.8" y="245" text-anchor="middle">Jul</text><text x="451.1" y="245" text-anchor="middle">Agu</text><text x="508.4" y="245" text-anchor="middle">Sep</text><text x="565.7" y="245" text-anchor="middle">Okt</text><text x="623.0" y="245" text-anchor="middle">Nov</text><text x="680.3" y="245" text-anchor="middle">Des*</text></svg>
+<p class="takeaway" data-en="Waiting time is the main gap: it spiked in Jun, Nov and Dec, while berth time stayed ~21 hours.">Waktu tunggu adalah celah utama: melonjak Jun, Nov, Des, sedangkan waktu sandar bertahan ±21 jam.</p></div>
+</div>
+<h3 data-en="Berth map (BA MAP berths, TOS snapshot 13.17–13.18)">Peta berth (nomor berth BA MAP, snapshot TOS 13.17–13.18)</h3>
+<div class="water">🌊 DERMAGA 600 m · BOR 49,0%</div>
+<div class="berthmap">
+<div class="berth busy"><h3>B1 · MERATUS CIREBON</h3><div class="meta">BSH GBP TOS 31,998<br>LD sisa 172 · ETD 21.24</div></div>
+<div class="berth"><h3>B2</h3><div class="meta">Tidak ada kapal Working pada snapshot ini</div></div>
+<div class="berth busy"><h3>B3 · ICON CORINTUS</h3><div class="meta">BSH GBP TOS 17,286<br>DS sisa 124 · LD sisa 298 · ETD 17 Des 00.31</div></div>
+<div class="berth busy"><h3>B4 · PGL 01</h3><div class="meta">BSH GBP TOS 33,526<br>LD sisa 245 · ETD 22.28<br>Jeda ke kapal berikut ±32 menit — RAWAN</div></div>
+</div>
+<h3 style="margin-top:14px" data-en="Yard — densest blocks (TOS 16 Dec 09.19, YOR 55.91% then; 53.63% at 13.18)">Yard — blok terpadat (TOS 16 Des 09.19, YOR saat itu 55,91%; pukul 13.18 YOR 53,63%)</h3>
+<div class="yardmap">
+<div class="block" style="background:color-mix(in srgb,#ef4444 28%,var(--panel))">Blok 3B<b>89,03%</b></div>
+<div class="block" style="background:color-mix(in srgb,#ef4444 24%,var(--panel))">Blok 3D<b>86,99%</b></div>
+<div class="block" style="background:color-mix(in srgb,#f59e0b 30%,var(--panel))">Blok 3C<b>85,50%</b></div>
+<div class="block" style="background:color-mix(in srgb,#f59e0b 22%,var(--panel))">Blok 4E<b>79,17%</b></div>
+<div class="block" style="background:color-mix(in srgb,#f59e0b 18%,var(--panel))">Blok 2E<b>78,47%</b></div>
+</div>
+<p class="note" data-en="Schematic map, not to scale. Only blocks reported by TOS are shown; other blocks are not invented.">Peta skematik, tidak berskala. Hanya blok yang dilaporkan TOS yang ditampilkan; blok lain tidak dikarang.</p>
+</section>
+<section class="world" aria-label="Drill down kapal Desember">
+<h2 data-en="🚢 Vessel drill-down — December (45 vessels)">🚢 Drill-down kapal — Desember (45 kapal)</h2>
+<p class="sub" data-en="Search, sort, then click a vessel for detail. Source: data.json from December recap/TOS.">Cari, urutkan, lalu klik kapal untuk detail. Sumber: data.json dari rekap Desember/TOS.</p>
+<div class="tools"><input id="q" type="search" placeholder="Cari kapal / pelayaran…" aria-label="Cari kapal">
+<select id="sort" aria-label="Urutkan"><option value="teus">TEU terbesar</option><option value="wt">Menunggu terlama</option><option value="bt">Sandar terlama</option><option value="bshb">BSH BT terendah</option></select>
+<span class="note" id="count"></span></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Kapal</th><th>Berth</th><th>Box</th><th>TEU</th><th>Tunggu (jam)</th><th>Sandar BT (jam)</th><th>BSH BT</th></tr></thead><tbody id="ships"><tr><td colspan="7">Memuat data kapal…</td></tr></tbody></table></div>
+<div class="detail" id="detail" hidden></div>
+</section>
+<script>
+const fmt=n=>Number(n).toLocaleString('id-ID');
+let ships=[];
+function render(){
+ const q=document.getElementById('q').value.toLowerCase(), k=document.getElementById('sort').value;
+ let a=ships.filter(x=>(x.kapal+' '+x.line+' '+(x.voyage||'')).toLowerCase().includes(q));
+ a.sort((x,y)=>k==='bshb'?(x[k]||99)-(y[k]||99):(y[k]||0)-(x[k]||0));
+ document.getElementById('count').textContent=a.length+' kapal · '+fmt(a.reduce((s,x)=>s+x.teus,0))+' TEU';
+ document.getElementById('ships').innerHTML=a.map((x,i)=>`<tr data-i="${ships.indexOf(x)}"><td><b>${x.kapal}</b><br><span class="note">${x.line} ${x.voyage||''}</span></td><td>${x.berth||'-'}</td><td>${fmt(x.box)}</td><td>${fmt(x.teus)}</td><td>${fmt(x.wt)}</td><td>${fmt(x.bt)}</td><td>${x.bshb?fmt(x.bshb):'-'}</td></tr>`).join('')||'<tr><td colspan="7">Tidak ditemukan</td></tr>';
+ document.querySelectorAll('#ships tr[data-i]').forEach(tr=>tr.onclick=()=>{const x=ships[+tr.dataset.i],d=document.getElementById('detail');d.hidden=false;
+ d.innerHTML=`<b>${x.kapal}</b> · ${x.line} · voyage ${x.voyage||'-'} · berth ${x.berth||'-'} · LOA ${x.loa||'-'} m<br>Bongkar ${fmt(x.bg)} box · Muat ${fmt(x.ml)} box · Total ${fmt(x.box)} box / ${fmt(x.teus)} TEU<br>Menunggu ${fmt(x.wt)} jam · Sandar BT ${fmt(x.bt)} jam · ET/BT ${fmt(x.etbt)}% · BSH BT ${x.bshb?fmt(x.bshb):'-'}<br><span class="note">${x.cat||'Tidak ada catatan hambatan.'}</span>`;});
+}
+fetch('../data.json').then(r=>r.json()).then(d=>{ships=d.r.filter(x=>x.m===12);render();}).catch(()=>{document.getElementById('ships').innerHTML='<tr><td colspan="7">Data kapal belum dapat dimuat.</td></tr>';});
+document.getElementById('q').oninput=render;document.getElementById('sort').onchange=render;
+const dict={'Target RKAP 2026 sudah mendekati, tinggal konsisten':'2026 RKAP target is within reach — stay consistent','Januari–November':'January–November','Desember sementara':'December to date','Progres RKAP setahun':'Annual RKAP progress','Kapal menunggu Desember':'December vessel waiting','Kecepatan Desember':'December productivity','Muatan per bulan (TEU)':'Monthly throughput (TEU)','Kecepatan bongkar muat (BSH BT)':'Berth productivity (BSH BT)','Masalah dan dampaknya':'Problems & impact','Solusi':'Solutions','Keputusan yang disarankan':'Recommended decisions'};
+const orig=new Map();
+function setLang(en){
+ document.documentElement.lang=en?'en':'id';
+ document.querySelectorAll('[data-en]').forEach(el=>{if(!orig.has(el))orig.set(el,el.innerHTML);el.innerHTML=en?el.dataset.en:orig.get(el);});
+ document.querySelectorAll('h1,h2,.label').forEach(el=>{const t=el.textContent.trim();if(en&&dict[t]){if(!orig.has(el))orig.set(el,el.innerHTML);el.textContent=dict[t];}else if(!en&&orig.has(el))el.innerHTML=orig.get(el);});
+ document.getElementById('btn-en').classList.toggle('on',en);document.getElementById('btn-id').classList.toggle('on',!en);
+}
+document.getElementById('btn-en').onclick=()=>setLang(true);
+document.getElementById('btn-id').onclick=()=>setLang(false);
+</script>
 <div class="cols">
 <section><h2>📦 Muatan per bulan (TEU)</h2><p class="sub">Juli tertinggi 55.481 TEU. Desember belum sebulan, jangan dibandingkan langsung.</p>
 <svg viewBox="0 0 720 270" role="img" aria-label="Grafik batang TEU per bulan Januari sampai Desember sementara">
