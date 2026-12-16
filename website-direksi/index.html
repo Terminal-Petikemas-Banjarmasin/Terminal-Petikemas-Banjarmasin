@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id"><head>
+<html lang="id"><head><!-- direksi-version: 2026-12-16-english-fix-2 -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Website Direksi — Terminal Petikemas Banjarmasin</title>
 <meta name="description" content="Satu layar manajemen/direksi Terminal Petikemas Banjarmasin: grafik TEU dan BSH Januari sampai sekarang, kondisi, masalah, solusi, keputusan.">
@@ -260,7 +260,7 @@ function setLang(en){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
  for(const n of nodes){
-  if(n.parentElement && (n.parentElement.closest('#ships')||n.parentElement.closest('#detail')||n.parentElement.closest('#count'))) continue;
+  if(n.parentElement && (n.parentElement.closest('script,style,#ships,#detail,#count'))) continue;
   if(!origText.has(n)) origText.set(n,n.nodeValue);
   n.nodeValue=en?trText(origText.get(n)):origText.get(n);
  }
@@ -282,8 +282,9 @@ function setLang(en){
  const d=document.getElementById('detail'); if(d) d.hidden=true;
  render();
 }
-document.getElementById('btn-en').onclick=()=>setLang(true);
-document.getElementById('btn-id').onclick=()=>setLang(false);
+document.getElementById('btn-en').onclick=()=>{try{localStorage.setItem('direksi-lang','en')}catch(e){} setLang(true);};
+document.getElementById('btn-id').onclick=()=>{try{localStorage.setItem('direksi-lang','id')}catch(e){} setLang(false);};
+document.addEventListener('DOMContentLoaded',()=>{try{if(localStorage.getItem('direksi-lang')==='en')setLang(true);}catch(e){}});
 </script>
 <div class="cols">
 <section><h2>📦 Muatan per bulan (TEU)</h2><p class="sub">Juli tertinggi 55.481 TEU. Desember belum sebulan, jangan dibandingkan langsung.</p>
