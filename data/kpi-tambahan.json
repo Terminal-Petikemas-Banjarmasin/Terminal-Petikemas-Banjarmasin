@@ -18,8 +18,8 @@
   },
   "truckAndGate": {
    "activeHtPerCrane": null,
-   "externalGateNote": "Rata-rata 33,23 menit/truk, n=23.005, total 764.345,56 menit, median bucket 20-30 menit, periode 1-16 Des 2026 + 17 Des 00.00-18.00 WITA, snapshot TOS Gate In & Out Report 17 Des 18.00 WITA; truk 16 Des 21.27-24.00 tidak termasuk. Receiving/Delivery tidak tersedia.",
-   "externalGateTrtMinutes": 33.23,
+   "externalGateNote": "Rata-rata 33,21 menit/truk, n=23.161, total 769.122,99 menit, median bucket 20-30 menit, periode 1-16 Des 2026 + 17 Des 00.00-21.28 WITA, snapshot TOS Gate In & Out Report 17 Des 21.28 WITA; truk 16 Des 21.27-24.00 tidak termasuk. Receiving/Delivery tidak tersedia.",
+   "externalGateTrtMinutes": 33.21,
    "htRoundTimeMinutes": null,
    "targetHtPerCrane": 5
   },
@@ -49,46 +49,47 @@
  },
  "lastSyncIso": "2026-12-17T10:31:20.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-17 17:31",
+  "asOfWita": "2026-12-17 21:21",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 2,
-  "vesselsBerthedNote": "Kapal Working snapshot TOS cloud 17 Desember 2026 17.24-17.31 WITA: MERATUS KARIMATA BP196W/2026 B1 ATB 16 Des 22.10 WITA, ETD 17 Des 21.00 WITA, DS selesai 435/435 sisa 0, LD selesai 111/204 sisa 93, BSH GBP TOS 28,229 snapshot 17.30 WITA. LINTAS BRANTAS 20/2026 B3 ATB 17 Des 10.23 WITA, ETD 18 Des 08.10 WITA, DS selesai 202/263 sisa 61, LD selesai 0/167 sisa 167, BSH GBP TOS 28,783 snapshot 17.24 WITA. LUMOSO BAHAGIA 540 departed 17 Des 14.43 WITA; rekap Desember 49 kapal / 25.106 box / 29.986 TEU.",
+  "vesselsBerthed": 3,
+  "vesselsBerthedNote": "Kapal Working snapshot TOS cloud 17 Desember 2026 21.17-21.21 WITA: MERATUS KARIMATA BP196W/2026 B1 ATB 16 Des 22.10 WITA, ETD 17 Des 21.00 WITA, DS selesai 435/435 sisa 0, LD selesai 153/204 sisa 51, BSH GBP TOS 25,369 snapshot 21.20 WITA. LINTAS BRANTAS 20/2026 B3 ATB 17 Des 10.23 WITA, ETD 18 Des 08.10 WITA, DS selesai 259/263 sisa 4, LD selesai 14/167 sisa 153, BSH GBP TOS 24,889 snapshot 21.21 WITA. MERATUS CILEGON B4 ATB 17 Des 17.03 WITA, ETD 18 Des 18.00 WITA, DS selesai 33/258 sisa 225, LD selesai 0/0 sisa 0, BSH GBP TOS 7,656 snapshot 21.21 WITA. Tidak ada departed baru sesudah LUMOSO BAHAGIA 540 ATD 17 Des 14.43 WITA; rekap Desember tetap 49 kapal / 25.106 box / 29.986 TEU.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 14,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (49 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
    "MERATUS KARIMATA",
-   "LINTAS BRANTAS"
+   "LINTAS BRANTAS",
+   "MERATUS CILEGON"
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-17 17:58",
+  "asOfWita": "2026-12-17 21:26",
   "categories": {
-   "bongkarEmptyDays": 2.75,
-   "bongkarEmptyN": 61,
+   "bongkarEmptyDays": 2.78,
+   "bongkarEmptyN": 64,
    "bongkarFullDays": 3.83,
-   "bongkarFullN": 12895,
+   "bongkarFullN": 13029,
    "muatEmptyDays": 3.16,
-   "muatEmptyN": 8928,
+   "muatEmptyN": 8963,
    "muatFullDays": 2.87,
-   "muatFullN": 3274
+   "muatFullN": 3288
   },
-  "containers": 25158,
-  "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out, dedup Cargo ID, Out 1-17 Des 2026 s.d. snapshot 17.58 WITA, median 2,73 hari.",
+  "containers": 25344,
+  "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out, dedup Cargo ID, Out 1-17 Des 2026 s.d. snapshot 21.26 WITA, median 2,73 hari.",
   "period": "1–17 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-  "totalDays": 3.46
+  "totalDays": 3.47
  },
  "liveYor": {
-  "asOfWita": "2026-12-17 17:51",
-  "availableTeu": 5657,
-  "box": 5345,
+  "asOfWita": "2026-12-17 21:23",
+  "availableTeu": 5707,
+  "box": 5313,
   "capacityTeu": 11907,
-  "densestBlock": "3B 80,30% (432/538 TEU)",
-  "densityPct": 52.49,
-  "note": "Terisi 6.250 dari 11.907 TEU, 5.345 box, tersedia 5.657 TEU (snapshot TOS cloud 17 Des 17.48-17.51 WITA). Blok terpadat: 3B 80,30% (432/538), 3A 78,81%, 4F 78,17%, 3D 71,56%, 2C 68,06%; BF3 0/700 termasuk hitungan.",
+  "densestBlock": "3A 80,86% (435/538 TEU)",
+  "densityPct": 52.07,
+  "note": "Terisi 6.200 dari 11.907 TEU, 5.313 box, tersedia 5.707 TEU (snapshot TOS cloud 17 Des 21.22-21.23 WITA). Blok terpadat: 3A 80,86% (435/538), 3B 79,18%, 4F 75,50%, 3C 71,93%, 3D 67,47%; BF3 0/700 termasuk hitungan.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6250
+  "teu": 6200
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
