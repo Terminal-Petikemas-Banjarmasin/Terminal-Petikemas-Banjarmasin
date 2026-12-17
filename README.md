@@ -3,15 +3,15 @@
 Dashboard kinerja kunjungan kapal 2026, berdasarkan dashboard buatan Claude dan diperbarui dengan data Desember sementara dari Google Drive `Laporankinerjakapal/desember 2026`.
 
 - `index.html`: dashboard utama Januari–Desember sementara, termasuk analisis Januari–November yang ditandai periodenya
-- `data.json`: 988 kunjungan (939 Januari–November + 49 Desember sementara) dan penyebab henti
+- `data.json`: 990 kunjungan (939 Januari–November + 51 Desember sementara) dan penyebab henti
 - `analisis-manajemen.html`: analisis komprehensif & acuan keputusan manajemen (Januari–November + Desember sementara) dengan lampiran audit angka
-- `kapal.html` + `kapal.json`: detail kinerja per kapal Januari–Desember sementara (49 kapal Desember dari folder kapal Drive; gate receiving/delivery masih November)
+- `kapal.html` + `kapal.json`: detail kinerja per kapal Januari–Desember sementara (51 kapal Desember dari folder kapal Drive; gate receiving/delivery masih November)
 - `simulasi.html`: simulasi jumlah kapal pelayaran dengan skenario Desember sementara
 - `direksi.html`: ringkasan satu layar untuk manajemen/direksi (angka kapal Desember dihitung ulang sinkron; YOR/dwelling/kapal Working snapshot TOS manual)
 - `perbarui.html`: menyiapkan `data.json` baru dari file Excel kinerja
 - `data/kpi-tambahan.json` + `js/kpi-audit-enhancer.js`: indikator bottleneck & kualitas laba (WITA), dihitung ulang dari data.json
 - `manifest.webmanifest`, `sw.js`, `icons/`: PWA, bisa dipasang di layar utama
 
-Data per 17 Desember 2026: Desember sementara 49 kapal, 25.106 box, 29.986 TEUs (bongkar 13.021 box, muat 12.085 box). Januari–Desember sementara 988 kapal, 483.360 box, 575.978,5 TEUs. Sumber Desember: `12-2026 Laporan Kinerja Seluruh Kapal (Desember).xlsx` + folder `kapal` di Drive `Laporankinerjakapal/desember 2026`, disinkronkan otomatis oleh `sinkron_drive.py`.
+Data per 18 Desember 2026: Desember sementara 51 kapal, 26.175 box, 31.258 TEUs (bongkar 13.719 box, muat 12.456 box). Januari–Desember sementara 990 kapal, 484.429 box, 577.250,5 TEUs. Sumber Desember: `12-2026 Laporan Kinerja Seluruh Kapal (Desember).xlsx` + folder `kapal` di Drive `Laporankinerjakapal/desember 2026`, disinkronkan otomatis oleh `sinkron_drive.py`.
 
 Website: https://terminal-petikemas-banjarmasin.github.io/Terminal-Petikemas-Banjarmasin/
