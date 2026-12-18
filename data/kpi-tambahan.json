@@ -18,7 +18,7 @@
   },
   "truckAndGate": {
    "activeHtPerCrane": null,
-   "externalGateNote": "Rata-rata 33,15 menit/truk, n=24.981, total 828.145,47 menit, median bucket 20-30 menit, periode 1-18 Des 2026 (18 Des s.d. 18.16 WITA), snapshot TOS Gate In & Out Report 18 Des 18.16 WITA. Receiving/Delivery tidak tersedia.",
+   "externalGateNote": "Rata-rata 33,15 menit/truk, n=25.216, total 835.879,84 menit, median bucket 20-30 menit, periode 1-18 Des 2026 (18 Des s.d. 21.31 WITA), snapshot TOS Gate In & Out Report 18 Des 21.31 WITA. Receiving/Delivery tidak tersedia.",
    "externalGateTrtMinutes": 33.15,
    "htRoundTimeMinutes": null,
    "targetHtPerCrane": 5
@@ -49,10 +49,10 @@
  },
  "lastSyncIso": "2026-12-18T10:32:38.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-18 17:57",
+  "asOfWita": "2026-12-18 21:19",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 2,
-  "vesselsBerthedNote": "Kapal Working snapshot TOS cloud 18 Desember 2026 17.57 WITA: SPIL RETNO 36/2026 B3 ATB 18 Des 12.14 WITA, ETD 19 Des 21.37 WITA, DS selesai 173/441 sisa 268, LD selesai 0/0 sisa 0, BSH GBP TOS 30,255 snapshot 17.57 WITA. MERATUS CILEGON BJ6O2S/2026 B4 status Work Completed, belum Departure pada cek 18.16 WITA, ETD 18 Des 18.00 WITA. LAGUN MAS departed 18 Des 16.15 WITA; rekap Desember kini 52 kapal / 26.525 box / 31.656 TEU.",
+  "vesselsBerthedNote": "Kapal Working snapshot TOS cloud 18 Desember 2026 21.19 WITA: SPIL RETNO 36/2026 B3 ATB 18 Des 12.14 WITA, ETD 19 Des 21.37 WITA, DS selesai 303/441 sisa 138, LD selesai 0/0 sisa 0, BSH GBP TOS 33,334 snapshot 21.19 WITA. MERATUS CILEGON BJ6O2S/2026 B4 status Work Completed, belum Departure pada cek 21.31 WITA, ETD 18 Des 18.00 WITA. LAGUN MAS departed 18 Des 16.15 WITA; rekap Desember kini 52 kapal / 26.525 box / 31.656 TEU.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 17,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (52 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
@@ -61,33 +61,33 @@
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-18 18:06",
+  "asOfWita": "2026-12-18 21:25",
   "categories": {
-   "bongkarEmptyDays": 2.34,
-   "bongkarEmptyN": 94,
+   "bongkarEmptyDays": 2.32,
+   "bongkarEmptyN": 98,
    "bongkarFullDays": 3.84,
-   "bongkarFullN": 13776,
+   "bongkarFullN": 13917,
    "muatEmptyDays": 3.09,
    "muatEmptyN": 9488,
    "muatFullDays": 3.0,
    "muatFullN": 3461
   },
-  "containers": 26819,
-  "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out, dedup Cargo ID, Out 1-18 Des 2026 s.d. snapshot 18.06 WITA, median 2,70 hari.",
+  "containers": 26964,
+  "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out, dedup Cargo ID, Out 1-18 Des 2026 s.d. snapshot 21.25 WITA, median 2,70 hari.",
   "period": "1–18 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
   "totalDays": 3.46
  },
  "liveYor": {
-  "asOfWita": "2026-12-18 18:00",
-  "availableTeu": 5822,
-  "box": 5166,
+  "asOfWita": "2026-12-18 21:21",
+  "availableTeu": 5751,
+  "box": 5243,
   "capacityTeu": 11907,
-  "densestBlock": "3A 81,60% (439/538 TEU)",
-  "densityPct": 51.1,
-  "note": "Terisi 6.085 dari 11.907 TEU, 5.166 box, tersedia 5.822 TEU (snapshot TOS cloud 18 Des 18.00 WITA). Blok terpadat: 3A 81,60% (439/538), 4C 76,17%, 3B 72,86%, 2F 72,22%, 4E 70,17%; BF3 0/700 termasuk hitungan.",
+  "densestBlock": "4C 77,33% (464/600 TEU)",
+  "densityPct": 51.7,
+  "note": "Terisi 6.156 dari 11.907 TEU, 5.243 box, tersedia 5.751 TEU (snapshot TOS cloud 18 Des 21.21 WITA). Blok terpadat: 4C 77,33% (464/600), 3A 77,32% (416/538), 3B 72,86%, 4E 72,33%, 4F 69,83%; BF3 0/700 termasuk hitungan.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6085
+  "teu": 6156
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
