@@ -18,8 +18,8 @@
   },
   "truckAndGate": {
    "activeHtPerCrane": null,
-   "externalGateNote": "Rata-rata 33,27 menit/truk, n=24.426, total 812.595,79 menit, median bucket 20-30 menit, periode 1-18 Des 2026 (18 Des s.d. 13.26 WITA), snapshot TOS Gate In & Out Report 18 Des 13.26 WITA. Receiving/Delivery tidak tersedia.",
-   "externalGateTrtMinutes": 33.27,
+   "externalGateNote": "Rata-rata 33,15 menit/truk, n=24.981, total 828.145,47 menit, median bucket 20-30 menit, periode 1-18 Des 2026 (18 Des s.d. 18.16 WITA), snapshot TOS Gate In & Out Report 18 Des 18.16 WITA. Receiving/Delivery tidak tersedia.",
+   "externalGateTrtMinutes": 33.15,
    "htRoundTimeMinutes": null,
    "targetHtPerCrane": 5
   },
@@ -47,48 +47,47 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-17T22:15:55.000Z",
+ "lastSyncIso": "2026-12-18T10:32:38.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-18 13:19",
+  "asOfWita": "2026-12-18 17:57",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 2,
-  "vesselsBerthedNote": "Kapal Working snapshot TOS cloud 18 Desember 2026 13.17-13.19 WITA: LAGUN MAS 57/26 B1 ATB 18 Des 02.37 WITA, ETD 18 Des 19.18 WITA, DS selesai 203/203 sisa 0, LD selesai 98/150 sisa 52, BSH GBP TOS 28,116 snapshot 13.19 WITA. MERATUS CILEGON BJ6O2S/2026 B4 ATB 17 Des 17.03 WITA, ETD 18 Des 18.00 WITA, DS selesai 258/258 sisa 0, LD selesai 306/346 sisa 40, BSH GBP TOS 27,854 snapshot 13.18 WITA. B2 dan B3 tidak ada kapal Working pada snapshot ini (SPIL RETNO masih Planned ETB 12.00 B3 di TOS). Tidak ada departed baru sesudah LINTAS BRANTAS 18 Des 05.05 WITA; rekap Desember tetap 51 kapal / 26.175 box / 31.258 TEU.",
+  "vesselsBerthedNote": "Kapal Working snapshot TOS cloud 18 Desember 2026 17.57 WITA: SPIL RETNO 36/2026 B3 ATB 18 Des 12.14 WITA, ETD 19 Des 21.37 WITA, DS selesai 173/441 sisa 268, LD selesai 0/0 sisa 0, BSH GBP TOS 30,255 snapshot 17.57 WITA. MERATUS CILEGON BJ6O2S/2026 B4 status Work Completed, belum Departure pada cek 18.16 WITA, ETD 18 Des 18.00 WITA. LAGUN MAS departed 18 Des 16.15 WITA; rekap Desember kini 52 kapal / 26.525 box / 31.656 TEU.",
   "vesselsWaitingAnchorage": null,
-  "vesselsWaitingOver72h": 16,
-  "vesselsWaitingOver72hNote": "Kapal Desember sementara (51 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
+  "vesselsWaitingOver72h": 17,
+  "vesselsWaitingOver72hNote": "Kapal Desember sementara (52 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "LAGUN MAS",
-   "MERATUS CILEGON"
+   "SPIL RETNO"
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-18 13:22",
+  "asOfWita": "2026-12-18 18:06",
   "categories": {
-   "bongkarEmptyDays": 2.49,
-   "bongkarEmptyN": 78,
-   "bongkarFullDays": 3.83,
-   "bongkarFullN": 13495,
-   "muatEmptyDays": 3.1,
-   "muatEmptyN": 9398,
+   "bongkarEmptyDays": 2.34,
+   "bongkarEmptyN": 94,
+   "bongkarFullDays": 3.84,
+   "bongkarFullN": 13776,
+   "muatEmptyDays": 3.09,
+   "muatEmptyN": 9488,
    "muatFullDays": 3.0,
-   "muatFullN": 3459
+   "muatFullN": 3461
   },
-  "containers": 26430,
-  "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out, dedup Cargo ID, Out 1-18 Des 2026 s.d. snapshot 13.22 WITA, median 2,71 hari.",
+  "containers": 26819,
+  "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out, dedup Cargo ID, Out 1-18 Des 2026 s.d. snapshot 18.06 WITA, median 2,70 hari.",
   "period": "1–18 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
   "totalDays": 3.46
  },
  "liveYor": {
-  "asOfWita": "2026-12-18 13:20",
-  "availableTeu": 5979,
-  "box": 5091,
+  "asOfWita": "2026-12-18 18:00",
+  "availableTeu": 5822,
+  "box": 5166,
   "capacityTeu": 11907,
-  "densestBlock": "3A 82,16% (442/538 TEU)",
-  "densityPct": 49.79,
-  "note": "Terisi 5.928 dari 11.907 TEU, 5.091 box, tersedia 5.979 TEU (snapshot TOS cloud 18 Des 13.20 WITA). Blok terpadat: 3A 82,16% (442/538), 2G 76,72%, 3B 74,16%, 4F 70,50%, 3C 68,59%; BF3 0/700 termasuk hitungan.",
+  "densestBlock": "3A 81,60% (439/538 TEU)",
+  "densityPct": 51.1,
+  "note": "Terisi 6.085 dari 11.907 TEU, 5.166 box, tersedia 5.822 TEU (snapshot TOS cloud 18 Des 18.00 WITA). Blok terpadat: 3A 81,60% (439/538), 4C 76,17%, 3B 72,86%, 2F 72,22%, 4E 70,17%; BF3 0/700 termasuk hitungan.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 5928
+  "teu": 6085
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
@@ -101,16 +100,16 @@
   "approachTimeAt": null,
   "notBreakdown": {
    "documentsAndOther": null,
-   "hatchCoverAndLashing": 49.23,
-   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 2,03 + Close Hatch 2,42 + Lashing/Unlashing Internal 44,78 dari data.json c[].",
+   "hatchCoverAndLashing": 49.88,
+   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 2,03 + Close Hatch 2,42 + Lashing/Unlashing Internal 45,43 dari data.json c[].",
    "shiftChange": null,
    "weatherRain": 2.98,
    "weatherRainNote": "Jam crane total Desember: Bad Weather 2,98 dari data.json c[]."
   },
-  "period": "Desember 2026 (sementara, 51 kapal)",
+  "period": "Desember 2026 (sementara, 52 kapal)",
   "postponeTimePt": null,
-  "waitingTimeBerth": 52.6,
-  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (52,6 jam, 51 kapal).",
+  "waitingTimeBerth": 54.1,
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (54,1 jam, 52 kapal).",
   "waitingTimeTideChannel": null
  }
 }
