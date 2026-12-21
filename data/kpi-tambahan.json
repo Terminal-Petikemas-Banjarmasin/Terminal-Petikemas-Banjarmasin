@@ -18,8 +18,8 @@
   },
   "truckAndGate": {
    "activeHtPerCrane": null,
-   "externalGateNote": "Rata-rata 32,34 menit/truk, n=28.029, total 906.443,82 menit, median bucket 20-30 menit, periode 1-21 Des 2026 (21 Des s.d. 13.28 WITA), snapshot TOS Gate In & Out Report 21 Des 13.28 WITA. Receiving/Delivery tidak tersedia.",
-   "externalGateTrtMinutes": 32.34,
+   "externalGateNote": "Rata-rata 32,35 menit/truk, n=28.426, total 919.565,09 menit, median bucket 20-30 menit, periode 1-21 Des 2026 (21 Des s.d. 17.27 WITA), snapshot TOS Gate In & Out Report 21 Des 17.27 WITA. Receiving/Delivery tidak tersedia.",
+   "externalGateTrtMinutes": 32.35,
    "htRoundTimeMinutes": null,
    "targetHtPerCrane": 5
   },
@@ -49,15 +49,16 @@
  },
  "lastSyncIso": "2026-12-21T05:45:01.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-21 13:17",
+  "asOfWita": "2026-12-21 17:18",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 1,
-  "vesselsBerthedNote": "Kapal Working snapshot TOS cloud 21 Desember 2026 13.17 WITA: MERATUS LEMBATA BP195W/2026 B3 ATB 21 Des 00.52 WITA, ETD 22 Des 03.00 WITA, DS selesai 469/503 sisa 34, LD selesai 0/226 sisa 226, BSH GBP TOS 37,729 snapshot 13.17 WITA. Berth dari BA MAP siang 21 Des. SPIL HANA departed 21 Des 12.33 WITA; rekap Desember kini 59 kapal / 31.125 box / 37.061 TEU. INTAN DAYA 4 masih Arrival ETB rencana 21 Des 12.00 WITA pada snapshot 13.28 WITA.",
+  "vesselsBerthed": 2,
+  "vesselsBerthedNote": "Kapal Working snapshot TOS cloud 21 Desember 2026 17.18-17.19 WITA: MERATUS LEMBATA BP195W/2026 B2 ATB 21 Des 00.52 WITA, ETD 22 Des 03.00 WITA, DS selesai 503/503 sisa 0, LD selesai 142/226 sisa 84, BSH GBP TOS 39,223 snapshot 17.18 WITA. INTAN DAYA 4 28W26 B3 ATB 21 Des 13.25 WITA, ETD 22 Des 02.00 WITA, DS selesai 40/158 sisa 118, LD selesai 0/118 sisa 118, BSH GBP TOS 10,246 snapshot 17.19 WITA. Nomor berth dari BA MAP sore 21 Des. Tidak ada departed baru sesudah SPIL HANA ATD 21 Des 12.33 WITA; rekap Desember tetap 59 kapal / 31.125 box / 37.061 TEU.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 19,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (59 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "MERATUS LEMBATA"
+   "MERATUS LEMBATA",
+   "INTAN DAYA 4"
   ]
  },
  "liveDwelling": {
@@ -79,15 +80,15 @@
   "totalDays": 3.46
  },
  "liveYor": {
-  "asOfWita": "2026-12-21 13:22",
-  "availableTeu": 5323,
-  "box": 5582,
+  "asOfWita": "2026-12-21 17:20",
+  "availableTeu": 5487,
+  "box": 5431,
   "capacityTeu": 11907,
-  "densestBlock": "3A 88,10% (474/538 TEU)",
-  "densityPct": 55.3,
-  "note": "Terisi 6.584 dari 11.907 TEU, 5.582 box, tersedia 5.323 TEU (snapshot TOS cloud 21 Des 13.22 WITA). Blok terpadat: 3A 88,10% (474/538), 3D 87,92% (473/538), 3B 87,92% (473/538), 3C 87,55% (471/538), 2F 85,78% (386/450); BF3 0/700 termasuk hitungan.",
+  "densestBlock": "3A 85,32% (459/538 TEU)",
+  "densityPct": 53.92,
+  "note": "Terisi 6.420 dari 11.907 TEU, 5.431 box, tersedia 5.487 TEU (snapshot TOS cloud 21 Des 17.20 WITA). Blok terpadat: 3A 85,32% (459/538), 3C 85,13% (458/538), 3B 84,39% (454/538), 3D 81,04% (436/538), 2F 79,56% (358/450); BF3 0/700 termasuk hitungan. Jumlah blok sama TOTAL terverifikasi.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6584
+  "teu": 6420
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
