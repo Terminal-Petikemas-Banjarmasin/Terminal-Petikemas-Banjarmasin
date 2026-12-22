@@ -323,7 +323,21 @@ dd{margin:0}
       z.file('manifest.webmanifest', await fetchText('manifest.webmanifest'));
       z.file('sw.js', await fetchText('sw.js'));
       z.file('kapal.html', await fetchText('kapal.html'));
-      z.file('kapal.json', await fetchText('kapal.json'));
+      var kapalManifest = JSON.parse(await fetchText('kapal.json'));
+      if (kapalManifest.parts) {
+        var kapalChunks = [];
+        for (var part of kapalManifest.parts) {
+          var partText = await fetchText(part.file + '?v=' + part.sha256.slice(0, 16));
+          z.file(part.file, partText);
+          kapalChunks = kapalChunks.concat(JSON.parse(partText).v);
+        }
+        var kapalFull = Object.assign({}, kapalManifest, { v: kapalChunks });
+        delete kapalFull.parts; delete kapalFull.split; delete kapalFull.total_v;
+        z.file('kapal.json', JSON.stringify(kapalManifest));
+        z.file('kapal-penuh.json', JSON.stringify(kapalFull));
+      } else {
+        z.file('kapal.json', JSON.stringify(kapalManifest));
+      }
       z.file('simulasi.html', await fetchText('simulasi.html'));
       for (var p of ['icons/icon.svg']) z.file(p, await fetchText(p));
       for (var p2 of ['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon.svg']) { var rb = await fetch(p2); if (!rb.ok) throw new Error(p2 + ' tidak bisa diambil'); z.file(p2, await rb.arrayBuffer()); }
