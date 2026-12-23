@@ -232,7 +232,7 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
     <div class="grid">
       <label>Frekuensi layanan <output id="o-freq"></output><input id="in-freq" type="range" min="1" max="7" step="0.5" value="2"></label>
       <label>Waiting time sandar <output id="o-wait"></output><input id="in-wait" type="range" min="0" max="96" step="1" value="50"></label>
-      <label>Waktu sandar (BT) <output id="o-berth"></output><input id="in-berth" type="range" min="8" max="40" step="0.5" value="20"></label>
+      <label>Waktu sandar (BT) <output id="o-berth"></output><input id="in-berth" type="range" min="8" max="40" step="0.5" value="20.5"></label>
       <label>Berlayar + di Surabaya <output id="o-sea"></output><input id="in-sea" type="range" min="72" max="192" step="1" value="131"></label>
     </div>
     <p class="result" id="try-result"></p>
@@ -246,7 +246,7 @@ html.rec .film{width:1920px;height:1080px;aspect-ratio:auto;border-radius:0;box-
 
   var A = 131, S0 = 24, HEAD = 84, BOX = 500, DAYS = 28, T0 = 5, T1 = 95, TEND = 100, H0 = 25;
   var SC = [
-    { badge: 'SEKARANG', title: 'Desember 2026 sementara', c: 'var(--now)', wt: 50.14, bt: 20.22, n: 3,
+    { badge: 'SEKARANG', title: 'Desember 2026 sementara', c: 'var(--now)', wt: 50.14, bt: 20.30, n: 3,
       wtS: '50 jam', wtD: '(2,1 hari)', btS: '20 jam', btD: '(0,8 hari)', rot: '8,4 hari', rotX: '',
       note: 'Kapal ketiga ditambah agar tetap 2 kali seminggu', reveal: 15 },
     { badge: 'PERNAH TERCAPAI', title: 'Januari–Mei 2026', c: 'var(--mid)', wt: 18.94, bt: 16.67, n: 2,
