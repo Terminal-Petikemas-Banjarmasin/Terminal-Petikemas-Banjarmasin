@@ -10,7 +10,13 @@
  "theme_color": "#0f766e",
  "icons": [
   {
-   "src": "https://lh3.googleusercontent.com/d/1pSFoUuMIk_4CXMFu1ctKe5_D_hQvoAkb=s512",
+   "src": "website-direksi/icon-192-20261223.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "website-direksi/icon-512-20261223.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
@@ -22,7 +28,7 @@
    "url": "kapal.html",
    "icons": [
     {
-     "src": "https://lh3.googleusercontent.com/d/1pSFoUuMIk_4CXMFu1ctKe5_D_hQvoAkb=s512",
+     "src": "website-direksi/icon-512-20261223.png",
      "sizes": "512x512"
     }
    ]
@@ -32,7 +38,7 @@
    "url": "perbarui.html",
    "icons": [
     {
-     "src": "https://lh3.googleusercontent.com/d/1pSFoUuMIk_4CXMFu1ctKe5_D_hQvoAkb=s512",
+     "src": "website-direksi/icon-512-20261223.png",
      "sizes": "512x512"
     }
    ]
