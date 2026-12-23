@@ -1,6 +1,6 @@
 // Service worker: data dan halaman diambil dari internet dulu (selalu terbaru),
 // salinan terakhir dipakai bila sedang offline.
-const CACHE = 'kinerja-tpk-v213-tos202612232114';
+const CACHE = 'kinerja-tpk-v216-tos202612240514';
 const CORE = ['./', 'index.html', 'analisis-manajemen.html', 'perbarui.html', 'data.json', 'kapal.html', 'kapal.json', 'data/kapal-v-1.json', 'data/kapal-v-2.json', 'data/kapal-v-3.json', 'data/kapal-v-4.json', 'data/kapal-v-5.json', 'data/kapal-v-6.json', 'data/kapal-v-7.json', 'data/kapal-v-8.json', 'simulasi.html', 'direksi.html', 'website-direksi/', 'website-direksi/index.html', 'manifest.webmanifest', 'icons/icon.svg', 'data/kpi-tambahan.json', 'js/kpi-audit-enhancer.js'];
 
 self.addEventListener('install', e => {
