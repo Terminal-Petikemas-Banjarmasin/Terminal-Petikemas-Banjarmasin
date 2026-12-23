@@ -1,0 +1,18 @@
+{
+ "name": "Website Direksi TPK Banjarmasin",
+ "short_name": "Direksi TPK",
+ "lang": "id",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#0b2a54",
+ "theme_color": "#0b2a54",
+ "icons": [
+  {
+   "src": "https://drive.google.com/uc?export=download&id=1pSFoUuMIk_4CXMFu1ctKe5_D_hQvoAkb",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
