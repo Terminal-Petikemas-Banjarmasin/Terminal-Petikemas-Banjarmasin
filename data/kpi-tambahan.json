@@ -87,7 +87,14 @@
   "note": "Terisi 6.174 dari 11.907 TEU, 5.215 box, tersedia 5.733 TEU (snapshot TOS cloud 24 Des 13.21 WITA). Blok terpadat: 3A 83,64% (450/538), 3B 82,34% (443/538), 3C 73,42% (395/538), 4D 72,83% (437/600), 2E 69,91% (302/432); BF3 0/700 termasuk hitungan. Jumlah blok sama TOTAL terverifikasi.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
   "teu": 6174,
-  "yorPct": 51.85
+  "yorPct": 51.85,
+  "densityPct": 51.85,
+  "densestBlock": {
+   "name": "3A",
+   "densityPct": 83.64,
+   "teu": 450,
+   "capacityTeu": 538
+  }
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
