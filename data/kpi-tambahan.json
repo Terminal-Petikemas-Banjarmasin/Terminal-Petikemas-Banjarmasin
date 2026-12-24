@@ -47,46 +47,47 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-24T01:44:51.000Z",
+ "lastSyncIso": "2026-12-24T05:42:35.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-24 09:20",
+  "asOfWita": "2026-12-24 13:20",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 2,
-  "vesselsBerthedNote": "Kapal Working snapshot TOS cloud 24 Desember 2026 09.20 WITA: ICON NEHEMIA 11/26 B4 ATB 23 Des 18.15, ETD 24 Des 17.00, DS 297/297 sisa 0, LD 137/137 sisa 0, BSH GBP TOS 28,780 snapshot 09.20, Work End 09.02. INTAN DAYA 17 B1 ATB 24 Des 08.30 status Ready, belum Working, ETD 25 Des 09.26. Nomor berth dari BA MAP sore 23 Des revisi update 17.05. LUMOSO BAHAGIA 541 departed 24 Des 08.45; rekap Desember kini 68 kapal / 35.464 box / 42.163 TEU.",
+  "vesselsBerthedNote": "Kapal Working snapshot TOS cloud 24 Desember 2026 13.20 WITA: ICON NEHEMIA 11/26 B4 ATB 23 Des 18.15, ETD 24 Des 17.00, DS 297/297 sisa 0, LD 137/137 sisa 0, BSH GBP TOS 22,753 snapshot 13.20, Work End 09.02. INTAN DAYA 17 B1 ATB 24 Des 08.30, ETD 25 Des 09.26, DS 49/288 sisa 239, LD 0/0, BSH GBP TOS 10,122 snapshot 13.20. Nomor berth dari BA MAP siang 24 Des update 11.50. LUMOSO BAHAGIA 541 departed 24 Des 12.42 (koreksi TOS); rekap Desember kini 68 kapal / 35.464 box / 42.163 TEU.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 20,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (68 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "ICON NEHEMIA"
+   "ICON NEHEMIA",
+   "INTAN DAYA 17"
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-24 09:27",
+  "asOfWita": "2026-12-24 13:25",
   "categories": {
    "bongkarEmptyDays": 2.06,
    "bongkarEmptyN": 164,
    "bongkarFullDays": 3.94,
-   "bongkarFullN": 17968,
+   "bongkarFullN": 18167,
    "muatEmptyDays": 3.09,
    "muatEmptyN": 12646,
    "muatFullDays": 2.74,
    "muatFullN": 4434
   },
-  "containers": 35212,
-  "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out, dedup Cargo ID, Out 1 Des 2026 s.d. snapshot 09.27 WITA 24 Des, median 2,75 hari.",
+  "containers": 35411,
+  "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out, dedup Cargo ID, Out 1 Des 2026 s.d. snapshot 13.25 WITA 24 Des, median 2,75 hari.",
   "period": "1–24 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-  "totalDays": 3.47
+  "totalDays": 3.48
  },
  "liveYor": {
-  "asOfWita": "2026-12-24 09:21",
-  "availableTeu": 5794,
-  "box": 5185,
+  "asOfWita": "2026-12-24 13:21",
+  "availableTeu": 5733,
+  "box": 5215,
   "capacityTeu": 11907,
-  "note": "Terisi 6.113 dari 11.907 TEU, 5.185 box, tersedia 5.794 TEU (snapshot TOS cloud 24 Des 09.21 WITA). Blok terpadat: 3A 87,73% (472/538), 3B 87,55% (471/538), 3C 75,46% (406/538), 2E 74,77% (323/432), 2F 72,22% (325/450); BF3 0/700 termasuk hitungan. Jumlah blok sama TOTAL terverifikasi.",
+  "note": "Terisi 6.174 dari 11.907 TEU, 5.215 box, tersedia 5.733 TEU (snapshot TOS cloud 24 Des 13.21 WITA). Blok terpadat: 3A 83,64% (450/538), 3B 82,34% (443/538), 3C 73,42% (395/538), 4D 72,83% (437/600), 2E 69,91% (302/432); BF3 0/700 termasuk hitungan. Jumlah blok sama TOTAL terverifikasi.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6113,
-  "yorPct": 51.34
+  "teu": 6174,
+  "yorPct": 51.85
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
