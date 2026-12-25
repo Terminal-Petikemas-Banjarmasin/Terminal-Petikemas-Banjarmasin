@@ -49,10 +49,10 @@
  },
  "lastSyncIso": "2026-12-25T07:19:31.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-25 21:18",
+  "asOfWita": "2026-12-26 01:18",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 3,
-  "vesselsBerthedNote": "Kapal Working 25 Desember 2026 snapshot TOS 21.18 WITA: ARMADA SENADA Berth B2 (BSH GBP TOS 15,015 snapshot 21.18, DS sisa 218, LD sisa 410, ATB 25 Des 18.51, ETD 26 Des 21.00), DERYA MAS Berth B3 (BSH GBP TOS 32,796 snapshot 21.18, DS sisa 0, LD sisa 269, ETD 26 Des 06.00) dan MERATUS CILEGON Berth B4 (BSH GBP TOS 23,487 snapshot 21.18, DS sisa 55, LD sisa 350, ETD 26 Des 14.01 jadwal BA MAP; ETD di Vessel & Voyage TOS tampil 28 Des 20.00). Nomor berth dari BA MAP sore 25 Des update 16.01. Tidak ada kapal departed baru sesudah INTAN DAYA 17 departed 25 Des 11.45 WITA; rekap Desember 72 kapal / 37.098 box / 44.293 TEU.",
+  "vesselsBerthedNote": "Kapal Working 26 Desember 2026 snapshot TOS 01.18 WITA: ARMADA SENADA Berth B2 (BSH GBP TOS 23,646 snapshot 01.16, DS sisa 103, LD sisa 410, ATB 25 Des 18.51, ETD 26 Des 21.00), DERYA MAS Berth B3 (BSH GBP TOS 36,155 snapshot 01.17, DS sisa 0, LD sisa 70, ETD 26 Des 06.00) dan MERATUS CILEGON Berth B4 (BSH GBP TOS 25,318 snapshot 01.18, DS sisa 0, LD sisa 297, ETD 26 Des 14.01 jadwal BA MAP; ETD di Vessel & Voyage TOS tampil 28 Des 20.00). Nomor berth dari BA MAP sore 25 Des update 16.01. Tidak ada kapal departed baru sesudah INTAN DAYA 17 departed 25 Des 11.45 WITA; rekap Desember 72 kapal / 37.098 box / 44.293 TEU.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 24,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (72 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
@@ -63,39 +63,39 @@
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-25 21:23",
+  "asOfWita": "2026-12-26 01:21",
   "categories": {
    "bongkarEmptyDays": 1.96,
    "bongkarEmptyN": 163,
    "bongkarFullDays": 3.88,
-   "bongkarFullN": 18935,
-   "muatEmptyDays": 3.15,
-   "muatEmptyN": 13065,
-   "muatFullDays": 2.69,
-   "muatFullN": 4647
+   "bongkarFullN": 19070,
+   "muatEmptyDays": 3.12,
+   "muatEmptyN": 13277,
+   "muatFullDays": 2.68,
+   "muatFullN": 4682
   },
-  "containers": 36810,
-  "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out (IM 17 Nov–25 Des, EX 1–25 Des), dedup Cargo ID, Out 1 Des 2026 s.d. snapshot 21.23 WITA 25 Des, median 2,76 hari, >3 hari 45,8%.",
+  "containers": 37192,
+  "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out (IM 17 Nov–26 Des, EX 1–26 Des), dedup Cargo ID, Out 1 Des 2026 s.d. snapshot 01.21 WITA 26 Des, median 2,75 hari, >3 hari 45,7%.",
   "period": "1–25 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-  "totalDays": 3.46
+  "totalDays": 3.45
  },
  "liveYor": {
-  "asOfWita": "2026-12-25 21:20",
-  "availableTeu": 4736,
-  "box": 6102,
+  "asOfWita": "2026-12-26 01:19",
+  "availableTeu": 4883,
+  "box": 6002,
   "capacityTeu": 11907,
   "densestBlock": {
    "capacityTeu": 538,
-   "densityPct": 88.1,
-   "name": "3A/3B",
-   "teu": 474
+   "densityPct": 86.99,
+   "name": "3A",
+   "teu": 468
   },
-  "densityPct": 60.23,
-  "note": "YOR 60,23% snapshot TOS 25 Des 21.20 WITA termasuk BF3 (BF3 0/700 TEU). Blok terpadat 3A dan 3B 88,10% (474/538), 3C 85,50%, 4G 80,00%, 2F 76,89%.",
+  "densityPct": 58.99,
+  "note": "YOR 58,99% snapshot TOS 26 Des 01.19 WITA termasuk BF3 (BF3 0/700 TEU). Blok terpadat 3A 86,99% (468/538), 3B 85,50%, 2F 82,67%, 3C 82,16%, 4G 75,56%.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 7171,
-  "yorPct": 60.23
+  "teu": 7024,
+  "yorPct": 58.99
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
