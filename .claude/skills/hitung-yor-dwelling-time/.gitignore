@@ -1,0 +1,8 @@
+# Repo publik: jangan commit export TOSNOS atau hasil hitungan
+*.xlsx
+*.xls
+*.csv
+*.pdf
+config.json
+__pycache__/
+*.pyc

@@ -1,0 +1,14 @@
+{
+  "alamat_tosnos": "isi alamat website TOSNOS/Palapa terminal (tanpa password)",
+  "panjang_dermaga_m": 600,
+  "jarak_aman_m": 5,
+  "loa_default_m": 106,
+  "loa_kapal": {
+    "contoh NAMA KAPAL": 110
+  },
+  "ambang_bor_mingguan": 45,
+  "ambang_kapal_sandar": 2.4,
+  "kolom": {
+    "voyage": {}
+  }
+}
