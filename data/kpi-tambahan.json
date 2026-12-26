@@ -47,54 +47,53 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-25T22:28:19.000Z",
+ "lastSyncIso": "2026-12-26T06:03:07.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-26 09:17",
+  "asOfWita": "2026-12-26 13:21",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 3,
-  "vesselsBerthedNote": "Kapal Working 26 Desember 2026 snapshot TOS 09.17 WITA: ARMADA SENADA Berth B2 (BSH GBP TOS 32,294 snapshot 09.16, DS sisa 0, LD sisa 199, ETD 26 Des 21.00) dan MERATUS CILEGON Berth B4 (BSH GBP TOS 29,450 snapshot 09.17, DS sisa 0, LD sisa 12, ETD 26 Des 14.01 jadwal BA MAP). TANTO AMAN Ready Berth B3 ATB 26 Des 08.00 (BSH GBP TOS 1,553 snapshot 09.17, DS sisa 178, LD sisa 39, ETD 27 Des 22.00). Nomor berth dari BA MAP sore 25 Des update 16.01. DERYA MAS departed 26 Des 04.07 WITA; rekap Desember 73 kapal / 37.785 box / 45.071 TEU. ETD MERATUS CILEGON di Vessel & Voyage TOS tampil 28 Des 20.00. TANTO AMAN status Ready, belum Working.",
+  "vesselsBerthed": 2,
+  "vesselsBerthedNote": "Kapal Working 26 Desember 2026 snapshot TOS 13.21 WITA: ARMADA SENADA Berth B2 (BSH GBP TOS 32,748 snapshot 13.21, DS sisa 0, LD sisa 59, ETD 26 Des 16.44 jadwal BA MAP siang revisi update 12.21). TANTO AMAN Ready Berth B3 ATB 26 Des 12.44 (BSH GBP TOS kosong pada snapshot 13.21, ETD 27 Des 10.48 jadwal BA MAP). MERATUS CILEGON departed 26 Des 10.00 WITA; rekap Desember 74 kapal / 38.377 box / 45.746 TEU. TANTO AMAN status Ready, belum Working; BSH GBP kosong di Vessel Productivity TOS snapshot 13.21.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 25,
-  "vesselsWaitingOver72hNote": "Kapal Desember sementara (73 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
+  "vesselsWaitingOver72hNote": "Kapal Desember sementara (74 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "ARMADA SENADA",
-   "MERATUS CILEGON"
+   "ARMADA SENADA"
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-26 09:19",
+  "asOfWita": "2026-12-26 13:25",
   "categories": {
    "bongkarEmptyDays": 1.96,
    "bongkarEmptyN": 163,
-   "bongkarFullDays": 3.88,
-   "bongkarFullN": 19143,
+   "bongkarFullDays": 3.89,
+   "bongkarFullN": 19326,
    "muatEmptyDays": 3.1,
-   "muatEmptyN": 13715,
+   "muatEmptyN": 13848,
    "muatFullDays": 2.64,
-   "muatFullN": 4816
+   "muatFullN": 4830
   },
-  "containers": 37837,
-  "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out (IM 17 Nov–26 Des, EX 1–26 Des), dedup Cargo ID, Out 1 Des 2026 s.d. snapshot 09.19 WITA 26 Des, median 2,72 hari, >3 hari 45,4%.",
+  "containers": 38167,
+  "note": "Angka November form input tetap pembanding, tidak diganti. Dihitung dari Terminal In & Out (IM 17 Nov–26 Des, EX 1–26 Des), dedup Cargo ID, Out 1 Des 2026 s.d. snapshot 13.25 WITA 26 Des, median 2,73 hari, >3 hari 45,3%.",
   "period": "1–26 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-  "totalDays": 3.43
+  "totalDays": 3.44
  },
  "liveYor": {
-  "asOfWita": "2026-12-26 09:17",
-  "availableTeu": 5402,
-  "box": 5529,
+  "asOfWita": "2026-12-26 13:22",
+  "availableTeu": 5596,
+  "box": 5358,
   "capacityTeu": 11907,
   "densestBlock": {
    "capacityTeu": 450,
-   "densityPct": 89.33,
+   "densityPct": 87.11,
    "name": "2F",
-   "teu": 402
+   "teu": 392
   },
-  "densityPct": 54.63,
-  "note": "YOR 54,63% snapshot TOS 26 Des 09.17 WITA termasuk BF3 (BF3 0/700 TEU). Blok terpadat 2F 89,33% (402/450), 3A 84,20%, 3B 83,27%, 2E 81,94%, 3C 79,93%.",
+  "densityPct": 53.0,
+  "note": "YOR 53,00% snapshot TOS 26 Des 13.22 WITA termasuk BF3 (BF3 0/700 TEU). Blok terpadat 2F 87,11% (392/450), 4B 82,17%, 3A 79,55%, 2E 79,17%, 3B 78,81%.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6505,
-  "yorPct": 54.63
+  "teu": 6311,
+  "yorPct": 53.0
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
@@ -107,16 +106,16 @@
   "approachTimeAt": null,
   "notBreakdown": {
    "documentsAndOther": null,
-   "hatchCoverAndLashing": 75.09,
-   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 2,60 + Close Hatch 3,57 + Lashing/Unlashing Internal 68,92 dari data.json c[].",
+   "hatchCoverAndLashing": 76.09,
+   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 2,60 + Close Hatch 3,57 + Lashing/Unlashing Internal 69,92 dari data.json c[].",
    "shiftChange": null,
    "weatherRain": 6.73,
    "weatherRainNote": "Jam crane total Desember: Bad Weather 6,73 dari data.json c[]."
   },
-  "period": "Desember 2026 (sementara, 73 kapal)",
+  "period": "Desember 2026 (sementara, 74 kapal)",
   "postponeTimePt": null,
-  "waitingTimeBerth": 51.9,
-  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (51,9 jam, 73 kapal).",
+  "waitingTimeBerth": 51.4,
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (51,4 jam, 74 kapal).",
   "waitingTimeTideChannel": null
  }
 }
