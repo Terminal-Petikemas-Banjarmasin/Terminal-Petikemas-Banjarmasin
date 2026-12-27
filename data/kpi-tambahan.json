@@ -53,14 +53,15 @@
  },
  "lastSyncIso": "2026-12-27T09:56:00.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-28 07:07",
+  "asOfWita": "2026-12-28 07:37",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 1,
-  "vesselsBerthedNote": "Kapal Working 28 Desember 2026 snapshot TOS 07.07 WITA: LUMOSO SELAMAT Berth B4 Working (DS/LD sisa dan BSH GBP TOS belum terambil pada hasil ini). MERATUS SAMARINDA terindikasi departed tetapi ATD inkonsisten dan belum masuk rekap; status LINTAS BRANTAS inkonsisten dan belum terverifikasi. Rekap Desember terakhir terverifikasi tetap 78 kapal / 40.439 box / 48.156 TEU.",
+  "vesselsBerthed": 2,
+  "vesselsBerthedNote": "Kapal Working 28 Desember 2026 snapshot TOS 07.37 WITA: LINTAS BRANTAS Berth B3 Working (rencana DS 298 / LD 335) dan LUMOSO SELAMAT Berth B4 Working (rencana DS 235 / LD 600); DS/LD sisa dan BSH GBP TOS belum terambil. MERATUS SAMARINDA BP197W departed 28 Des 07.15 WITA (rencana DS 250 / LD 300), angka final box/TEU/UC dan BSH GBP belum terverifikasi sehingga belum masuk rekap 78 kapal / 40.439 box / 48.156 TEU.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 26,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (78 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
+   "LINTAS BRANTAS",
    "LUMOSO SELAMAT"
   ]
  },
@@ -83,7 +84,7 @@
   "totalDays": 3.46
  },
  "liveYor": {
-  "asOfWita": "2026-12-28 07:07",
+  "asOfWita": "2026-12-28 07:37",
   "availableTeu": 5019,
   "box": 5838,
   "capacityTeu": 11907,
@@ -93,11 +94,11 @@
    "name": "2E",
    "teu": 412
   },
-  "densityPct": 57.45,
-  "note": "YOR 57,45% snapshot TOS 28 Des 07.07 WITA. Rincian TEU/box/tersedia/blok terpadat belum terambil pada hasil ini; rincian terakhir snapshot 01.21: 6.888/11.907 TEU, 5.838 box, tersedia 5.019, blok 2E 95,37%.",
+  "densityPct": 57.41,
+  "note": "YOR 57,41% snapshot TOS 28 Des 07.37 WITA. Rincian TEU/box/tersedia/blok terpadat belum terambil pada hasil ini; rincian terakhir snapshot 01.21: 6.888/11.907 TEU, 5.838 box, tersedia 5.019, blok 2E 95,37%.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
   "teu": 6888,
-  "yorPct": 57.45
+  "yorPct": 57.41
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
