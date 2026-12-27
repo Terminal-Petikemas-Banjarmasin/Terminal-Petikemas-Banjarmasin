@@ -18,8 +18,12 @@
   },
   "truckAndGate": {
    "activeHtPerCrane": null,
-   "externalGateNote": "Rata-rata 32,30 menit/truk, n=28.753, total 928.613,64 menit, median bucket 20-30 menit, periode 1-21 Des 2026 (21 Des s.d. 21.26 WITA), snapshot TOS Gate In & Out Report 21 Des 21.26 WITA. Receiving/Delivery tidak tersedia.",
-   "externalGateTrtMinutes": 32.35,
+   "externalGateNote": "Gate Out rata-rata 32,05 menit/truk n=20.565; Gate In 12,53 menit/truk n=19.280; periode 1-27 Des 2026, sumber TOS Container Truck Turn Time snapshot 27 Des 17.27 WITA. Total tampil TOS 21,65 menit n=39.845 tidak dipakai sebagai gabungan karena rata-rata tertimbang In/Out 22,61 menit (definisi total TOS berbeda). Kartu lama Gate In & Out Report 32,30 menit 1-21 Des definisi berbeda, tidak dibandingkan sebagai tren. Receiving/Delivery tidak tersedia.",
+   "externalGateTrtMinutes": 32.05,
+   "gateInMinutes": 12.53,
+   "gateInN": 19280,
+   "gateOutMinutes": 32.05,
+   "gateOutN": 20565,
    "htRoundTimeMinutes": null,
    "targetHtPerCrane": 5
   },
