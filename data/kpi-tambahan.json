@@ -53,49 +53,52 @@
  },
  "lastSyncIso": "2026-12-27T09:56:00.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-27 17:19",
+  "asOfWita": "2026-12-27 21:15",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 0,
-  "vesselsBerthedNote": "Kapal Working 27 Desember 2026 snapshot TOS 17.19 WITA: tidak ada kapal Working. MERATUS SAMPIT BP197E departed 27 Des 16.33 WITA (BSH GBP TOS final 36,983); rekap Desember kini 78 kapal / 40.439 box / 48.156 TEU.",
+  "vesselsBerthed": 2,
+  "vesselsBerthedNote": "Kapal Working 27 Desember 2026 snapshot TOS 21.15 WITA: MERATUS SAMARINDA Berth B2 (BSH GBP TOS 32,953 snapshot 21.18, DS sisa 203, LD sisa 0), LINTAS BRANTAS Berth B3 (BSH GBP TOS 32,976 snapshot 21.19, DS sisa 42, LD sisa 332). Tidak ada kapal departed baru sesudah MERATUS SAMPIT BP197E departed 27 Des 16.33 WITA; rekap Desember tetap 78 kapal / 40.439 box / 48.156 TEU.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 26,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (78 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
-  "vesselsWorking": []
+  "vesselsWorking": [
+   "MERATUS SAMARINDA",
+   "LINTAS BRANTAS"
+  ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-27 17:25",
+  "asOfWita": "2026-12-27 21:22",
   "categories": {
    "bongkarEmptyDays": 1.96,
    "bongkarEmptyN": 163,
    "bongkarFullDays": 3.93,
-   "bongkarFullN": 19914,
+   "bongkarFullN": 20012,
    "muatEmptyDays": 3.1,
    "muatEmptyN": 14507,
    "muatFullDays": 2.62,
    "muatFullN": 4911
   },
-  "containers": 39495,
-  "note": "Dihitung dari Terminal In & Out (IM 17 Nov–27 Des, EX 1–27 Des), dedup Cargo ID, container selesai keluar yard (Out) 1–27 Desember 2026, snapshot 17.25 WITA 27 Des, median 2,74 hari, >3 hari 45,5%.",
+  "containers": 39593,
+  "note": "Dihitung dari Terminal In & Out (IM 17 Nov–27 Des, EX 1–27 Des), dedup Cargo ID, container selesai keluar yard (Out) 1–27 Desember 2026, snapshot 21.22 WITA 27 Des, median 2,74 hari, >3 hari 45,6%.",
   "period": "1–27 Desember 2026",
   "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-  "totalDays": 3.45
+  "totalDays": 3.46
  },
  "liveYor": {
-  "asOfWita": "2026-12-27 17:23",
-  "availableTeu": 5409,
-  "box": 5507,
+  "asOfWita": "2026-12-27 21:20",
+  "availableTeu": 5141,
+  "box": 5741,
   "capacityTeu": 11907,
   "densestBlock": {
    "capacityTeu": 538,
-   "densityPct": 89.96,
+   "densityPct": 88.48,
    "name": "3E",
-   "teu": 484
+   "teu": 476
   },
-  "densityPct": 54.57,
-  "note": "YOR 54,57% snapshot TOS cloud 27 Des 17.23 WITA (6.498/11.907 TEU, 5.507 box, tersedia 5.409, BF3 0/700 termasuk). Blok terpadat 3E 89,96% (484/538), 3A 89,59%, 3B 84,39%, 3D 79,00%, 3C 78,62%.",
+  "densityPct": 56.82,
+  "note": "YOR 56,82% snapshot TOS cloud 27 Des 21.20 WITA (6.766/11.907 TEU, 5.741 box, tersedia 5.141, BF3 0/700 termasuk). Blok terpadat 3E dan 3A sama 88,48% (476/538), 3D 87,92%, 2E 86,57%, 3B 86,43%.",
   "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-  "teu": 6498,
-  "yorPct": 54.57
+  "teu": 6766,
+  "yorPct": 56.82
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
