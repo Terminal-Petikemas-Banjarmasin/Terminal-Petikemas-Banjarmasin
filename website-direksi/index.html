@@ -200,7 +200,7 @@ body.no-anim svg polyline.draw{stroke-dashoffset:0}
 
 <section class="world" aria-label="Dashboard kelas dunia">
 <h2 data-en="🌍 World-Class Dashboard — Trends, RKAP &amp; Operations Map">🌍 Dashboard Kelas Dunia — Tren, RKAP &amp; Peta Operasi</h2>
-<p class="sub" data-en="Real data only: official Jan–Nov recap, December to date (77 vessels), TOS snapshot 27 Dec 13.28 WITA. December is a partial month.">Data nyata saja: rekap resmi Jan–Nov, Desember berjalan (78 kapal), snapshot TOS 27 Des 17.19 WITA. Desember belum sebulan.</p>
+<p class="sub" data-en="Real data only: official Jan–Nov recap, December to date (78 vessels), TOS snapshot 27 Dec 17.19 WITA. December is a partial month.">Data nyata saja: rekap resmi Jan–Nov, Desember berjalan (78 kapal), snapshot TOS 27 Des 17.19 WITA. Desember belum sebulan.</p>
 <div class="cols">
 <div><h3 data-en="Cumulative TEU vs annual RKAP target">Kumulatif TEU vs target RKAP setahun</h3>
 <svg viewBox="0 0 720 270" role="img" aria-label="Grafik kumulatif TEU menuju target RKAP 589.966">
@@ -235,7 +235,7 @@ body.no-anim svg polyline.draw{stroke-dashoffset:0}
 </div>
 </section>
 <section class="world" aria-label="Drill down kapal Desember">
-<h2 data-en="🚢 Vessel drill-down — December (75 vessels)">🚢 Drill-down kapal — Desember (78 kapal)</h2>
+<h2 data-en="🚢 Vessel drill-down — December (78 vessels)">🚢 Drill-down kapal — Desember (78 kapal)</h2>
 <div class="tools"><input id="q" type="search" placeholder="Cari kapal / pelayaran…" aria-label="Cari kapal">
 <select id="sort" aria-label="Urutkan"><option value="teus">TEU terbesar</option><option value="wt">Menunggu terlama</option><option value="bt">Sandar terlama</option><option value="bshb">BSH BT terendah</option></select>
 <span class="note" id="count"></span></div>
@@ -299,7 +299,7 @@ function render(){
   ?`<b>${x.kapal}</b> · ${x.line} · voyage ${x.voyage||'-'} · berth ${x.berth||'-'} · LOA ${x.loa||'-'} m<br>Discharge ${fmt(x.bg)} boxes · Load ${fmt(x.ml)} boxes · Total ${fmt(x.box)} boxes / ${fmt(x.teus)} TEU<br>Waiting ${fmt(x.wt)} hours · Berth BT ${fmt(x.bt)} hours · ET/BT ${fmt(x.etbt)}% · BSH BT ${x.bshb?fmt(x.bshb):'-'}<br><span class="note">${cat}</span>`
   :`<b>${x.kapal}</b> · ${x.line} · voyage ${x.voyage||'-'} · berth ${x.berth||'-'} · LOA ${x.loa||'-'} m<br>Bongkar ${fmt(x.bg)} box · Muat ${fmt(x.ml)} box · Total ${fmt(x.box)} box / ${fmt(x.teus)} TEU<br>Menunggu ${fmt(x.wt)} jam · Sandar BT ${fmt(x.bt)} jam · ET/BT ${fmt(x.etbt)}% · BSH BT ${x.bshb?fmt(x.bshb):'-'}<br><span class="note">${cat}</span>`;});
 }
-fetch('../data.json').then(r=>r.json()).then(d=>{ships=d.r.filter(x=>x.m===12);render();}).catch(()=>{document.getElementById('ships').innerHTML=`<tr><td colspan="7">${LANG==='en'?'Vessel data could not be loaded.':'Data kapal belum dapat dimuat.'}</td></tr>`;});
+fetch('../data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{ships=d.r.filter(x=>x.m===12);render();}).catch(()=>{document.getElementById('ships').innerHTML=`<tr><td colspan="7">${LANG==='en'?'Vessel data could not be loaded.':'Data kapal belum dapat dimuat.'}</td></tr>`;});
 document.getElementById('q').oninput=render;document.getElementById('sort').onchange=render;
 function setLang(en){
  LANG=en?'en':'id';
