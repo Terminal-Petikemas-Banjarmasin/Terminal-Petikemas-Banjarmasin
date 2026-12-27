@@ -47,15 +47,15 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-27T01:56:07.000Z",
+ "lastSyncIso": "2026-12-27T05:56:24.000Z",
  "liveBerthStatus": {
   "asOfWita": "2026-12-27 13:28",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 1,
   "vesselsBerthedNote": "Kapal Working 27 Desember 2026 snapshot TOS 13.28 WITA: MERATUS SAMPIT Berth B4 (BSH GBP TOS 39,140 snapshot 13.28, DS sisa 0, LD sisa 76). MERATUS SABANG BJX087S departed 27 Des 12.07 WITA; ATD TANTO AMAN 441 dikoreksi 27 Des 12.23 WITA sesuai Operation Report TOS; rekap Desember kini 77 kapal / 39.681 box / 47.214 TEU.",
   "vesselsWaitingAnchorage": null,
-  "vesselsWaitingOver72h": 25,
-  "vesselsWaitingOver72hNote": "Kapal Desember sementara (75 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
+  "vesselsWaitingOver72h": 26,
+  "vesselsWaitingOver72hNote": "Kapal Desember sementara (77 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
    "MERATUS SAMPIT"
   ]
@@ -106,16 +106,16 @@
   "approachTimeAt": null,
   "notBreakdown": {
    "documentsAndOther": null,
-   "hatchCoverAndLashing": 77.07,
-   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 2,60 + Close Hatch 3,57 + Lashing/Unlashing Internal 70,90 dari data.json c[].",
+   "hatchCoverAndLashing": 78.59,
+   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 2,60 + Close Hatch 3,57 + Lashing/Unlashing Internal 72,42 dari data.json c[].",
    "shiftChange": null,
    "weatherRain": 6.73,
    "weatherRainNote": "Jam crane total Desember: Bad Weather 6,73 dari data.json c[]."
   },
-  "period": "Desember 2026 (sementara, 75 kapal)",
+  "period": "Desember 2026 (sementara, 77 kapal)",
   "postponeTimePt": null,
-  "waitingTimeBerth": 51.0,
-  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (51,0 jam, 75 kapal).",
+  "waitingTimeBerth": 51.8,
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (51,8 jam, 77 kapal).",
   "waitingTimeTideChannel": null
  }
 }
