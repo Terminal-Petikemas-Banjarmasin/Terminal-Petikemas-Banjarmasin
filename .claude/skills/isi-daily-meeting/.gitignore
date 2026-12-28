@@ -1,0 +1,7 @@
+# Repo publik: jangan commit format, export TOS, atau hasil notulen
+*.xlsx
+*.xlsm
+*.pdf
+config.json
+__pycache__/
+*.pyc
