@@ -18,12 +18,12 @@
     },
     "truckAndGate": {
       "activeHtPerCrane": null,
-      "externalGateNote": "Gate Out rata-rata 32,05 menit/truk n=20.833; Gate In 12,52 menit/truk n=19.504; periode 1-28 Des 2026 s.d. 09.32, sumber TOS Container Truck Turn Time snapshot 28 Des 09.33 WITA. Total tampil TOS 21,65 menit n=40.337.",
-      "externalGateTrtMinutes": 32.05,
-      "gateInMinutes": 12.52,
-      "gateInN": 19504,
-      "gateOutMinutes": 32.05,
-      "gateOutN": 20833,
+      "externalGateNote": "Gate Out 32,11 menit/truk n=21.403; Gate In 12,46 menit/truk n=19.899; 1-28 Des 2026, TOS Container Truck Turn Time unduhan 28 Des 18.41 WITA. Total 21,71 n=41.302.",
+      "externalGateTrtMinutes": 32.11,
+      "gateInMinutes": 12.46,
+      "gateInN": 19899,
+      "gateOutMinutes": 32.11,
+      "gateOutN": 21403,
       "htRoundTimeMinutes": null,
       "targetHtPerCrane": 5
     },
@@ -56,7 +56,7 @@
     "asOfWita": "2026-12-28 17:36",
     "escalationTriggerAnchorage": 4,
     "vesselsBerthed": 2,
-    "vesselsBerthedNote": "TOS cloud17.26 FLAMINGGO B1 Working sisa DS238 LD belum ada GBP0 ditolak; TOS laptop17.36 LUMOSO B4 selesai17.33 sisa0/0 (cloud17.26 LD15 sudah lewat) belum departed ETD19.01 BSH GBP TOS resmi18,975 snapshot09.19. Antrian RUMI B3 ETB20.00 TANTO SEHAT B4 29Des12.00. Rekap80/41390/49222. YOR54,13%17.26 dwelling3,51 gate12,52/32,05 dipertahankan.",
+    "vesselsBerthedNote": "TOS cloud17.26 FLAMINGGO B1 Working sisa DS238 LD belum ada GBP0 ditolak; TOS laptop17.36 LUMOSO B4 selesai17.33 sisa0/0 (cloud17.26 LD15 sudah lewat) belum departed ETD19.01 BSH GBP TOS resmi18,975 snapshot09.19. Antrian RUMI B3 ETB20.00 TANTO SEHAT B4 29Des12.00. Rekap80/41390/49222. YOR54,13%17.26 dwelling3,52 gate12,46/32,11 snapshot18.41.",
     "vesselsWaitingAnchorage": null,
     "vesselsWaitingOver72h": 27,
     "vesselsWaitingOver72hNote": "Kapal Desember sementara (80 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
@@ -65,22 +65,22 @@
     ]
   },
   "liveDwelling": {
-    "asOfWita": "2026-12-28 09:35",
+    "asOfWita": "2026-12-28 18:41",
     "categories": {
       "bongkarEmptyDays": 2.06,
-      "bongkarEmptyN": 164,
-      "bongkarFullDays": 4.02,
-      "bongkarFullN": 20262,
-      "muatEmptyDays": 3.11,
-      "muatEmptyN": 14677,
+      "bongkarEmptyN": 175,
+      "bongkarFullDays": 4.04,
+      "bongkarFullN": 20800,
+      "muatEmptyDays": 3.1,
+      "muatEmptyN": 14884,
       "muatFullDays": 2.68,
-      "muatFullN": 5135
+      "muatFullN": 5165
     },
-    "containers": 40238,
-    "note": "Dihitung dari Terminal In & Out (IM 17 Okt–28 Des 3 unduhan, EX 1–28 Des), dedup Cargo ID, container selesai keluar yard (Out) 1–28 Desember 2026, snapshot 09.35 WITA 28 Des, median 2,76 hari, >3 hari 45,9%.",
+    "containers": 41024,
+    "note": "Terminal In & Out 4 unduhan TOS cloud 18.39-18.41 WITA, saring Out Terminal Desember 2026, dedup container/class/in/out, n=41.024, total 144.468,49 hari, rata-rata 3,5216; IM 20.975 rata-rata 4,0269, EX 20.049 rata-rata 2,9929, median 2,77, >3 hari 46,1%.",
     "period": "1–28 Desember 2026",
     "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-    "totalDays": 3.51
+    "totalDays": 3.52
   },
   "liveYor": {
     "asOfWita": "2026-12-28 17:26",
