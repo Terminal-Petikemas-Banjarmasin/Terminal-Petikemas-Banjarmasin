@@ -56,7 +56,7 @@
     "asOfWita": "2026-12-28 17:36",
     "escalationTriggerAnchorage": 4,
     "vesselsBerthed": 2,
-    "vesselsBerthedNote": "TOS laptop 17.36: TELUK FLAMINGGO B1 Working ATB16.51 DS belum selesai, rencana BA MAP D249/L294. LUMOSO B4 selesai kerja17.33 sisa0/0 belum departed ETD19.01 BSH GBP TOS resmi18,975 snapshot09.19. Antrian RUMI B3 ETB20.00, TANTO SEHAT B4 29Des12.00. Rekap80/41390/49222. YOR57,01%09.26, YOR browser53,7% ditolak.",
+    "vesselsBerthedNote": "TOS cloud17.26 FLAMINGGO B1 Working sisa DS238 LD belum ada GBP0 ditolak; TOS laptop17.36 LUMOSO B4 selesai17.33 sisa0/0 (cloud17.26 LD15 sudah lewat) belum departed ETD19.01 BSH GBP TOS resmi18,975 snapshot09.19. Antrian RUMI B3 ETB20.00 TANTO SEHAT B4 29Des12.00. Rekap80/41390/49222. YOR54,13%17.26 dwelling3,51 gate12,52/32,05 dipertahankan.",
     "vesselsWaitingAnchorage": null,
     "vesselsWaitingOver72h": 27,
     "vesselsWaitingOver72hNote": "Kapal Desember sementara (80 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
@@ -83,21 +83,16 @@
     "totalDays": 3.51
   },
   "liveYor": {
-    "asOfWita": "2026-12-28 09:26",
-    "availableTeu": 5119,
-    "box": 5731,
+    "asOfWita": "2026-12-28 17:26",
+    "availableTeu": 5462,
+    "box": null,
     "capacityTeu": 11907,
-    "densestBlock": {
-      "capacityTeu": 538,
-      "densityPct": 95.54,
-      "name": "3E",
-      "teu": 514
-    },
-    "densityPct": 57.01,
-    "note": "YOR 57,01% snapshot TOS 28 Des 09.26 WITA (6.788/11.907 TEU, 5.731 box, tersedia 5.119, BF3 0/700 termasuk). Blok terpadat 3E 95,54% (514/538), 3C 93,12%, 3D 92,57%, 3B 90,89%, 3A 89,59%.",
+    "densestBlock": null,
+    "densityPct": 54.13,
+    "note": "YOR 54,13% snapshot TOS cloud 28 Des 17.26 WITA (6.445/11.907 TEU, tersedia 5.462, BF3 kosong termasuk kapasitas). Blok terpadat tidak tertangkap snapshot ini.",
     "source": "TOS Container Yard Block Summary (Current), Density resmi termasuk BF3",
-    "teu": 6788,
-    "yorPct": 57.01
+    "teu": 6445,
+    "yorPct": 54.13
   },
   "methodology": {
     "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
