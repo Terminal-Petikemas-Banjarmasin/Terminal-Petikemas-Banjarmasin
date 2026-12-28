@@ -51,14 +51,14 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-27T09:56:00.000Z",
+ "lastSyncIso": "2026-12-28T02:14:47.000Z",
  "liveBerthStatus": {
   "asOfWita": "2026-12-28 09:19",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 1,
   "vesselsBerthedNote": "Kapal Working 28 Desember 2026 snapshot TOS 09.19 WITA: LUMOSO SELAMAT 516 Berth B4 Working, DS sisa 58, LD sisa 281, BSH GBP TOS 18,975 (snapshot 09.19 WITA), ETD 29 Des 03.37. MERATUS SAMARINDA kapal 79 departed 07.15 (375 box/452 TEU +1 UC, BSH GBP TOS final 28,306); LINTAS BRANTAS kapal 80 departed 09.00 (576 box/614 TEU +2 UC, BSH GBP TOS final 32,291). Rekap Desember 80 kapal / 41.390 box / 49.222 TEU.",
   "vesselsWaitingAnchorage": null,
-  "vesselsWaitingOver72h": 26,
+  "vesselsWaitingOver72h": 27,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (80 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
    "LUMOSO SELAMAT"
@@ -113,13 +113,13 @@
    "hatchCoverAndLashing": 79.69,
    "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 2,60 + Close Hatch 3,57 + Lashing/Unlashing Internal 73,52 dari data.json c[].",
    "shiftChange": null,
-   "weatherRain": 6.73,
-   "weatherRainNote": "Jam crane total Desember: Bad Weather 6,73 dari data.json c[]."
+   "weatherRain": 6.9,
+   "weatherRainNote": "Jam crane total Desember: Bad Weather 6,90 dari data.json c[]."
   },
-  "period": "Desember 2026 (sementara, 78 kapal)",
+  "period": "Desember 2026 (sementara, 80 kapal)",
   "postponeTimePt": null,
-  "waitingTimeBerth": 51.2,
-  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (51,2 jam, 78 kapal).",
+  "waitingTimeBerth": 51.5,
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (51,5 jam, 80 kapal).",
   "waitingTimeTideChannel": null
  }
 }
