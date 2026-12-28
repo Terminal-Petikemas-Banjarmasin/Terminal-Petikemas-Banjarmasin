@@ -51,15 +51,15 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-28T02:14:47.000Z",
+ "lastSyncIso": "2026-12-28T23:33:15.000Z",
  "liveBerthStatus": {
   "asOfWita": "2026-12-28 21:19",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 3,
   "vesselsBerthedNote": "TOS cloud 21.18-21.19 FLAMINGGO B1 Working ATB16.51 sisa DS133/LD0 BSH GBP TOS 26,011; RUMI B3 Working ATB19.55 sisa DS409/LD0 BSH GBP TOS 22,156; LUMOSO B4 Work Completed selesai17.33 sisa0/0 belum departed ETD TOS 29Des03.37 (BA MAP sore ETD19.01) BSH GBP TOS resmi18,975 snapshot09.19. Antrian TANTO SEHAT B4 ETB29Des12.00. Rekap80/41390/49222. YOR54,44%21.19 dwelling3,52 snapshot18.41 gate12,47/32,14 snapshot21.22.",
   "vesselsWaitingAnchorage": null,
-  "vesselsWaitingOver72h": 27,
-  "vesselsWaitingOver72hNote": "Kapal Desember sementara (80 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
+  "vesselsWaitingOver72h": 26,
+  "vesselsWaitingOver72hNote": "Kapal Desember sementara (81 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
    "TELUK FLAMINGGO",
    "SPIL RUMI"
@@ -108,13 +108,13 @@
    "hatchCoverAndLashing": 79.69,
    "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 2,60 + Close Hatch 3,57 + Lashing/Unlashing Internal 73,52 dari data.json c[].",
    "shiftChange": null,
-   "weatherRain": 6.9,
-   "weatherRainNote": "Jam crane total Desember: Bad Weather 6,90 dari data.json c[]."
+   "weatherRain": 6.73,
+   "weatherRainNote": "Jam crane total Desember: Bad Weather 6,73 dari data.json c[]."
   },
-  "period": "Desember 2026 (sementara, 80 kapal)",
+  "period": "Desember 2026 (sementara, 81 kapal)",
   "postponeTimePt": null,
-  "waitingTimeBerth": 51.5,
-  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (51,5 jam, 80 kapal).",
+  "waitingTimeBerth": 49.6,
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (49,6 jam, 81 kapal).",
   "waitingTimeTideChannel": null
  }
 }
