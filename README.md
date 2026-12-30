@@ -3,9 +3,9 @@
 Dashboard kinerja kunjungan kapal 2026, berdasarkan dashboard buatan Claude dan diperbarui dengan data Desember sementara dari Google Drive `Laporankinerjakapal/desember 2026`.
 
 - `index.html`: dashboard utama Januari–Desember sementara, termasuk analisis Januari–November yang ditandai periodenya
-- `data.json`: 1.023 kunjungan (939 Januari–November + 84 Desember sementara) dan penyebab henti
+- `data.json`: 1.024 kunjungan (939 Januari–November + 85 Desember sementara) dan penyebab henti
 - `analisis-manajemen.html`: analisis komprehensif & acuan keputusan manajemen (Januari–November + Desember sementara) dengan lampiran audit angka
-- `kapal.html` + `kapal.json`: detail kinerja per kapal Januari–Desember sementara (84 kapal Desember dari folder kapal Drive; gate receiving/delivery masih November)
+- `kapal.html` + `kapal.json`: detail kinerja per kapal Januari–Desember sementara (85 kapal Desember dari folder kapal Drive; gate receiving/delivery masih November)
 - `simulasi.html`: simulasi jumlah kapal pelayaran dengan skenario Desember sementara
 - `direksi.html`: ringkasan satu layar untuk manajemen/direksi (angka kapal Desember dihitung ulang sinkron; YOR/dwelling/kapal Working snapshot TOS manual)
 - `perbarui.html`: menyiapkan `data.json` baru dari file Excel kinerja
