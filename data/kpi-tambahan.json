@@ -51,18 +51,17 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-30T05:53:50.000Z",
+ "lastSyncIso": "2026-12-30T07:53:55.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-28 21:19",
+  "asOfWita": "2026-12-30 14:45",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 3,
-  "vesselsBerthedNote": "TOS cloud 21.18-21.19 FLAMINGGO B1 Working ATB16.51 sisa DS133/LD0 BSH GBP TOS 26,011; RUMI B3 Working ATB19.55 sisa DS409/LD0 BSH GBP TOS 22,156; LUMOSO B4 Work Completed selesai17.33 sisa0/0 belum departed ETD TOS 29Des03.37 (BA MAP sore ETD19.01) BSH GBP TOS resmi18,975 snapshot09.19. Antrian TANTO SEHAT B4 ETB29Des12.00. Rekap80/41390/49222. YOR54,44%21.19 dwelling3,52 snapshot18.41 gate12,47/32,14 snapshot21.22.",
+  "vesselsBerthed": 1,
+  "vesselsBerthedNote": "Panel Working website-direksi snapshot TOS 30 Des 2026 14.45 WITA: MERATUS PEMATANGSIANTAR B3 Working voyage BJ605S ATB 30 Des 02.44; INTAN DAYA 88 voyage 228 departed 30 Des 14.45 WITA; rekap Desember 85 kapal / 44.399 box / 52.853 TEU. Antrian BA MAP pagi 30 Des update 09.49 WITA: PULAU LAYANG B1 ETB 30 Des 14.00, INTAN DAYA 4 B4 ETB 30 Des 20.00, ICON CORINTUS B3 ETB 31 Des 02.00.",
   "vesselsWaitingAnchorage": null,
-  "vesselsWaitingOver72h": 26,
-  "vesselsWaitingOver72hNote": "Kapal Desember sementara (84 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
+  "vesselsWaitingOver72h": 27,
+  "vesselsWaitingOver72hNote": "Kapal Desember sementara (85 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "TELUK FLAMINGGO",
-   "SPIL RUMI"
+   "MERATUS PEMATANGSIANTAR"
   ]
  },
  "liveDwelling": {
@@ -105,16 +104,16 @@
   "approachTimeAt": null,
   "notBreakdown": {
    "documentsAndOther": null,
-   "hatchCoverAndLashing": 85.9,
-   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 3,08 + Close Hatch 3,70 + Lashing/Unlashing Internal 79,12 dari data.json c[].",
+   "hatchCoverAndLashing": 88.25,
+   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 4,33 + Close Hatch 3,95 + Lashing/Unlashing Internal 79,97 dari data.json c[].",
    "shiftChange": null,
    "weatherRain": 7.55,
    "weatherRainNote": "Jam crane total Desember: Bad Weather 7,55 dari data.json c[]."
   },
-  "period": "Desember 2026 (sementara, 84 kapal)",
+  "period": "Desember 2026 (sementara, 85 kapal)",
   "postponeTimePt": null,
-  "waitingTimeBerth": 48.6,
-  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (48,6 jam, 84 kapal).",
+  "waitingTimeBerth": 49.0,
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (49,0 jam, 85 kapal).",
   "waitingTimeTideChannel": null
  }
 }
