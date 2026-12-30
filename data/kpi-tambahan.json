@@ -51,7 +51,7 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-30T07:53:55.000Z",
+ "lastSyncIso": "2026-12-30T18:00:17.000Z",
  "liveBerthStatus": {
   "asOfWita": "2026-12-30 14:45",
   "escalationTriggerAnchorage": 4,
@@ -59,7 +59,7 @@
   "vesselsBerthedNote": "Panel Working website-direksi snapshot TOS 30 Des 2026 14.45 WITA: MERATUS PEMATANGSIANTAR B3 Working voyage BJ605S ATB 30 Des 02.44; INTAN DAYA 88 voyage 228 departed 30 Des 14.45 WITA; rekap Desember 85 kapal / 44.399 box / 52.853 TEU. Antrian BA MAP sore 30 Des update 16.11 WITA: PULAU LAYANG B1 ETB 30 Des 16.12, INTAN DAYA 4 B4 ETB 30 Des 20.00, ICON CORINTUS B3 ETB 31 Des 01.00; MERATUS PEMATANGSIANTAR B3 ETD 30 Des 23.45.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 27,
-  "vesselsWaitingOver72hNote": "Kapal Desember sementara (85 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
+  "vesselsWaitingOver72hNote": "Kapal Desember sementara (86 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
    "MERATUS PEMATANGSIANTAR"
   ]
@@ -110,10 +110,10 @@
    "weatherRain": 7.55,
    "weatherRainNote": "Jam crane total Desember: Bad Weather 7,55 dari data.json c[]."
   },
-  "period": "Desember 2026 (sementara, 85 kapal)",
+  "period": "Desember 2026 (sementara, 86 kapal)",
   "postponeTimePt": null,
-  "waitingTimeBerth": 49.0,
-  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (49,0 jam, 85 kapal).",
+  "waitingTimeBerth": 48.5,
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (48,5 jam, 86 kapal).",
   "waitingTimeTideChannel": null
  }
 }
