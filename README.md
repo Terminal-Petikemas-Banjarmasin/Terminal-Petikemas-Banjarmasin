@@ -12,6 +12,6 @@ Dashboard kinerja kunjungan kapal 2026, berdasarkan dashboard buatan Claude dan 
 - `data/kpi-tambahan.json` + `js/kpi-audit-enhancer.js`: indikator bottleneck & kualitas laba (WITA), dihitung ulang dari data.json
 - `manifest.webmanifest`, `sw.js`, `icons/`: PWA, bisa dipasang di layar utama
 
-Data per 30 Desember 2026: Desember sementara 84 kapal, 44.053 box, 52.490 TEUs (UC digabung ke bongkar+muat, Others kosong; keputusan Rendy 30 Des 10.27 WITA). Januari–Desember sementara 1.023 kapal, 502.307 box, 598.482,5 TEUs. Sumber Desember: `12-2026 Laporan Kinerja Seluruh Kapal (Desember).xlsx` + folder `kapal` di Drive `Laporankinerjakapal/desember 2026`, disinkronkan otomatis oleh `sinkron_drive.py`.
+Data per 30 Desember 2026: Desember sementara 85 kapal, 44.399 box, 52.853 TEUs (UC digabung ke bongkar+muat, Others kosong; keputusan Rendy 30 Des 10.27 WITA). Januari–Desember sementara 1.024 kapal, 502.653 box, 598.845,5 TEUs. Sumber Desember: `12-2026 Laporan Kinerja Seluruh Kapal (Desember).xlsx` + folder `kapal` di Drive `Laporankinerjakapal/desember 2026`, disinkronkan otomatis oleh `sinkron_drive.py`.
 
 Website: https://terminal-petikemas-banjarmasin.github.io/Terminal-Petikemas-Banjarmasin/
