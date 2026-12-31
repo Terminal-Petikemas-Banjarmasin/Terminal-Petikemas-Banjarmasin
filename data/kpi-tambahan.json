@@ -51,7 +51,7 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-30T18:00:17.000Z",
+ "lastSyncIso": "2026-12-31T03:53:51.000Z",
  "liveBerthStatus": {
   "asOfWita": "2026-12-30 14:45",
   "escalationTriggerAnchorage": 4,
@@ -59,7 +59,7 @@
   "vesselsBerthedNote": "Panel Working website-direksi snapshot TOS 30 Des 2026 14.45 WITA: MERATUS PEMATANGSIANTAR B3 Working voyage BJ605S ATB 30 Des 02.44; INTAN DAYA 88 voyage 228 departed 30 Des 14.45 WITA; rekap Desember 85 kapal / 44.399 box / 52.853 TEU. Antrian BA MAP sore 30 Des update 16.11 WITA: PULAU LAYANG B1 ETB 30 Des 16.12, INTAN DAYA 4 B4 ETB 30 Des 20.00, ICON CORINTUS B3 ETB 31 Des 01.00; MERATUS PEMATANGSIANTAR B3 ETD 30 Des 23.45.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 27,
-  "vesselsWaitingOver72hNote": "Kapal Desember sementara (86 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
+  "vesselsWaitingOver72hNote": "Kapal Desember sementara (87 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
    "MERATUS PEMATANGSIANTAR"
   ]
@@ -104,16 +104,16 @@
   "approachTimeAt": null,
   "notBreakdown": {
    "documentsAndOther": null,
-   "hatchCoverAndLashing": 88.25,
-   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 4,33 + Close Hatch 3,95 + Lashing/Unlashing Internal 79,97 dari data.json c[].",
+   "hatchCoverAndLashing": 89.48,
+   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 4,33 + Close Hatch 3,95 + Lashing/Unlashing Internal 81,20 dari data.json c[].",
    "shiftChange": null,
    "weatherRain": 7.55,
    "weatherRainNote": "Jam crane total Desember: Bad Weather 7,55 dari data.json c[]."
   },
-  "period": "Desember 2026 (sementara, 86 kapal)",
+  "period": "Desember 2026 (sementara, 87 kapal)",
   "postponeTimePt": null,
-  "waitingTimeBerth": 48.5,
-  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (48,5 jam, 86 kapal).",
+  "waitingTimeBerth": 47.9,
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (47,9 jam, 87 kapal).",
   "waitingTimeTideChannel": null
  }
 }
