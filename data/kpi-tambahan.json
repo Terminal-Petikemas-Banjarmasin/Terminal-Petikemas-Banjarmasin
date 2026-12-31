@@ -65,22 +65,22 @@
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2026-12-31 21:28",
+  "asOfWita": "2027-01-01 06:02",
   "categories": {
    "bongkarEmptyDays": 2.253,
    "bongkarEmptyN": 243,
-   "bongkarFullDays": 4.095,
-   "bongkarFullN": 23427,
+   "bongkarFullDays": 4.093,
+   "bongkarFullN": 23461,
    "muatEmptyDays": 3.161,
-   "muatEmptyN": 16540,
-   "muatFullDays": 2.819,
-   "muatFullN": 5993
+   "muatEmptyN": 16557,
+   "muatFullDays": 2.822,
+   "muatFullN": 6005
   },
-  "containers": 46203,
-  "note": "Terminal In & Out 4 unduhan TOS cloud 21.25-21.28 WITA (IM 17Okt-31Des 3 tarikan, EX 1-31Des), saring Out Terminal 1-31 Desember 2026, dedup Cargo ID, n=46.203, rata-rata tertimbang 3,586 hari, median 2,82, >3 hari 47,0%. Belum mencakup Out sesudah 21.28 WITA.",
-  "period": "1–31 Desember 2026 s.d. 21.28 WITA",
-  "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-  "totalDays": 3.586
+  "containers": 46266,
+  "note": "Dwelling Desember 2026 final: Terminal In & Out TOS, saring Out Terminal 1-31 Desember 2026, dedup Cargo ID 0 duplikat. Bongkar n=23.704 rata-rata 4,074 hari (Full 4,093 n=23.461; Empty 2,253 n=243); Muat n=22.562 rata-rata 3,071 hari (Full 2,822 n=6.005; Empty 3,161 n=16.557); gabungan tertimbang 3,585 hari n=46.266.",
+  "period": "1–31 Desember 2026 final",
+  "source": "TOS Terminal In & Out, container selesai keluar yard (Out) Desember 2026",
+  "totalDays": 3.585
  },
  "liveYor": {
   "asOfWita": "2026-12-31 21:24",
