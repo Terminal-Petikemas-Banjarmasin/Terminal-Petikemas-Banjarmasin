@@ -1,126 +1,125 @@
 {
-  "bottleneckKpis": {
-    "dwellingTimeDays": {
-      "empty": 3.59,
-      "exportFull": 2.77,
-      "importFull": 4.17,
-      "period": "November 2026",
-      "source": "Form input utilisasi (data dashboard): bongkar Full 4,172 hari; muat Full 2,771 hari; Empty rata-rata bongkar 3,598 dan muat 3,588 hari.",
-      "targetDays": 3.0
-    },
-    "equipmentAvailabilityPct": {
-      "headTruck": null,
-      "qcc": null,
-      "qccActiveUnits": null,
-      "qccTotalUnits": null,
-      "rtg": null,
-      "targetAvailabilityPct": 85.0
-    },
-    "truckAndGate": {
-      "activeHtPerCrane": null,
-      "externalGateNote": "Gate Out 32,14 menit/truk n=21.547; Gate In 12,47 menit/truk n=20.015; 1-28 Des 2026 s.d. 21.21, TOS Container Truck Turn Time snapshot 28 Des 21.22 WITA. Total 21,74 n=41.562.",
-      "externalGateTrtMinutes": 32.14,
-      "gateInMinutes": 12.47,
-      "gateInN": 20015,
-      "gateOutMinutes": 32.14,
-      "gateOutN": 21547,
-      "htRoundTimeMinutes": null,
-      "targetHtPerCrane": 5
-    },
-    "yardOccupancyPct": {
-      "aggregateNov": 45.0,
-      "highestBlockName": "Blok 3C",
-      "highestBlockNote": "Rata-rata 16–30 November 2026 (sampai 95%); blok 3B rata-rata 80%. Sumber: analisis yard November di dashboard.",
-      "highestBlockYorPct": 82.0,
-      "targetMaxPct": 65.0
-    }
+ "bottleneckKpis": {
+  "dwellingTimeDays": {
+   "empty": 3.59,
+   "exportFull": 2.77,
+   "importFull": 4.17,
+   "period": "November 2026",
+   "source": "Form input utilisasi (data dashboard): bongkar Full 4,172 hari; muat Full 2,771 hari; Empty rata-rata bongkar 3,598 dan muat 3,588 hari.",
+   "targetDays": 3.0
   },
-  "financialQualityJanNov": {
-    "containerRevenueRp": 301248000000,
-    "depreciationActualRp": 8674000000,
-    "depreciationRkapRp": 40897000000,
-    "officialTeusJanNov": 545992.5,
-    "operatingExpenseRp": 307022000000,
-    "operatingRevenueRp": 341318000000,
-    "reportedOperatingProfitRp": 34296000000,
-    "unbilledMaintenanceRp": {
-      "isEstimated": true,
-      "note": "BPR slide 22/24 menyebut tagihan pemeliharaan PT BIMA dan PT LEGI belum masuk, tetapi nilainya tidak ada di BPR. Isi estimasi di sini bila sudah ada; selama null, laba riil belum dapat dihitung.",
-      "other": null,
-      "ptBima": null,
-      "ptLegi": null
-    }
+  "equipmentAvailabilityPct": {
+   "headTruck": null,
+   "qcc": null,
+   "qccActiveUnits": null,
+   "qccTotalUnits": null,
+   "rtg": null,
+   "targetAvailabilityPct": 85.0
   },
-  "lastSyncIso": "2026-12-31T08:10:33.000Z",
-  "liveBerthStatus": {
-    "asOfWita": "2026-12-31 21:28",
-    "escalationTriggerAnchorage": 4,
-    "vesselsBerthed": 2,
-    "vesselsBerthedNote": "Panel Working snapshot TOS 31 Des 2026 21.15-21.28 WITA: ICON CORINTUS B3 Working DS269 sisa0 LD318 sisa9 BSH GBP TOS 31,624 ETD 1Jan09.38; LUMOSO BAHAGIA 542 B4 Working ATB16.50 DS218 sisa115 LD belum tampil (rencana BA MAP L225) BSH GBP TOS 22,732 ETD 1Jan14.10; tidak ada departed baru sesudah PULAU LAYANG; rekap Desember sementara 89 kapal/46.072 box/54.727 TEU, belum final sampai cek sesudah 24.00. Planned: DERYA MAS ETB1Jan00.00, DERAJAT/ICON GALATIA V 02.00, MERATUS CILEGON 12.00. Anomali ATD PULAU LAYANG rekap16.00 vs layar TOS17.06 belum dikoreksi.",
-    "vesselsWaitingAnchorage": null,
-    "vesselsWaitingOver72h": 28,
-    "vesselsWaitingOver72hNote": "Kapal Desember sementara (89 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
-    "vesselsWorking": [
-      "ICON CORINTUS",
-      "LUMOSO BAHAGIA"
-    ]
+  "truckAndGate": {
+   "activeHtPerCrane": null,
+   "externalGateNote": "Gate Out 32,14 menit/truk n=21.547; Gate In 12,47 menit/truk n=20.015; 1-28 Des 2026 s.d. 21.21, TOS Container Truck Turn Time snapshot 28 Des 21.22 WITA. Total 21,74 n=41.562.",
+   "externalGateTrtMinutes": 32.14,
+   "gateInMinutes": 12.47,
+   "gateInN": 20015,
+   "gateOutMinutes": 32.14,
+   "gateOutN": 21547,
+   "htRoundTimeMinutes": null,
+   "targetHtPerCrane": 5
   },
-  "liveDwelling": {
-    "asOfWita": "2026-12-31 21:28",
-    "categories": {
-      "bongkarEmptyDays": 2.253,
-      "bongkarEmptyN": 243,
-      "bongkarFullDays": 4.095,
-      "bongkarFullN": 23427,
-      "muatEmptyDays": 3.161,
-      "muatEmptyN": 16540,
-      "muatFullDays": 2.819,
-      "muatFullN": 5993
-    },
-    "containers": 46203,
-    "note": "Terminal In & Out 4 unduhan TOS cloud 21.25-21.28 WITA (IM 17Okt-31Des 3 tarikan, EX 1-31Des), saring Out Terminal 1-31 Desember 2026, dedup Cargo ID, n=46.203, rata-rata tertimbang 3,586 hari, median 2,82, >3 hari 47,0%. Belum mencakup Out sesudah 21.28 WITA.",
-    "period": "1–31 Desember 2026 s.d. 21.28 WITA",
-    "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
-    "totalDays": 3.586
-  },
-  "liveYor": {
-    "asOfWita": "2026-12-31 21:24",
-    "availableTeu": 5696,
-    "box": 5133,
-    "capacityTeu": 11907,
-    "densestBlock": {
-      "name": "3A",
-      "densityPct": 85.13,
-      "teu": 458,
-      "capacityTeu": 538
-    },
-    "densityPct": 52.16,
-    "note": "YOR 52,16% snapshot TOS cloud 31 Des 21.24 WITA (6.211/11.907 TEU, tersedia 5.696, VAN 5.133 box, BF3 1/700 termasuk kapasitas; Excel terverifikasi jumlah blok=TOTAL). Blok terpadat 3A 85,13% (458/538), 3B 81,60% (439/538), 4C 80,00% (480/600).",
-    "occupiedTeu": 6211,
-    "teu": 6211,
-    "yorPct": 52.16
-  },
-  "methodology": {
-    "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
-    "financialSource": "BPR November 2026 (Slide 5, 6, 8, 22, 24, 25, 43)",
-    "productivitySource": "Laporan Kinerja Seluruh Kapal (Simple Avg per kapal, BSH BWT exclude <10 box)",
-    "teusOfficialSource": "Form Input Operasional"
-  },
-  "timezone": "Asia/Makassar",
-  "turnaroundBreakdownHours": {
-    "approachTimeAt": null,
-    "notBreakdown": {
-      "documentsAndOther": null,
-      "hatchCoverAndLashing": 90.33,
-      "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 4,33 + Close Hatch 3,95 + Lashing/Unlashing Internal 82,05 dari data.json c[].",
-      "shiftChange": null,
-      "weatherRain": 7.55,
-      "weatherRainNote": "Jam crane total Desember: Bad Weather 7,55 dari data.json c[]."
-    },
-    "period": "Desember 2026 (sementara, 89 kapal)",
-    "postponeTimePt": null,
-    "waitingTimeBerth": 48.2,
-    "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (48,2 jam, 89 kapal).",
-    "waitingTimeTideChannel": null
+  "yardOccupancyPct": {
+   "aggregateNov": 45.0,
+   "highestBlockName": "Blok 3C",
+   "highestBlockNote": "Rata-rata 16–30 November 2026 (sampai 95%); blok 3B rata-rata 80%. Sumber: analisis yard November di dashboard.",
+   "highestBlockYorPct": 82.0,
+   "targetMaxPct": 65.0
   }
+ },
+ "financialQualityJanNov": {
+  "containerRevenueRp": 301248000000,
+  "depreciationActualRp": 8674000000,
+  "depreciationRkapRp": 40897000000,
+  "officialTeusJanNov": 545992.5,
+  "operatingExpenseRp": 307022000000,
+  "operatingRevenueRp": 341318000000,
+  "reportedOperatingProfitRp": 34296000000,
+  "unbilledMaintenanceRp": {
+   "isEstimated": true,
+   "note": "BPR slide 22/24 menyebut tagihan pemeliharaan PT BIMA dan PT LEGI belum masuk, tetapi nilainya tidak ada di BPR. Isi estimasi di sini bila sudah ada; selama null, laba riil belum dapat dihitung.",
+   "other": null,
+   "ptBima": null,
+   "ptLegi": null
+  }
+ },
+ "lastSyncIso": "2026-12-31T14:40:00.000Z",
+ "liveBerthStatus": {
+  "asOfWita": "2026-12-31 21:28",
+  "escalationTriggerAnchorage": 4,
+  "vesselsBerthed": 1,
+  "vesselsBerthedNote": "Panel Working snapshot TOS 31 Des 2026 21.15-21.28 WITA, diperbarui versi 90 pukul 22.40 WITA: ICON CORINTUS B3 bongkar 269 box/330 TEU + muat 318 box/364 TEU = 587 box/694 TEU masuk rekap Desember, ATD kosong (ETD TOS 1Jan09.38 bukan ATD); LUMOSO BAHAGIA 542 B4 masih Working ATB16.50 DS218 sisa115 LD belum tampil (rencana BA MAP L225) BSH GBP TOS 22,732 ETD 1Jan14.10; rekap Desember sementara 90 kapal/46.659 box/55.421 TEU, belum final sampai cek sesudah 24.00. Planned: DERYA MAS ETB1Jan00.00, DERAJAT/ICON GALATIA V 02.00, MERATUS CILEGON 12.00. Anomali ATD PULAU LAYANG rekap16.00 vs layar TOS17.06 belum dikoreksi.",
+  "vesselsWaitingAnchorage": null,
+  "vesselsWaitingOver72h": 28,
+  "vesselsWaitingOver72hNote": "Kapal Desember sementara (90 kapal; rata-rata waiting basis 89 kapal berdata, ICON belum ada waiting) dengan waiting time >72 jam, dihitung dari data.json.",
+  "vesselsWorking": [
+   "LUMOSO BAHAGIA"
+  ]
+ },
+ "liveDwelling": {
+  "asOfWita": "2026-12-31 21:28",
+  "categories": {
+   "bongkarEmptyDays": 2.253,
+   "bongkarEmptyN": 243,
+   "bongkarFullDays": 4.095,
+   "bongkarFullN": 23427,
+   "muatEmptyDays": 3.161,
+   "muatEmptyN": 16540,
+   "muatFullDays": 2.819,
+   "muatFullN": 5993
+  },
+  "containers": 46203,
+  "note": "Terminal In & Out 4 unduhan TOS cloud 21.25-21.28 WITA (IM 17Okt-31Des 3 tarikan, EX 1-31Des), saring Out Terminal 1-31 Desember 2026, dedup Cargo ID, n=46.203, rata-rata tertimbang 3,586 hari, median 2,82, >3 hari 47,0%. Belum mencakup Out sesudah 21.28 WITA.",
+  "period": "1–31 Desember 2026 s.d. 21.28 WITA",
+  "source": "TOS Terminal In & Out, container selesai keluar yard (Out) pada bulan berjalan",
+  "totalDays": 3.586
+ },
+ "liveYor": {
+  "asOfWita": "2026-12-31 21:24",
+  "availableTeu": 5696,
+  "box": 5133,
+  "capacityTeu": 11907,
+  "densestBlock": {
+   "name": "3A",
+   "densityPct": 85.13,
+   "teu": 458,
+   "capacityTeu": 538
+  },
+  "densityPct": 52.16,
+  "note": "YOR 52,16% snapshot TOS cloud 31 Des 21.24 WITA (6.211/11.907 TEU, tersedia 5.696, VAN 5.133 box, BF3 1/700 termasuk kapasitas; Excel terverifikasi jumlah blok=TOTAL). Blok terpadat 3A 85,13% (458/538), 3B 81,60% (439/538), 4C 80,00% (480/600).",
+  "occupiedTeu": 6211,
+  "teu": 6211,
+  "yorPct": 52.16
+ },
+ "methodology": {
+  "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
+  "financialSource": "BPR November 2026 (Slide 5, 6, 8, 22, 24, 25, 43)",
+  "productivitySource": "Laporan Kinerja Seluruh Kapal (Simple Avg per kapal, BSH BWT exclude <10 box)",
+  "teusOfficialSource": "Form Input Operasional"
+ },
+ "timezone": "Asia/Makassar",
+ "turnaroundBreakdownHours": {
+  "approachTimeAt": null,
+  "notBreakdown": {
+   "documentsAndOther": null,
+   "hatchCoverAndLashing": 90.33,
+   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 4,33 + Close Hatch 3,95 + Lashing/Unlashing Internal 82,05 dari data.json c[].",
+   "shiftChange": null,
+   "weatherRain": 7.55,
+   "weatherRainNote": "Jam crane total Desember: Bad Weather 7,55 dari data.json c[]."
+  },
+  "period": "Desember 2026 (sementara, 89 kapal)",
+  "postponeTimePt": null,
+  "waitingTimeBerth": 48.2,
+  "waitingTimeBerthNote": "Rata-rata waiting time per kapal Desember sementara dari data.json (48,2 jam, 89 kapal).",
+  "waitingTimeTideChannel": null
+ }
 }
