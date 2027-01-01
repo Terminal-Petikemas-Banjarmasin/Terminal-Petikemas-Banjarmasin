@@ -53,15 +53,16 @@
  },
  "lastSyncIso": "2027-01-01T02:25:02.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2026-12-31 21:28",
+  "asOfWita": "2027-01-02 05:23",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 1,
-  "vesselsBerthedNote": "Panel Working snapshot TOS 31 Des 2026 21.15-21.28 WITA, diperbarui versi 90 pukul 22.40 WITA: ICON CORINTUS B3 bongkar 269 box/330 TEU + muat 318 box/364 TEU = 587 box/694 TEU masuk rekap Desember, ATD kosong (ETD TOS 1Jan09.38 bukan ATD); LUMOSO BAHAGIA 542 B4 masih Working ATB16.50 DS218 sisa115 LD belum tampil (rencana BA MAP L225) BSH GBP TOS 22,732 ETD 1Jan14.10; rekap Desember sementara 90 kapal/46.659 box/55.421 TEU, belum final sampai cek sesudah 24.00. Planned: DERYA MAS ETB1Jan00.00, DERAJAT/ICON GALATIA V 02.00, MERATUS CILEGON 12.00. Anomali ATD PULAU LAYANG rekap16.00 vs layar TOS17.06 belum dikoreksi.",
+  "vesselsBerthed": 2,
+  "vesselsBerthedNote": "Working snapshot TOS 2 Jan 05.22-05.23 WITA: MERATUS CILEGON B1 sisa LD76 GBP30.259 ETD2Jan14.18; DERAJAT B4 sisa LD45 GBP22.710 ETD TOS 2Jan03.40 lewat. Departed Januari 2 (LUMOSO BAHAGIA ATD1Jan10.26, ICON GALATIA V ATD2Jan04.50). Planned DERYA MAS ETB1Jan00.00 lewat belum ATB, LUMOSO SELAMAT ETB2Jan20.00 B4, ICON NEHEMIA ETB2Jan23.00 B1.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 28,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (90 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "LUMOSO BAHAGIA"
+   "MERATUS CILEGON",
+   "DERAJAT"
   ]
  },
  "liveDwelling": {
@@ -83,21 +84,21 @@
   "totalDays": 3.585
  },
  "liveYor": {
-  "asOfWita": "2026-12-31 21:24",
-  "availableTeu": 5696,
-  "box": 5133,
+  "asOfWita": "2027-01-02 05:23",
+  "availableTeu": 5480,
+  "box": 5317,
   "capacityTeu": 11907,
   "densestBlock": {
    "capacityTeu": 538,
-   "densityPct": 85.13,
-   "name": "3A",
-   "teu": 458
+   "densityPct": 94.98,
+   "name": "3C",
+   "teu": 511
   },
-  "densityPct": 52.16,
-  "note": "YOR 52,16% snapshot TOS cloud 31 Des 21.24 WITA (6.211/11.907 TEU, tersedia 5.696, VAN 5.133 box, BF3 1/700 termasuk kapasitas; Excel terverifikasi jumlah blok=TOTAL). Blok terpadat 3A 85,13% (458/538), 3B 81,60% (439/538), 4C 80,00% (480/600).",
-  "occupiedTeu": 6211,
-  "teu": 6211,
-  "yorPct": 52.16
+  "densityPct": 53.98,
+  "note": "YOR 53,98% snapshot TOS cloud 2 Jan 05.23 WITA (6.427/11.907 TEU, tersedia 5.480, VAN 5.317 box, BF3 1/700 termasuk kapasitas; Excel terverifikasi jumlah blok=TOTAL). Blok terpadat 3C 94,98% (511/538).",
+  "occupiedTeu": 6427,
+  "teu": 6427,
+  "yorPct": 53.98
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
