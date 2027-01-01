@@ -51,7 +51,7 @@
    "ptLegi": null
   }
  },
- "lastSyncIso": "2026-12-31T17:26:22.000Z",
+ "lastSyncIso": "2026-12-31T23:55:25.000Z",
  "liveBerthStatus": {
   "asOfWita": "2026-12-31 21:28",
   "escalationTriggerAnchorage": 4,
@@ -110,8 +110,8 @@
   "approachTimeAt": null,
   "notBreakdown": {
    "documentsAndOther": null,
-   "hatchCoverAndLashing": 91.31,
-   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 4,93 + Close Hatch 4,33 + Lashing/Unlashing Internal 82,05 dari data.json c[].",
+   "hatchCoverAndLashing": 92.16,
+   "hatchCoverAndLashingNote": "Jam crane total Desember: Open Hatch 4,93 + Close Hatch 4,33 + Lashing/Unlashing Internal 82,90 dari data.json c[].",
    "shiftChange": null,
    "weatherRain": 7.55,
    "weatherRainNote": "Jam crane total Desember: Bad Weather 7,55 dari data.json c[]."
