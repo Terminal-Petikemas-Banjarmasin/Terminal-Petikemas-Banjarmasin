@@ -53,51 +53,52 @@
  },
  "lastSyncIso": "2027-01-01T02:25:02.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2027-01-02 17:23",
+  "asOfWita": "2027-01-02 21:21",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 1,
-  "vesselsBerthedNote": "Snapshot TOS 2 Jan 17.17-17.23 WITA: 1 kapal Working resmi. ICON NEHEMIA 13/26-14/26 B3 status Working, ATB 2 Jan 12.00, Work Start 13.17, DS total 272 selesai 184 sisa 88 (CC04 94 + CC03 90), LD total 160 selesai 0 sisa 160, rencana BA MAP revisi 10.43 272/220, ETD 3 Jan 22.00, BSH GBP TOS 34.455 (NBP 45.545). Departed Januari 4 kapal/2.061 box/2.394 TEU (terbaru MERATUS CILEGON BJ606S B1 ATD 2 Jan 10.00, 613/707). Antrian BA MAP 2 Jan revisi update 10.43: LUMOSO SELAMAT B1 ETB 18.00 250/250, PULAU HOKI B4 ETB 22.00 300/350.",
+  "vesselsBerthed": 2,
+  "vesselsBerthedNote": "Snapshot TOS 2 Jan 21.16-21.21 WITA: 2 kapal Working resmi. ICON NEHEMIA 13/26-14/26 B3 Working, ATB 2 Jan 12.00, Work Start 13.17, DS 272/272 sisa 0, LD 173 selesai 63 sisa 110, rencana BA MAP malam 20.12 272/220, ETD 3 Jan 22.00, BSH GBP TOS 36.027 (NBP 41.823). LUMOSO SELAMAT 517/517 B1 Working, ATB 18.25, Work Start 19.18, DS 204 selesai 85 sisa 119, LD 209/0 sisa 209, rencana BA MAP malam 250/250, ETD 3 Jan 17.21, BSH GBP TOS 29.319 (NBP 42.500). Departed Januari 4 kapal/2.061 box/2.394 TEU. Antrian BA MAP malam 20.12: INTAN DAYA 17 ETB 3 Jan 00.00 298/350; PULAU HOKI bergeser 8 Jan.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 28,
   "vesselsWaitingOver72hNote": "Kapal Desember final (90 kapal) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "ICON NEHEMIA 13/26–14/26 B3 Working, DS sisa 88, LD sisa 160, BSH GBP TOS 34.455, ETD 3 Jan 22.00"
+   "ICON NEHEMIA 13/26–14/26 B3 Working, DS sisa 0, LD sisa 110, BSH GBP TOS 36.027, ETD 3 Jan 22.00",
+   "LUMOSO SELAMAT 517/517 B1 Working, DS sisa 119, LD sisa 209, BSH GBP TOS 29.319, ETD 3 Jan 17.21"
   ]
  },
  "liveDwelling": {
-  "asOfWita": "2027-01-02 17:23",
+  "asOfWita": "2027-01-02 21:21",
   "categories": {
    "bongkarEmptyDays": null,
    "bongkarEmptyN": 0,
-   "bongkarFullDays": 4.428,
-   "bongkarFullN": 615,
-   "muatEmptyDays": 2.66,
-   "muatEmptyN": 860,
-   "muatFullDays": 1.496,
-   "muatFullN": 105
+   "bongkarFullDays": 4.44,
+   "bongkarFullN": 675,
+   "muatEmptyDays": 2.586,
+   "muatEmptyN": 913,
+   "muatFullDays": 1.985,
+   "muatFullN": 119
   },
-  "containers": 1581,
-  "note": "Dwelling Januari 2027 sementara: 3,271 hari, Out 1 Jan-2 Jan 17.23 WITA, n=1.581 (DS Full 4,428 n=615; LD Full 1,496 n=105; LD Empty 2,660 n=860; TS Full 3,07 n=1). Arsip Desember 2026 final terpisah: 3,585 hari n=46.266.",
-  "period": "Januari 2027 sementara, Out 1 Jan–2 Jan 17.23",
-  "source": "TOS Terminal In & Out, container selesai keluar yard (Out) Januari 2027 s.d. 2 Jan 17.23 WITA",
-  "totalDays": 3.271
+  "containers": 1708,
+  "note": "Dwelling Januari 2027 sementara: 3,277 hari, Out 1 Jan-2 Jan 21.21 WITA, n=1.708 (DS Full 4,440 n=675; LD Full 1,985 n=119; LD Empty 2,586 n=913; TS Full 3,07 n=1). Arsip Desember 2026 final terpisah: 3,585 hari n=46.266.",
+  "period": "Januari 2027 sementara, Out 1 Jan–2 Jan 21.21",
+  "source": "TOS Terminal In & Out, container selesai keluar yard (Out) Januari 2027 s.d. 2 Jan 21.21 WITA",
+  "totalDays": 3.277
  },
  "liveYor": {
-  "asOfWita": "2027-01-02 17:21",
-  "availableTeu": 5306,
-  "box": 5356,
+  "asOfWita": "2027-01-02 21:19",
+  "availableTeu": 5107,
+  "box": 5525,
   "capacityTeu": 11907,
   "densestBlock": {
    "capacityTeu": 538,
-   "densityPct": 93.31,
+   "densityPct": 95.72,
    "name": "3B",
-   "teu": 502
+   "teu": 515
   },
-  "densityPct": 55.44,
-  "note": "YOR 55,44% snapshot TOS 2 Jan 17.21 WITA (6.601/11.907 TEU, tersedia 5.306, VAN 5.356 box, BF3 1/700 termasuk kapasitas). Blok terpadat 3B 93,31% (502/538).",
-  "occupiedTeu": 6601,
-  "teu": 6601,
-  "yorPct": 55.44
+  "densityPct": 57.11,
+  "note": "YOR 57,11% snapshot TOS 2 Jan 21.19 WITA (6.800/11.907 TEU, tersedia 5.107, VAN 5.525 box, BF3 1/700 termasuk kapasitas). Blok terpadat 3B 95,72% (515/538).",
+  "occupiedTeu": 6800,
+  "teu": 6800,
+  "yorPct": 57.11
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
