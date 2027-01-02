@@ -53,51 +53,49 @@
  },
  "lastSyncIso": "2027-01-01T02:25:02.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2027-01-02 09:22",
+  "asOfWita": "2027-01-02 13:33",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 1,
-  "vesselsBerthedNote": "Working snapshot TOS 2 Jan 09.16-09.22 WITA: MERATUS CILEGON BJ606S B1 DS276/276/0 LD337/337/0 Work End 09.16 BSH GBP TOS 28.209 ETD 2 Jan 14.18. Departed Januari 3 (LUMOSO BAHAGIA ATD 1 Jan 10.26, ICON GALATIA V ATD 2 Jan 04.50, DERAJAT 24/2026 B4 ATD 2 Jan 09.00). Antrian BA MAP 2 Jan update 09.57: ICON NEHEMIA B3 ETB 2 Jan 12.00 D272/L220, LUMOSO SELAMAT 517 B1 ETB 18.00 D250/L250, PULAU HOKI B4 ETB 22.00 D300/L350. BOR 68%.",
+  "vesselsBerthedNote": "Snapshot TOS 2 Jan 13.15-13.33 WITA: tidak ada kapal status Working resmi. ICON NEHEMIA 13/26-14/26 B3 status Ready, ATB 2 Jan 12.00, Work Start 13.17, DIS tercatat 12 box per 13.32 (CC03 6 + CC04 6), rencana BA MAP revisi 10.43 D272/L220, rencana TOS 370/370, ETD 3 Jan 22.00, BSH GBP TOS tidak tampil. Departed Januari 4 kapal/2.061 box/2.394 TEU (terbaru MERATUS CILEGON BJ606S B1 ATD 2 Jan 10.00, 613/707). Antrian BA MAP 2 Jan revisi update 10.43: LUMOSO SELAMAT B1 ETB 18.00 D250/L250, PULAU HOKI B4 ETB 22.00 D300/L350. BOR label BA MAP 2 Jan 68%, 3 Jan 88%.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 28,
-  "vesselsWaitingOver72hNote": "Kapal Desember sementara (90 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
-  "vesselsWorking": [
-   "MERATUS CILEGON"
-  ]
+  "vesselsWaitingOver72hNote": "Kapal Desember final (90 kapal) dengan waiting time >72 jam, dihitung dari data.json.",
+  "vesselsWorking": []
  },
  "liveDwelling": {
-  "asOfWita": "2027-01-01 06:02",
+  "asOfWita": "2027-01-02 13:27",
   "categories": {
-   "bongkarEmptyDays": 2.253,
-   "bongkarEmptyN": 243,
-   "bongkarFullDays": 4.093,
-   "bongkarFullN": 23461,
-   "muatEmptyDays": 3.161,
-   "muatEmptyN": 16557,
-   "muatFullDays": 2.822,
-   "muatFullN": 6005
+   "bongkarEmptyDays": null,
+   "bongkarEmptyN": 0,
+   "bongkarFullDays": 4.436,
+   "bongkarFullN": 450,
+   "muatEmptyDays": 2.66,
+   "muatEmptyN": 860,
+   "muatFullDays": 1.496,
+   "muatFullN": 105
   },
-  "containers": 46266,
-  "note": "Dwelling Desember 2026 final: Terminal In & Out TOS, saring Out Terminal 1-31 Desember 2026, dedup Cargo ID 0 duplikat. Bongkar n=23.704 rata-rata 4,074 hari (Full 4,093 n=23.461; Empty 2,253 n=243); Muat n=22.562 rata-rata 3,071 hari (Full 2,822 n=6.005; Empty 3,161 n=16.557); gabungan tertimbang 3,585 hari n=46.266.",
-  "period": "1–31 Desember 2026 final",
-  "source": "TOS Terminal In & Out, container selesai keluar yard (Out) Desember 2026",
-  "totalDays": 3.585
+  "containers": 1415,
+  "note": "Dwelling Januari 2027 sementara: 3,138 hari, Out 1 Jan-2 Jan 13.27 WITA, n=1.415 (DS Full 4,436 n=450; LD Full 1,496 n=105; LD Empty 2,660 n=860). Arsip Desember 2026 final terpisah: 3,585 hari n=46.266.",
+  "period": "Januari 2027 sementara, Out 1 Jan–2 Jan 13.27",
+  "source": "TOS Terminal In & Out, container selesai keluar yard (Out) Januari 2027 s.d. 2 Jan 13.27 WITA",
+  "totalDays": 3.138
  },
  "liveYor": {
-  "asOfWita": "2027-01-02 09:25",
-  "availableTeu": 5648,
-  "box": 5166,
+  "asOfWita": "2027-01-02 13:24",
+  "availableTeu": 5664,
+  "box": 5131,
   "capacityTeu": 11907,
   "densestBlock": {
    "capacityTeu": 538,
-   "densityPct": 94.42,
+   "densityPct": 92.75,
    "name": "3C",
-   "teu": 508
+   "teu": 499
   },
-  "densityPct": 52.57,
-  "note": "YOR 52,57% snapshot TOS 2 Jan 09.24-09.25 WITA (6.259/11.907 TEU, tersedia 5.648, VAN 5.166 box, BF3 1/700 termasuk kapasitas). Blok terpadat 3C 94,42% (508/538).",
-  "occupiedTeu": 6259,
-  "teu": 6259,
-  "yorPct": 52.57
+  "densityPct": 52.43,
+  "note": "YOR 52,43% snapshot TOS 2 Jan 13.24 WITA (6.243/11.907 TEU, tersedia 5.664, VAN 5.131 box, BF3 1/700 termasuk kapasitas). Blok terpadat 3C 92,75% (499/538).",
+  "occupiedTeu": 6243,
+  "teu": 6243,
+  "yorPct": 52.43
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
