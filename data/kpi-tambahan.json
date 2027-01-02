@@ -53,16 +53,15 @@
  },
  "lastSyncIso": "2027-01-01T02:25:02.000Z",
  "liveBerthStatus": {
-  "asOfWita": "2027-01-02 05:23",
+  "asOfWita": "2027-01-02 09:22",
   "escalationTriggerAnchorage": 4,
-  "vesselsBerthed": 2,
-  "vesselsBerthedNote": "Working snapshot TOS 2 Jan 05.22-05.23 WITA: MERATUS CILEGON B1 sisa LD76 GBP30.259 ETD2Jan14.18; DERAJAT B4 sisa LD45 GBP22.710 ETD TOS 2Jan03.40 lewat. Departed Januari 2 (LUMOSO BAHAGIA ATD1Jan10.26, ICON GALATIA V ATD2Jan04.50). Planned DERYA MAS ETB1Jan00.00 lewat belum ATB, LUMOSO SELAMAT ETB2Jan20.00 B4, ICON NEHEMIA ETB2Jan23.00 B1.",
+  "vesselsBerthed": 1,
+  "vesselsBerthedNote": "Working snapshot TOS 2 Jan 09.16-09.22 WITA: MERATUS CILEGON BJ606S B1 DS276/276/0 LD337/337/0 Work End 09.16 BSH GBP TOS 28.209 ETD 2 Jan 14.18. Departed Januari 3 (LUMOSO BAHAGIA ATD 1 Jan 10.26, ICON GALATIA V ATD 2 Jan 04.50, DERAJAT 24/2026 B4 ATD 2 Jan 09.00). Planned DERYA MAS 87/26 B3 ETB 1 Jan 00.00 lewat DS0/LD506, LUMOSO SELAMAT 517 B4 ETB 2 Jan 20.00 DS260/LD370, ICON NEHEMIA B1 ETB 2 Jan 23.00 DS370/LD370, MERATUS CIREBON BJ607S B1 ETB 4 Jan 01.00 LD396.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 28,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (90 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
   "vesselsWorking": [
-   "MERATUS CILEGON",
-   "DERAJAT"
+   "MERATUS CILEGON"
   ]
  },
  "liveDwelling": {
@@ -84,21 +83,21 @@
   "totalDays": 3.585
  },
  "liveYor": {
-  "asOfWita": "2027-01-02 05:23",
-  "availableTeu": 5480,
-  "box": 5317,
+  "asOfWita": "2027-01-02 09:25",
+  "availableTeu": 5648,
+  "box": 5166,
   "capacityTeu": 11907,
   "densestBlock": {
    "capacityTeu": 538,
-   "densityPct": 94.98,
+   "densityPct": 94.42,
    "name": "3C",
-   "teu": 511
+   "teu": 508
   },
-  "densityPct": 53.98,
-  "note": "YOR 53,98% snapshot TOS cloud 2 Jan 05.23 WITA (6.427/11.907 TEU, tersedia 5.480, VAN 5.317 box, BF3 1/700 termasuk kapasitas; Excel terverifikasi jumlah blok=TOTAL). Blok terpadat 3C 94,98% (511/538).",
-  "occupiedTeu": 6427,
-  "teu": 6427,
-  "yorPct": 53.98
+  "densityPct": 52.57,
+  "note": "YOR 52,57% snapshot TOS 2 Jan 09.24-09.25 WITA (6.259/11.907 TEU, tersedia 5.648, VAN 5.166 box, BF3 1/700 termasuk kapasitas). Blok terpadat 3C 94,42% (508/538).",
+  "occupiedTeu": 6259,
+  "teu": 6259,
+  "yorPct": 52.57
  },
  "methodology": {
   "borNote": "BOR Efektif dihitung dari 3 tambatan aktif ber-QCC; bukan panjang dermaga total. BOR panjang dermaga (600 m) adalah definisi berbeda dan diberi label terpisah di dashboard.",
