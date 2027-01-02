@@ -56,7 +56,7 @@
   "asOfWita": "2027-01-02 09:22",
   "escalationTriggerAnchorage": 4,
   "vesselsBerthed": 1,
-  "vesselsBerthedNote": "Working snapshot TOS 2 Jan 09.16-09.22 WITA: MERATUS CILEGON BJ606S B1 DS276/276/0 LD337/337/0 Work End 09.16 BSH GBP TOS 28.209 ETD 2 Jan 14.18. Departed Januari 3 (LUMOSO BAHAGIA ATD 1 Jan 10.26, ICON GALATIA V ATD 2 Jan 04.50, DERAJAT 24/2026 B4 ATD 2 Jan 09.00). Planned DERYA MAS 87/26 B3 ETB 1 Jan 00.00 lewat DS0/LD506, LUMOSO SELAMAT 517 B4 ETB 2 Jan 20.00 DS260/LD370, ICON NEHEMIA B1 ETB 2 Jan 23.00 DS370/LD370, MERATUS CIREBON BJ607S B1 ETB 4 Jan 01.00 LD396.",
+  "vesselsBerthedNote": "Working snapshot TOS 2 Jan 09.16-09.22 WITA: MERATUS CILEGON BJ606S B1 DS276/276/0 LD337/337/0 Work End 09.16 BSH GBP TOS 28.209 ETD 2 Jan 14.18. Departed Januari 3 (LUMOSO BAHAGIA ATD 1 Jan 10.26, ICON GALATIA V ATD 2 Jan 04.50, DERAJAT 24/2026 B4 ATD 2 Jan 09.00). Antrian BA MAP 2 Jan update 09.57: ICON NEHEMIA B3 ETB 2 Jan 12.00 D272/L220, LUMOSO SELAMAT 517 B1 ETB 18.00 D250/L250, PULAU HOKI B4 ETB 22.00 D300/L350. BOR 68%.",
   "vesselsWaitingAnchorage": null,
   "vesselsWaitingOver72h": 28,
   "vesselsWaitingOver72hNote": "Kapal Desember sementara (90 kapal selesai) dengan waiting time >72 jam, dihitung dari data.json.",
